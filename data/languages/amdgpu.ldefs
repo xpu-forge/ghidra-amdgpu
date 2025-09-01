@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language_definitions>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
+           variant="gfx1100"
+           version="1.0"
+           slafile="amdgpu_gfx1100.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx1100">
+    <description>AMD RDNA 3 GPU (gfx1100 / RX 7900)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+</language_definitions>

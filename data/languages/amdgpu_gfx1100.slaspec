@@ -1,0 +1,10 @@
+# ============================================================================
+# AMD GPU Processor Module - gfx1100 (RDNA 3)
+# Main Sleigh Specification
+# ============================================================================
+
+@include "amdgpu_base.sinc"
+@include "amdgpu_sop.sinc"
+@include "amdgpu_vop.sinc"
+@include "amdgpu_memory.sinc"
+@include "amdgpu_control.sinc"

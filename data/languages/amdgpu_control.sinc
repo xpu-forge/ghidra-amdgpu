@@ -1,0 +1,79 @@
+# ============================================================================
+# AMD GPU Control Flow Instructions (SOPP branches, S_ENDPGM, barriers)
+# Target: gfx1100 (RDNA 3)
+# ============================================================================
+
+# ============================================================================
+# SOPP - Scalar Program Control
+# Encoding: [31:23]=101111111, [22:16]=opcode, [15:0]=simm16
+# Branch target = PC + 4 + simm16 * 4
+# ============================================================================
+
+:S_NOP sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x00 & sopp_simm16 {
+    Nop();
+}
+
+:S_ENDPGM is sopp_enc=0b101111111 & sopp_op=0x01 & sopp_simm16 {
+    Endpgm();
+    goto inst_next;
+}
+
+sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 * 4; ] {
+    export *:4 reloc;
+}
+
+:S_BRANCH sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x02 & sopp_branch_target {
+    goto sopp_branch_target;
+}
+
+:S_CBRANCH_SCC0 sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x04 & sopp_branch_target {
+    if (SCC == 0) goto sopp_branch_target;
+}
+
+:S_CBRANCH_SCC1 sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x05 & sopp_branch_target {
+    if (SCC != 0) goto sopp_branch_target;
+}
+
+:S_CBRANCH_VCCZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x06 & sopp_branch_target {
+    if (VCC == 0) goto sopp_branch_target;
+}
+
+:S_CBRANCH_VCCNZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x07 & sopp_branch_target {
+    if (VCC != 0) goto sopp_branch_target;
+}
+
+:S_CBRANCH_EXECZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x08 & sopp_branch_target {
+    if (EXEC == 0) goto sopp_branch_target;
+}
+
+:S_CBRANCH_EXECNZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x09 & sopp_branch_target {
+    if (EXEC != 0) goto sopp_branch_target;
+}
+
+:S_BARRIER is sopp_enc=0b101111111 & sopp_op=0x0A & sopp_simm16 {
+    BarrierSync();
+}
+
+:S_SLEEP sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x0E & sopp_simm16 {
+    Sleep();
+}
+
+:S_SETPRIO sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x0F & sopp_simm16 {
+    SetPrio();
+}
+
+:S_SENDMSG sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x10 & sopp_simm16 {
+    SendMsg(sopp_simm16:2);
+}
+
+:S_TRAP sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x12 & sopp_simm16 {
+    TrapHandler(sopp_simm16:2);
+}
+
+:S_ICACHE_INV is sopp_enc=0b101111111 & sopp_op=0x13 & sopp_simm16 {
+    MemBar();
+}
+
+:S_CLAUSE sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x1B & sopp_simm16 {
+    Nop();
+}

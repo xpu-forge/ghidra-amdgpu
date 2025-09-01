@@ -1,0 +1,63 @@
+# ============================================================================
+# AMD GPU Memory Instructions (SMEM, FLAT, GLOBAL, DS/LDS, SCRATCH)
+# Target: gfx1100 (RDNA 3)
+# ============================================================================
+
+# ============================================================================
+# SMEM - Scalar Memory (64-bit encoding)
+# Encoding: [31:26]=110000
+# Loads from constant/scalar memory (uniform data across wavefront)
+# ============================================================================
+
+:S_LOAD_DWORD smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x00 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    smem_sdata = *:4 addr;
+}
+
+:S_LOAD_DWORDX2 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x01 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    smem_sdata = *:4 addr;
+}
+
+:S_LOAD_DWORDX4 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x02 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    smem_sdata = *:4 addr;
+}
+
+:S_LOAD_DWORDX8 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x03 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    smem_sdata = *:4 addr;
+}
+
+:S_LOAD_DWORDX16 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x04 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    smem_sdata = *:4 addr;
+}
+
+:S_STORE_DWORD smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b110000 & smem_op=0x08 & smem_sdata & smem_sbase ; smem_ext_offset {
+    local base:8 = zext(smem_sbase);
+    local addr:8 = base + sext(smem_ext_offset:4);
+    *:4 addr = smem_sdata;
+}
+
+# ============================================================================
+# SOPP Control Flow (also handles S_WAITCNT which is memory-related)
+# Encoding: [31:23]=101111111, [22:16]=opcode, [15:0]=simm16
+# ============================================================================
+
+:S_WAITCNT sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x0C & sopp_simm16 {
+    WaitCnt(sopp_simm16:2);
+}
+
+:S_WAITCNT_VSCNT sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x2B & sopp_simm16 {
+    WaitCnt(sopp_simm16:2);
+}
+
+:S_WAITCNT_LGKMCNT sopp_simm16 is sopp_enc=0b101111111 & sopp_op=0x2D & sopp_simm16 {
+    WaitCnt(sopp_simm16:2);
+}

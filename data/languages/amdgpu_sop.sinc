@@ -1,0 +1,374 @@
+# ============================================================================
+# AMD GPU Scalar ALU Instructions (SOP1, SOP2, SOPC, SOPK, SOPP)
+# Target: gfx1100 (RDNA 3)
+# ============================================================================
+
+# ============================================================================
+# SOP2 - Scalar ALU with two sources
+# Encoding: [31:30]=10, [29:23]=opcode, [22:16]=sdst, [15:8]=ssrc1, [7:0]=ssrc0
+# ============================================================================
+
+:S_ADD_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x00 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 + sop2_ssrc1;
+    SCC = zext(carry(sop2_ssrc0, sop2_ssrc1));
+}
+
+:S_SUB_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x01 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 - sop2_ssrc1;
+    local borrow:1 = (sop2_ssrc0 < sop2_ssrc1);
+    SCC = zext(borrow);
+}
+
+:S_ADD_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x02 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 + sop2_ssrc1;
+    SCC = zext(scarry(sop2_ssrc0, sop2_ssrc1));
+}
+
+:S_SUB_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x03 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 - sop2_ssrc1;
+    SCC = zext(sborrow(sop2_ssrc0, sop2_ssrc1));
+}
+
+:S_ADDC_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x04 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local tmp:4 = sop2_ssrc0 + sop2_ssrc1 + zext(SCC);
+    local c:1 = carry(sop2_ssrc0, sop2_ssrc1) | carry(sop2_ssrc0 + sop2_ssrc1, zext(SCC));
+    SCC = zext(c);
+    sop2_sdst = tmp;
+}
+
+:S_MIN_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x08 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local a:4 = sop2_ssrc0;
+    local b:4 = sop2_ssrc1;
+    if (a s< b) goto <take_a>;
+    sop2_sdst = b;
+    goto <done>;
+    <take_a>
+    sop2_sdst = a;
+    <done>
+    local cmp:1 = (a s< b);
+    SCC = zext(cmp);
+}
+
+:S_MIN_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x09 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local a:4 = sop2_ssrc0;
+    local b:4 = sop2_ssrc1;
+    if (a < b) goto <take_a>;
+    sop2_sdst = b;
+    goto <done>;
+    <take_a>
+    sop2_sdst = a;
+    <done>
+    local cmp:1 = (a < b);
+    SCC = zext(cmp);
+}
+
+:S_MAX_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x0A & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local a:4 = sop2_ssrc0;
+    local b:4 = sop2_ssrc1;
+    if (a s> b) goto <take_a>;
+    sop2_sdst = b;
+    goto <done>;
+    <take_a>
+    sop2_sdst = a;
+    <done>
+    local cmp:1 = (a s> b);
+    SCC = zext(cmp);
+}
+
+:S_MAX_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x0B & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local a:4 = sop2_ssrc0;
+    local b:4 = sop2_ssrc1;
+    if (a > b) goto <take_a>;
+    sop2_sdst = b;
+    goto <done>;
+    <take_a>
+    sop2_sdst = a;
+    <done>
+    local cmp:1 = (a > b);
+    SCC = zext(cmp);
+}
+
+:S_AND_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x0E & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 & sop2_ssrc1;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_OR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x10 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 | sop2_ssrc1;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_XOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x12 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 ^ sop2_ssrc1;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_ANDN2_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x14 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 & ~sop2_ssrc1;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_ORN2_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x16 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 | ~sop2_ssrc1;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_NAND_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x18 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = ~(sop2_ssrc0 & sop2_ssrc1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_NOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x1A & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = ~(sop2_ssrc0 | sop2_ssrc1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_LSHL_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x1E & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 << (sop2_ssrc1 & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_LSHR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x20 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 >> (sop2_ssrc1 & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_ASHR_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x22 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 s>> (sop2_ssrc1 & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_MUL_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x26 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = sop2_ssrc0 * sop2_ssrc1;
+}
+
+:S_BFE_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x28 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local offset:4 = sop2_ssrc1 & 0x1F;
+    local width:4 = (sop2_ssrc1 >> 16) & 0x7F;
+    sop2_sdst = (sop2_ssrc0 >> offset) & ((1 << width) - 1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_BFE_I32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x29 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    local offset:4 = sop2_ssrc1 & 0x1F;
+    local width:4 = (sop2_ssrc1 >> 16) & 0x7F;
+    local extracted:4 = (sop2_ssrc0 >> offset) & ((1 << width) - 1);
+    sop2_sdst = extracted;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_CSELECT_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0x06 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    if (SCC != 0) goto <true>;
+    sop2_sdst = sop2_ssrc1;
+    goto <done>;
+    <true>
+    sop2_sdst = sop2_ssrc0;
+    <done>
+}
+
+:S_MOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x00 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+# ============================================================================
+# SOP1 - Scalar ALU with one source
+# Encoding: [31:23]=101111101, [22:16]=sdst, [15:8]=opcode, [7:0]=ssrc0
+# ============================================================================
+
+:S_NOT_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x04 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = ~sop1_ssrc0;
+    local nz:1 = (sop1_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_WQM_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x06 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+    local nz:1 = (sop1_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_BREV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x08 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+:S_BCNT0_I32_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x0A & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = popcount(~sop1_ssrc0);
+    local nz:1 = (sop1_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_BCNT1_I32_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x0B & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = popcount(sop1_ssrc0);
+    local nz:1 = (sop1_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_FF0_I32_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x0C & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+:S_FF1_I32_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x0D & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+:S_FLBIT_I32_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x0E & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+:S_SEXT_I32_I8 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x10 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sext(sop1_ssrc0:1);
+}
+
+:S_SEXT_I32_I16 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x11 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sext(sop1_ssrc0:2);
+}
+
+:S_ABS_I32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x14 & sop1_sdst & sop1_ssrc0 {
+    local val:4 = sop1_ssrc0;
+    if (val s>= 0) goto <pos>;
+    sop1_sdst = -val;
+    goto <done>;
+    <pos>
+    sop1_sdst = val;
+    <done>
+    local nz:1 = (sop1_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_MOV_B64 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x01 & sop1_sdst & sop1_ssrc0 {
+    sop1_sdst = sop1_ssrc0;
+}
+
+# ============================================================================
+# SOPC - Scalar Compare
+# Encoding: [31:23]=101111110, [22:16]=opcode, [15:8]=ssrc1, [7:0]=ssrc0
+# ============================================================================
+
+:S_CMP_EQ_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x00 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 == sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LG_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x01 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 != sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_GT_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x02 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 s> sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_GE_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x03 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 s>= sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LT_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x04 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 s< sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LE_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x05 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 s<= sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_EQ_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x06 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 == sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LG_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x07 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 != sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_GT_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x08 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 > sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_GE_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x09 & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 >= sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LT_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x0A & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 < sopc_ssrc1);
+    SCC = zext(result);
+}
+
+:S_CMP_LE_U32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x0B & sopc_ssrc0 & sopc_ssrc1 {
+    local result:1 = (sopc_ssrc0 <= sopc_ssrc1);
+    SCC = zext(result);
+}
+
+# ============================================================================
+# SOPK - Scalar with 16-bit inline constant
+# Encoding: [31:28]=1011, [27:23]=opcode, [22:16]=sdst, [15:0]=simm16
+# ============================================================================
+
+:S_MOVK_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x00 & sopk_sdst & sopk_simm16 {
+    sopk_sdst = sopk_simm16;
+}
+
+:S_CMOVK_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x01 & sopk_sdst & sopk_simm16 {
+    if (SCC == 0) goto inst_next;
+    sopk_sdst = sopk_simm16;
+}
+
+:S_CMPK_EQ_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x02 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst == sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_CMPK_LG_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x03 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst != sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_CMPK_GT_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x04 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst s> sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_CMPK_GE_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x05 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst s>= sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_CMPK_LT_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x06 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst s< sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_CMPK_LE_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x07 & sopk_sdst & sopk_simm16 {
+    local result:1 = (sopk_sdst s<= sopk_simm16);
+    SCC = zext(result);
+}
+
+:S_ADDK_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x0E & sopk_sdst & sopk_simm16 {
+    local prev:4 = sopk_sdst;
+    local imm:4 = sext(sopk_simm16:2);
+    sopk_sdst = prev + imm;
+    local c:1 = carry(prev, imm);
+    SCC = zext(c);
+}
+
+:S_MULK_I32 sopk_sdst, sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x0F & sopk_sdst & sopk_simm16 {
+    local imm:4 = sext(sopk_simm16:2);
+    sopk_sdst = sopk_sdst * imm;
+}

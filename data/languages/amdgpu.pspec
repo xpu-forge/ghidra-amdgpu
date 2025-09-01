@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<processor_spec>
+
+  <programcounter register="pc"/>
+
+  <context_data>
+    <tracked_set space="global">
+    </tracked_set>
+  </context_data>
+
+  <register_data>
+    <register name="threadIdx_x" group="Special"/>
+    <register name="threadIdx_y" group="Special"/>
+    <register name="threadIdx_z" group="Special"/>
+    <register name="blockIdx_x" group="Special"/>
+    <register name="blockIdx_y" group="Special"/>
+    <register name="blockIdx_z" group="Special"/>
+    <register name="EXEC" group="Special"/>
+    <register name="EXEC_HI" group="Special"/>
+    <register name="VCC" group="Special"/>
+    <register name="VCC_HI" group="Special"/>
+    <register name="SCC" group="Special"/>
+  </register_data>
+
+</processor_spec>
