@@ -5,6 +5,7 @@
 
   <context_data>
     <tracked_set space="global">
+      <set name="contextreg" val="0"/>
     </tracked_set>
   </context_data>
 

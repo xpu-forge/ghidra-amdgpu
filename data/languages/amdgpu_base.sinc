@@ -13,11 +13,9 @@ define alignment=4;
 # ----------------------------------------------------------------------------
 # Address Spaces
 # ----------------------------------------------------------------------------
-# AMD GPU has multiple distinct memory regions
-
-define space global    type=ram_space      size=8  default;   # Global memory (VRAM/system)
-define space lds       type=ram_space      size=4;            # Local Data Share (per-workgroup scratchpad)
-define space scratch   type=ram_space      size=4;            # Scratch memory (per-lane spills)
+define space global    type=ram_space      size=8  default;
+define space lds       type=ram_space      size=4;
+define space scratch   type=ram_space      size=4;
 
 define space register  type=ram_space      size=4;
 
@@ -116,7 +114,7 @@ define register offset=0x0600 size=4 [
     VCC_HI      # Vector condition code (hi 32 bits)
     EXEC        # Execution mask (lo 32 bits)
     EXEC_HI     # Execution mask (hi 32 bits)
-    SCC         # Scalar condition code (1 bit)
+    SCC         # Scalar condition code (1 bit, stored as 4 bytes)
     M0          # Misc register
     FLAT_SCRATCH_LO
     FLAT_SCRATCH_HI
@@ -126,18 +124,18 @@ define register offset=0x0600 size=4 [
 define register offset=0x0600 size=8 [
     VCC_64
     EXEC_64
-    SCC_pad     # padding to align M0
+    SCC_pad
     FLAT_SCRATCH_64
 ];
 
-# Hardware special registers (read via S_GETREG_B32 or implicit)
+# Hardware special registers
 define register offset=0x0700 size=4 [
-    threadIdx_x         # Workitem ID X
-    threadIdx_y         # Workitem ID Y
-    threadIdx_z         # Workitem ID Z
-    blockIdx_x          # Workgroup ID X
-    blockIdx_y          # Workgroup ID Y
-    blockIdx_z          # Workgroup ID Z
+    threadIdx_x
+    threadIdx_y
+    threadIdx_z
+    blockIdx_x
+    blockIdx_y
+    blockIdx_z
     HW_REG_HW_ID
     HW_REG_GPR_ALLOC
     HW_REG_LDS_ALLOC
@@ -159,10 +157,10 @@ define register offset=0x0700 size=4 [
 # Program counter
 define register offset=0x0800 size=8 [ pc ];
 
-# Stack pointer (formal)
+# Stack pointer
 define register offset=0x0808 size=8 [ SP ];
 
-# Context register for variable-length instruction decoding
+# Context register
 define register offset=0x0900 size=4 contextreg;
 
 define context contextreg
@@ -173,18 +171,17 @@ define context contextreg
 # Instruction Tokens
 # ----------------------------------------------------------------------------
 #
-# AMD GPU instructions are variable width: 32 bits or 64 bits.
-# The top bits of the first dword determine the encoding format.
+# AMD GPU gfx11 instruction format (first dword determines format):
 #
-# Format detection (RDNA 3 / gfx1100):
-#   [31:30] = 10  -> SOP1, SOP2, SOPK, SOPC, SOPP (scalar)
-#   [31:26] = 110101 -> VOP1 (32-bit vector, one src)
-#   [31:25] = 0       -> VOP2 (32-bit vector, two src)
-#   [31:26] = 110100  -> VOPC (32-bit vector compare)
-#   [31:26] = 110101  -> VOP3 (64-bit vector, three src)
-#   etc.
-#
-# We use a 32-bit base token and optionally a 32-bit extension token.
+# Top byte -> format:
+#   0x00-0x3F: VOP2 (bit[31]=0)
+#   0x7C-0x7D: VOPC (bits[31:25]=0111110)
+#   0x7E:      VOP1 (bits[31:25]=0111111)
+#   0x80-0xBF: Scalar (SOP2/SOPK/SOP1/SOPC/SOPP)
+#   0xD4-0xD7: VOP3 (64-bit)
+#   0xD8-0xDA: DS (64-bit)
+#   0xDC:      FLAT/GLOBAL (64-bit)
+#   0xF4-0xF5: SMEM (64-bit)
 
 define token instr32(32)
     # Full instruction word
@@ -219,8 +216,9 @@ define token instr32(32)
     sopp_enc    = (23,31)
     sopp_op     = (16,22)
     sopp_simm16 = (0,15) signed
+    sopp_simm16u = (0,15)
 
-    # --- VOP2: [31]=0 ---
+    # --- VOP2: [31]=0, [30:25]=opcode ---
     vop2_enc    = (31,31)
     vop2_op     = (25,30)
     vop2_vdst   = (17,24)
@@ -239,14 +237,23 @@ define token instr32(32)
     vopc_vsrc1  = (9,16)
     vopc_src0_raw   = (0,8)
 
-    # --- SMEM: [31:26]=110000 ---
+    # --- SMEM (gfx11): [31:26]=111101 ---
     smem_enc    = (26,31)
     smem_op     = (18,25)
     smem_sdata  = (6,12)
     smem_sbase  = (0,5)
-    smem_glc    = (16,16)
-    smem_dlc    = (17,17)
-    smem_imm    = (14,14)
+
+    # --- VOP3 first dword: [31:26]=1101xx ---
+    vop3w0_enc  = (26,31)
+    vop3w0_op   = (16,25)
+    vop3w0_clamp = (15,15)
+    vop3w0_sdst5 = (8,14)
+    vop3w0_vdst = (0,7)
+
+    # --- FLAT/GLOBAL first dword: [31:26]=110111 ---
+    flat_enc    = (26,31)
+    flat_op     = (18,25)
+    flat_offset = (0,12) signed
 
     # --- Generic field aliases ---
     top2        = (30,31)
@@ -258,25 +265,26 @@ define token instr32(32)
 
 define token instr32ext(32)
     # Extension word for 64-bit instructions
-    ext_full32  = (0,31)
 
-    # VOP3 extension fields
-    vop3_enc    = (26,31)
-    vop3_op     = (16,25)
-    vop3_clamp  = (15,15)
-    vop3_abs    = (8,10)
-    vop3_neg    = (29,31)
-    vop3_vdst   = (0,7)
-    vop3_sdst   = (8,14)
+    # VOP3 second dword: src0[8:0], src1[17:9], src2[26:18], neg[31:29]
+    vop3w1_src0   = (0,8)
+    vop3w1_src1   = (9,17)
+    vop3w1_src2   = (18,26)
+    vop3w1_neg    = (29,31)
+    vop3w1_omod   = (27,28)
 
-    # VOP3 source encoding in the base word (needs separate token)
-    # Actually VOP3 sources are in the first dword for gfx11
-
-    # SMEM extension fields
+    # SMEM second dword: offset[20:0], soffset[31:25]
     smem_ext_offset = (0,20) signed
     smem_ext_soffset = (25,31)
 
+    # FLAT/GLOBAL second dword: vaddr[7:0], vdata[15:8], saddr[22:16], vdst[31:24]
+    flat_vaddr    = (0,7)
+    flat_vdata    = (8,15)
+    flat_saddr    = (16,22)
+    flat_vdst     = (24,31)
+
     # Generic
+    ext_full32  = (0,31)
     ext_imm32   = (0,31) signed
     ext_imm32u  = (0,31)
 ;
@@ -285,9 +293,9 @@ define token instr32ext(32)
 # Register Attach Variables
 # ----------------------------------------------------------------------------
 
-# 7-bit scalar dest fields (128 entries): sop2_sdst, sop1_sdst, sopk_sdst, smem_sdata
+# 7-bit scalar dest fields (128 entries)
 # 0-105=SGPR, 106=VCC_LO, 107=VCC_HI, 108=FLAT_SCRATCH_LO, 109=FLAT_SCRATCH_HI,
-# 110-111=pad, 112=EXEC, 113=EXEC_HI, 114-123=pad, 124=M0, 125-126=pad, 127=SCC
+# 112=EXEC, 113=EXEC_HI, 124=M0, 127=SCC
 attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
     S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
     S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
@@ -307,8 +315,7 @@ attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
     _ _ _ _ M0 _ _ SCC                          # 120-127
 ];
 
-# 8-bit scalar source fields (256 entries): ssrc0/ssrc1 in SOP encodings
-# Same as 7-bit for values 0-127, then 128-255 are inline constants/literal
+# 8-bit scalar source fields (256 entries)
 attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
     S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
     S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
@@ -344,8 +351,8 @@ attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
     _ _ _ _ _ _ _ _                             # 248-255 (255=literal const)
 ];
 
-# Vector register attach for 8-bit VDST fields
-attach variables [ vop2_vdst vop1_vdst vop3_vdst vop2_vsrc1 vopc_vsrc1 ] [
+# Vector register attach for 8-bit VDST/VSRC fields
+attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst ] [
     V0   V1   V2   V3   V4   V5   V6   V7
     V8   V9   V10  V11  V12  V13  V14  V15
     V16  V17  V18  V19  V20  V21  V22  V23
@@ -380,6 +387,26 @@ attach variables [ vop2_vdst vop1_vdst vop3_vdst vop2_vsrc1 vopc_vsrc1 ] [
     V248 V249 V250 V251 V252 V253 V254 V255
 ];
 
+# VOP3 sdst (7-bit, bits[14:8] of first dword) - same mapping as scalar 7-bit
+attach variables [ vop3w0_sdst5 flat_saddr ] [
+    S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
+    S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
+    S16  S17  S18  S19  S20  S21  S22  S23      # 16-23
+    S24  S25  S26  S27  S28  S29  S30  S31      # 24-31
+    S32  S33  S34  S35  S36  S37  S38  S39      # 32-39
+    S40  S41  S42  S43  S44  S45  S46  S47      # 40-47
+    S48  S49  S50  S51  S52  S53  S54  S55      # 48-55
+    S56  S57  S58  S59  S60  S61  S62  S63      # 56-63
+    S64  S65  S66  S67  S68  S69  S70  S71      # 64-71
+    S72  S73  S74  S75  S76  S77  S78  S79      # 72-79
+    S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
+    S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
+    S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
+    S104 S105 VCC  VCC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI _ _ # 104-111
+    EXEC EXEC_HI _ _ _ _ _ _                    # 112-119
+    _ _ _ _ M0 _ _ SCC                          # 120-127
+];
+
 # SMEM base register (6-bit, SGPR pair index)
 attach variables [ smem_sbase ] [
     S0   S1   S2   S3   S4   S5   S6   S7
@@ -396,33 +423,36 @@ attach variables [ smem_sbase ] [
 # User-defined P-code Operations
 # ----------------------------------------------------------------------------
 
-define pcodeop BarrierSync;        # S_BARRIER - workgroup barrier synchronization
-define pcodeop WaitCnt;            # S_WAITCNT - wait for memory operations
-define pcodeop SendMsg;            # S_SENDMSG - send message to fixed function
-define pcodeop ReadLane;           # V_READLANE_B32 - read single lane of VGPR
-define pcodeop WriteLane;          # V_WRITELANE_B32 - write single lane of VGPR
-define pcodeop DsPermute;          # DS_PERMUTE_B32 - cross-lane permute via LDS
-define pcodeop DsBpermute;         # DS_BPERMUTE_B32 - cross-lane broadcast permute
-define pcodeop DppMov;             # DPP (Data Parallel Primitives) operations
-define pcodeop AtomicCAS;          # Atomic compare-and-swap
-define pcodeop AtomicAdd;          # Atomic add
-define pcodeop MemBar;             # Memory barrier/fence
-define pcodeop Nop;                # S_NOP
-define pcodeop Sleep;              # S_SLEEP
-define pcodeop SetPrio;            # S_SETPRIO
-define pcodeop TrapHandler;        # S_TRAP
-define pcodeop Endpgm;             # S_ENDPGM - terminate wavefront
-define pcodeop GetReg;             # S_GETREG_B32 - read hardware register
-define pcodeop SetReg;             # S_SETREG_B32 - write hardware register
-define pcodeop MfmaF32;            # MFMA - matrix fused multiply-add (CDNA)
-define pcodeop ImageSample;        # IMAGE_SAMPLE - texture sampling
-define pcodeop ImageLoad;          # IMAGE_LOAD - raw image read
-define pcodeop ImageStore;         # IMAGE_STORE - raw image write
-define pcodeop ExportPos;          # EXP - export position/parameter/MRT
-define pcodeop InterpMov;          # V_INTERP - interpolation
-define pcodeop MbcntLo;            # V_MBCNT_LO_U32_B32 - masked bit count
-define pcodeop MbcntHi;            # V_MBCNT_HI_U32_B32 - masked bit count (hi)
-define pcodeop WaveReduce;         # Wavefront reduction operations
-define pcodeop WaveScan;           # Wavefront scan (prefix sum)
-define pcodeop Clrexcp;            # S_CLREXCP - clear exception
-define pcodeop Rfe;                # S_RFE_B64 - return from exception
+define pcodeop BarrierSync;
+define pcodeop WaitCnt;
+define pcodeop SendMsg;
+define pcodeop ReadLane;
+define pcodeop WriteLane;
+define pcodeop DsPermute;
+define pcodeop DsBpermute;
+define pcodeop DppMov;
+define pcodeop AtomicCAS;
+define pcodeop AtomicAdd;
+define pcodeop MemBar;
+define pcodeop Nop;
+define pcodeop Sleep;
+define pcodeop SetPrio;
+define pcodeop TrapHandler;
+define pcodeop Endpgm;
+define pcodeop GetReg;
+define pcodeop SetReg;
+define pcodeop MfmaF32;
+define pcodeop ImageSample;
+define pcodeop ImageLoad;
+define pcodeop ImageStore;
+define pcodeop ExportPos;
+define pcodeop InterpMov;
+define pcodeop MbcntLo;
+define pcodeop MbcntHi;
+define pcodeop WaveReduce;
+define pcodeop WaveScan;
+define pcodeop Clrexcp;
+define pcodeop Rfe;
+define pcodeop DelayAlu;
+define pcodeop CodeEnd;
+define pcodeop Clause;

@@ -1,0 +1,177 @@
+
+matmul_gfx1100_extracted.co:	file format elf64-amdgpu
+
+Disassembly of section .text:
+
+0000000000001b00 <matmul>:
+	s_clause 0x1                                               // 000000001B00: BF850001
+	s_load_b32 s2, s[0:1], 0x2c                                // 000000001B04: F4000080 F800002C
+	s_load_b32 s3, s[0:1], 0x18                                // 000000001B0C: F40000C0 F8000018
+	v_bfe_u32 v1, v0, 10, 10                                   // 000000001B14: D6100001 02291500
+	v_and_b32_e32 v4, 0x3ff, v0                                // 000000001B1C: 360800FF 000003FF
+	s_waitcnt lgkmcnt(0)                                       // 000000001B24: BF89FC07
+	s_lshr_b32 s4, s2, 16                                      // 000000001B28: 85049002
+	s_and_b32 s2, s2, 0xffff                                   // 000000001B2C: 8B02FF02 0000FFFF
+	v_mad_u64_u32 v[2:3], null, s15, s4, v[1:2]                // 000000001B34: D6FE7C02 0404080F
+	v_mad_u64_u32 v[0:1], null, s14, s2, v[4:5]                // 000000001B3C: D6FE7C00 0410040E
+	s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)// 000000001B44: BF870112
+	v_cmp_gt_i32_e32 vcc_lo, s3, v2                            // 000000001B48: 7C880403
+	v_cmp_gt_i32_e64 s2, s3, v0                                // 000000001B4C: D4440002 00020003
+	s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)// 000000001B54: BF870491
+	s_and_b32 s2, vcc_lo, s2                                   // 000000001B58: 8B02026A
+	s_and_saveexec_b32 s4, s2                                  // 000000001B5C: BE842002
+	s_cbranch_execz 59                                         // 000000001B60: BFA5003B <matmul+0x150>
+	s_clause 0x1                                               // 000000001B64: BF850001
+	s_load_b128 s[4:7], s[0:1], null                           // 000000001B68: F4080100 F8000000
+	s_load_b64 s[0:1], s[0:1], 0x10                            // 000000001B70: F4040000 F8000010
+	v_mul_lo_u32 v1, v2, s3                                    // 000000001B78: D72C0001 00000702
+	s_cmp_lt_i32 s3, 1                                         // 000000001B80: BF048103
+	s_cbranch_scc1 36                                          // 000000001B84: BFA20024 <matmul+0x118>
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_3) | instid1(VALU_DEP_3)// 000000001B88: BF8701C1
+	v_ashrrev_i32_e32 v2, 31, v1                               // 000000001B8C: 3404029F
+	v_mov_b32_e32 v6, 0                                        // 000000001B90: 7E0C0280
+	v_mov_b32_e32 v4, v0                                       // 000000001B94: 7E080300
+	s_mov_b32 s2, s3                                           // 000000001B98: BE820003
+	v_lshlrev_b64 v[2:3], 2, v[1:2]                            // 000000001B9C: D73C0002 00020282
+	s_waitcnt lgkmcnt(0)                                       // 000000001BA4: BF89FC07
+	s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_2)// 000000001BA8: BF870111
+	v_add_co_u32 v2, vcc_lo, s6, v2                            // 000000001BAC: D7006A02 00020406
+	v_add_co_ci_u32_e32 v3, vcc_lo, s7, v3, vcc_lo             // 000000001BB4: 40060607
+	s_nop 0                                                    // 000000001BB8: BF800000
+	s_nop 0                                                    // 000000001BBC: BF800000
+	v_ashrrev_i32_e32 v5, 31, v4                               // 000000001BC0: 340A089F
+	s_add_i32 s2, s2, -1                                       // 000000001BC4: 8102C102
+	s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(VALU_DEP_1)// 000000001BC8: BF870099
+	s_cmp_eq_u32 s2, 0                                         // 000000001BCC: BF068002
+	v_lshlrev_b64 v[7:8], 2, v[4:5]                            // 000000001BD0: D73C0007 00020882
+	v_add_nc_u32_e32 v4, s3, v4                                // 000000001BD8: 4A080803
+	s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_3)// 000000001BDC: BF870192
+	v_add_co_u32 v7, vcc_lo, s0, v7                            // 000000001BE0: D7006A07 00020E00
+	v_add_co_ci_u32_e32 v8, vcc_lo, s1, v8, vcc_lo             // 000000001BE8: 40101001
+	global_load_b32 v5, v[2:3], off                            // 000000001BEC: DC520000 057C0002
+	global_load_b32 v7, v[7:8], off                            // 000000001BF4: DC520000 077C0007
+	v_add_co_u32 v2, vcc_lo, v2, 4                             // 000000001BFC: D7006A02 00010902
+	v_add_co_ci_u32_e32 v3, vcc_lo, 0, v3, vcc_lo              // 000000001C04: 40060680
+	s_waitcnt vmcnt(0)                                         // 000000001C08: BF8903F7
+	v_fmac_f32_e32 v6, v5, v7                                  // 000000001C0C: 560C0F05
+	s_cbranch_scc0 65515                                       // 000000001C10: BFA1FFEB <matmul+0xc0>
+	s_branch 1                                                 // 000000001C14: BFA00001 <matmul+0x11c>
+	v_mov_b32_e32 v6, 0                                        // 000000001C18: 7E0C0280
+	s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_1)// 000000001C1C: BF870092
+	v_add_nc_u32_e32 v0, v1, v0                                // 000000001C20: 4A000101
+	v_ashrrev_i32_e32 v1, 31, v0                               // 000000001C24: 3402009F
+	s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_1) | instid1(VALU_DEP_1)// 000000001C28: BF8700A1
+	v_lshlrev_b64 v[0:1], 2, v[0:1]                            // 000000001C2C: D73C0000 00020082
+	s_waitcnt lgkmcnt(0)                                       // 000000001C34: BF89FC07
+	v_add_co_u32 v0, vcc_lo, s4, v0                            // 000000001C38: D7006A00 00020004
+	s_delay_alu instid0(VALU_DEP_2)                            // 000000001C40: BF870002
+	v_add_co_ci_u32_e32 v1, vcc_lo, s5, v1, vcc_lo             // 000000001C44: 40020205
+	global_store_b32 v[0:1], v6, off                           // 000000001C48: DC6A0000 007C0600
+	s_nop 0                                                    // 000000001C50: BF800000
+	s_sendmsg sendmsg(MSG_DEALLOC_VGPRS)                       // 000000001C54: BFB60003
+	s_endpgm                                                   // 000000001C58: BFB00000
+	s_code_end                                                 // 000000001C5C: BF9F0000
+	s_code_end                                                 // 000000001C60: BF9F0000
+	s_code_end                                                 // 000000001C64: BF9F0000
+	s_code_end                                                 // 000000001C68: BF9F0000
+	s_code_end                                                 // 000000001C6C: BF9F0000
+	s_code_end                                                 // 000000001C70: BF9F0000
+	s_code_end                                                 // 000000001C74: BF9F0000
+	s_code_end                                                 // 000000001C78: BF9F0000
+	s_code_end                                                 // 000000001C7C: BF9F0000
+	s_code_end                                                 // 000000001C80: BF9F0000
+	s_code_end                                                 // 000000001C84: BF9F0000
+	s_code_end                                                 // 000000001C88: BF9F0000
+	s_code_end                                                 // 000000001C8C: BF9F0000
+	s_code_end                                                 // 000000001C90: BF9F0000
+	s_code_end                                                 // 000000001C94: BF9F0000
+	s_code_end                                                 // 000000001C98: BF9F0000
+	s_code_end                                                 // 000000001C9C: BF9F0000
+	s_code_end                                                 // 000000001CA0: BF9F0000
+	s_code_end                                                 // 000000001CA4: BF9F0000
+	s_code_end                                                 // 000000001CA8: BF9F0000
+	s_code_end                                                 // 000000001CAC: BF9F0000
+	s_code_end                                                 // 000000001CB0: BF9F0000
+	s_code_end                                                 // 000000001CB4: BF9F0000
+	s_code_end                                                 // 000000001CB8: BF9F0000
+	s_code_end                                                 // 000000001CBC: BF9F0000
+	s_code_end                                                 // 000000001CC0: BF9F0000
+	s_code_end                                                 // 000000001CC4: BF9F0000
+	s_code_end                                                 // 000000001CC8: BF9F0000
+	s_code_end                                                 // 000000001CCC: BF9F0000
+	s_code_end                                                 // 000000001CD0: BF9F0000
+	s_code_end                                                 // 000000001CD4: BF9F0000
+	s_code_end                                                 // 000000001CD8: BF9F0000
+	s_code_end                                                 // 000000001CDC: BF9F0000
+	s_code_end                                                 // 000000001CE0: BF9F0000
+	s_code_end                                                 // 000000001CE4: BF9F0000
+	s_code_end                                                 // 000000001CE8: BF9F0000
+	s_code_end                                                 // 000000001CEC: BF9F0000
+	s_code_end                                                 // 000000001CF0: BF9F0000
+	s_code_end                                                 // 000000001CF4: BF9F0000
+	s_code_end                                                 // 000000001CF8: BF9F0000
+	s_code_end                                                 // 000000001CFC: BF9F0000
+	s_code_end                                                 // 000000001D00: BF9F0000
+	s_code_end                                                 // 000000001D04: BF9F0000
+	s_code_end                                                 // 000000001D08: BF9F0000
+	s_code_end                                                 // 000000001D0C: BF9F0000
+	s_code_end                                                 // 000000001D10: BF9F0000
+	s_code_end                                                 // 000000001D14: BF9F0000
+	s_code_end                                                 // 000000001D18: BF9F0000
+	s_code_end                                                 // 000000001D1C: BF9F0000
+	s_code_end                                                 // 000000001D20: BF9F0000
+	s_code_end                                                 // 000000001D24: BF9F0000
+	s_code_end                                                 // 000000001D28: BF9F0000
+	s_code_end                                                 // 000000001D2C: BF9F0000
+	s_code_end                                                 // 000000001D30: BF9F0000
+	s_code_end                                                 // 000000001D34: BF9F0000
+	s_code_end                                                 // 000000001D38: BF9F0000
+	s_code_end                                                 // 000000001D3C: BF9F0000
+	s_code_end                                                 // 000000001D40: BF9F0000
+	s_code_end                                                 // 000000001D44: BF9F0000
+	s_code_end                                                 // 000000001D48: BF9F0000
+	s_code_end                                                 // 000000001D4C: BF9F0000
+	s_code_end                                                 // 000000001D50: BF9F0000
+	s_code_end                                                 // 000000001D54: BF9F0000
+	s_code_end                                                 // 000000001D58: BF9F0000
+	s_code_end                                                 // 000000001D5C: BF9F0000
+	s_code_end                                                 // 000000001D60: BF9F0000
+	s_code_end                                                 // 000000001D64: BF9F0000
+	s_code_end                                                 // 000000001D68: BF9F0000
+	s_code_end                                                 // 000000001D6C: BF9F0000
+	s_code_end                                                 // 000000001D70: BF9F0000
+	s_code_end                                                 // 000000001D74: BF9F0000
+	s_code_end                                                 // 000000001D78: BF9F0000
+	s_code_end                                                 // 000000001D7C: BF9F0000
+	s_code_end                                                 // 000000001D80: BF9F0000
+	s_code_end                                                 // 000000001D84: BF9F0000
+	s_code_end                                                 // 000000001D88: BF9F0000
+	s_code_end                                                 // 000000001D8C: BF9F0000
+	s_code_end                                                 // 000000001D90: BF9F0000
+	s_code_end                                                 // 000000001D94: BF9F0000
+	s_code_end                                                 // 000000001D98: BF9F0000
+	s_code_end                                                 // 000000001D9C: BF9F0000
+	s_code_end                                                 // 000000001DA0: BF9F0000
+	s_code_end                                                 // 000000001DA4: BF9F0000
+	s_code_end                                                 // 000000001DA8: BF9F0000
+	s_code_end                                                 // 000000001DAC: BF9F0000
+	s_code_end                                                 // 000000001DB0: BF9F0000
+	s_code_end                                                 // 000000001DB4: BF9F0000
+	s_code_end                                                 // 000000001DB8: BF9F0000
+	s_code_end                                                 // 000000001DBC: BF9F0000
+	s_code_end                                                 // 000000001DC0: BF9F0000
+	s_code_end                                                 // 000000001DC4: BF9F0000
+	s_code_end                                                 // 000000001DC8: BF9F0000
+	s_code_end                                                 // 000000001DCC: BF9F0000
+	s_code_end                                                 // 000000001DD0: BF9F0000
+	s_code_end                                                 // 000000001DD4: BF9F0000
+	s_code_end                                                 // 000000001DD8: BF9F0000
+	s_code_end                                                 // 000000001DDC: BF9F0000
+	s_code_end                                                 // 000000001DE0: BF9F0000
+	s_code_end                                                 // 000000001DE4: BF9F0000
+	s_code_end                                                 // 000000001DE8: BF9F0000
+	s_code_end                                                 // 000000001DEC: BF9F0000
+	s_code_end                                                 // 000000001DF0: BF9F0000
+	s_code_end                                                 // 000000001DF4: BF9F0000
+	s_code_end                                                 // 000000001DF8: BF9F0000
+	s_code_end                                                 // 000000001DFC: BF9F0000
