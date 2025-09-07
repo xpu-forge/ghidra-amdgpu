@@ -13,4 +13,16 @@
     <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
   </language>
 
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
+           variant="gfx942"
+           version="1.0"
+           slafile="amdgpu_gfx942.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx942">
+    <description>AMD CDNA 3 GPU (gfx942 / MI300)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
 </language_definitions>

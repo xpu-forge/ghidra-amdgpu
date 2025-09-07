@@ -210,8 +210,8 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
         int mach = flags & 0xFF;
         // RDNA 3: gfx1100-gfx1103
         if (mach >= 0x41 && mach <= 0x46) return "gfx1100";
-        // CDNA 3: gfx940/gfx942
-        if (mach >= 0x3C && mach <= 0x3F) return "gfx1100";
+        // CDNA 3: gfx940/gfx942 (MI300)
+        if (mach >= 0x3C && mach <= 0x3F) return "gfx942";
         // Default to gfx1100
         return "gfx1100";
     }

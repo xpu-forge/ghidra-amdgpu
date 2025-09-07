@@ -138,3 +138,37 @@
     local a:4 = flat_vaddr;
     flat_vdst = *[lds]:4 a;
 }
+
+# DS_BPERMUTE_B32 - cross-lane broadcast permute via LDS hardware (no actual LDS access)
+:DS_BPERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x33 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local lane:4 = flat_vaddr;
+    local src:4 = flat_vdata;
+    flat_vdst = DsBpermute(lane, src);
+}
+
+# DS_PERMUTE_B32 - cross-lane forward permute via LDS hardware
+:DS_PERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x32 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local lane:4 = flat_vaddr;
+    local src:4 = flat_vdata;
+    flat_vdst = DsPermute(lane, src);
+}
+
+# DS_ADD_U32 - LDS atomic add
+:DS_ADD_U32 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x00 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    local val:4 = *[lds]:4 a;
+    *[lds]:4 a = val + flat_vdata;
+}
+
+# ============================================================================
+# BUFFER - Buffer resource instructions
+# GFX11: [31:26]=111000
+# ============================================================================
+
+:BUFFER_GL0_INV is flat_enc=0b111000 & flat_op=0x2B & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    MemBar();
+}
+
+:BUFFER_GL1_INV is flat_enc=0b111000 & flat_op=0x2C & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    MemBar();
+}

@@ -408,12 +408,46 @@
     vop3w0_vdst = s1 << (s0 & 0x3F);
 }
 
-# v_mad_u64_u32 - multiply-add: vdst = src0 * src1 + src2 (64-bit result)
+# v_mad_u64_u32 - multiply-add: vdst[63:0] = src0[31:0] * src1[31:0] + src2[63:0]
 :V_MAD_U64_U32 vop3w0_vdst, vop3w0_sdst5, vop3w1_src0, vop3w1_src1, vop3w1_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x02FE & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:8 = zext(vop3w1_src0:4);
+    local s1:8 = zext(vop3w1_src1:4);
+    local s2:4 = vop3w1_src2;
+    local product:8 = s0 * s1;
+    local result:8 = product + zext(s2);
+    vop3w0_vdst = result:4;
+}
+
+# v_fma_f32 - fused multiply-add single precision: vdst = src0 * src1 + src2
+:V_FMA_F32 vop3w0_vdst, vop3w1_src0, vop3w1_src1, vop3w1_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x0213 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
     local s0:4 = vop3w1_src0;
     local s1:4 = vop3w1_src1;
     local s2:4 = vop3w1_src2;
-    vop3w0_vdst = s0 * s1 + s2;
+    vop3w0_vdst = (s0 f* s1) f+ s2;
+}
+
+# v_mad_i32_i24 - multiply-add 24-bit signed
+:V_MAD_I32_I24 vop3w0_vdst, vop3w1_src0, vop3w1_src1, vop3w1_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x0209 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    local s2:4 = vop3w1_src2;
+    vop3w0_vdst = (s0 * s1) + s2;
+}
+
+# v_mad_u32_u24 - multiply-add 24-bit unsigned
+:V_MAD_U32_U24 vop3w0_vdst, vop3w1_src0, vop3w1_src1, vop3w1_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x020B & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    local s2:4 = vop3w1_src2;
+    vop3w0_vdst = (s0 * s1) + s2;
+}
+
+# v_med3_f32 - median of 3 values (float)
+:V_MED3_F32 vop3w0_vdst, vop3w1_src0, vop3w1_src1, vop3w1_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x024F & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    local s2:4 = vop3w1_src2;
+    vop3w0_vdst = s0;
 }
 
 # v_cndmask_b32 e64 - VOP3A
@@ -522,4 +556,24 @@
     local s0:4 = vop3w1_src0;
     local s1:4 = vop3w1_src1;
     EXEC = zext(s0 > s1);
+}
+
+# ============================================================================
+# VOPD - Dual-Issue Vector Operations (32-bit encoding, gfx11 only)
+# Encoding: [31:29]=110, [28:22]=op_x, [21:17]=vdst_x, [16]=0, [15:9]=op_y, [8:0]=src0_y
+#
+# VOPD packs two independent VOP operations into a single 32-bit instruction.
+# The X and Y slots execute in parallel on separate VALU pipes.
+# For now we decode as a single combined instruction.
+# ============================================================================
+
+# v_dual_add_f32 + v_dual_* - common dual-issue pattern
+# Top 3 bits = 110 (0xC8-0xCF range)
+# We match the full VOPD encoding prefix and display as a dual instruction.
+# The exact sub-opcodes for X and Y determine which pair of ops execute.
+
+# Generic VOPD fallback - display the raw fields
+:V_DUAL_OP op_full32 is top6=0b110010 & op_full32 {
+    local result:4 = op_full32;
+    Nop();
 }

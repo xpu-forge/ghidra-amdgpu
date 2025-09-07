@@ -1,0 +1,64 @@
+# ============================================================================
+# AMD GPU CDNA-Specific Instructions
+# Target: gfx942 (CDNA 3 / MI300)
+#
+# MFMA (Matrix Fused Multiply-Add) instructions for AI/HPC workloads.
+# These use VOP3-style 64-bit encoding with src0, src1, and vdst as
+# the accumulator input/output.
+# ============================================================================
+
+# V_MFMA_F32_16X16X16_F16 - FP16 input, FP32 accumulator, 16x16x16 tile
+:V_MFMA_F32_16X16X16_F16 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x0258 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_F32_32X32X8_F16 - FP16 input, FP32 accumulator, 32x32x8 tile
+:V_MFMA_F32_32X32X8_F16 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x0259 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_F32_16X16X16_BF16 - BF16 input, FP32 accumulator, 16x16x16 tile
+:V_MFMA_F32_16X16X16_BF16 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x025C & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_F32_32X32X8_BF16 - BF16 input, FP32 accumulator, 32x32x8 tile
+:V_MFMA_F32_32X32X8_BF16 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x025D & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_I32_16X16X32_I8 - INT8 input, INT32 accumulator, 16x16x32 tile
+:V_MFMA_I32_16X16X32_I8 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x0262 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_I32_32X32X16_I8 - INT8 input, INT32 accumulator, 32x32x16 tile
+:V_MFMA_I32_32X32X16_I8 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x0263 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_F32_16X16X32_FP8 - FP8 input, FP32 accumulator, 16x16x32 tile
+:V_MFMA_F32_16X16X32_FP8 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x0268 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
+
+# V_MFMA_F64_16X16X4_F64 - FP64 input/output, 16x16x4 tile (scientific computing)
+:V_MFMA_F64_16X16X4_F64 vop3w0_vdst, vop3w1_src0, vop3w1_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x026E & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3w1_src0 & vop3w1_src1 & vop3w1_src2 {
+    local s0:4 = vop3w1_src0;
+    local s1:4 = vop3w1_src1;
+    vop3w0_vdst = MfmaF32(s0, s1, vop3w0_vdst);
+}
