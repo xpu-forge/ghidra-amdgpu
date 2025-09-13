@@ -102,3 +102,11 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
 :S_ICACHE_INV is sopp_enc=0b101111111 & sopp_op=0x13 & sopp_simm16 {
     MemBar();
 }
+
+:S_SET_INST_PREFETCH_DISTANCE sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x04 & sopp_simm16 & sopp_simm16u {
+    Nop();
+}
+
+:S_WAITCNT_DEPCTR sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x08 & sopp_simm16 & sopp_simm16u {
+    WaitCnt(sopp_simm16u:2);
+}
