@@ -1,4 +1,6 @@
-// Disassemble all executable blocks in GPU code objects
+// Disassemble all executable blocks in GPU code objects.
+// AMD GPU kernels have a 256-byte Kernel Descriptor (KD) at the start of .text,
+// followed by the actual instruction stream. The code entry offset is at KD+16.
 // @category AMDGPU
 
 import ghidra.app.script.GhidraScript;
@@ -14,46 +16,72 @@ public class DisassembleEntry extends GhidraScript {
         int blockCount = 0;
 
         for (MemoryBlock block : memory.getBlocks()) {
-            if (block.isExecute() && block.isInitialized()) {
-                Address start = block.getStart();
-                Address end = block.getEnd();
-                long size = block.getSize();
-                String name = block.getName();
+            if (!block.isExecute() || !block.isInitialized()) continue;
 
-                println("Disassembling block: " + name + " [" + start + " - " + end + "] (" + size + " bytes)");
+            Address blockStart = block.getStart();
+            long blockSize = block.getSize();
+            String name = block.getName();
 
-                // Disassemble the entire block
-                disassemble(start);
+            println("Processing block: " + name + " [" + blockStart + "] (" + blockSize + " bytes)");
 
-                // Create function from block name if it looks like a kernel
-                String funcName = name;
-                if (name.startsWith(".text.")) {
-                    funcName = name.substring(6);
-                } else if (name.equals(".text")) {
-                    funcName = "_kernel";
-                }
-
-                // Only create function if one doesn't already exist
-                Function existing = getFunctionAt(start);
-                if (existing == null) {
-                    try {
-                        createFunction(start, funcName);
-                        println("  Created function: " + funcName);
-                    } catch (Exception e) {
-                        println("  Function creation skipped: " + e.getMessage());
+            // AMD GPU code objects: .text starts with a 256-byte Kernel Descriptor
+            // The kernel_code_entry_byte_offset is at KD offset 16 (8 bytes, LE)
+            // The actual code entry = blockStart + kernel_code_entry_byte_offset
+            if (blockSize >= 256) {
+                try {
+                    // Read kernel_code_entry_byte_offset from KD+16
+                    Address kdOffsetAddr = blockStart.add(16);
+                    long codeEntryOffset = 0;
+                    if (memory.contains(kdOffsetAddr)) {
+                        byte[] offsetBytes = new byte[8];
+                        memory.getBytes(kdOffsetAddr, offsetBytes);
+                        codeEntryOffset = (offsetBytes[0] & 0xFFL) |
+                                         ((offsetBytes[1] & 0xFFL) << 8) |
+                                         ((offsetBytes[2] & 0xFFL) << 16) |
+                                         ((offsetBytes[3] & 0xFFL) << 24) |
+                                         ((offsetBytes[4] & 0xFFL) << 32) |
+                                         ((offsetBytes[5] & 0xFFL) << 40) |
+                                         ((offsetBytes[6] & 0xFFL) << 48) |
+                                         ((offsetBytes[7] & 0xFFL) << 56);
                     }
-                }
-                blockCount++;
-            }
-        }
 
-        if (blockCount == 0) {
-            println("No executable blocks found. Attempting to disassemble from address 0.");
-            Address addr = currentProgram.getAddressFactory().getDefaultAddressSpace().getAddress(0);
-            if (memory.contains(addr)) {
-                disassemble(addr);
-                createFunction(addr, "_entry");
+                    if (codeEntryOffset >= 64 && codeEntryOffset < blockSize) {
+                        Address codeStart = blockStart.add(codeEntryOffset);
+                        println("  Kernel Descriptor found: code entry at offset 0x" +
+                                Long.toHexString(codeEntryOffset) + " -> " + codeStart);
+
+                        disassemble(codeStart);
+
+                        // Extract kernel name
+                        String funcName = name.startsWith(".text.") ? name.substring(6) :
+                                          name.equals(".text") ? "_kernel" : name;
+
+                        if (getFunctionAt(codeStart) == null) {
+                            try {
+                                createFunction(codeStart, funcName);
+                                println("  Created function: " + funcName + " at " + codeStart);
+                            } catch (Exception e) {
+                                println("  Function creation skipped: " + e.getMessage());
+                            }
+                        }
+                        blockCount++;
+                        continue;
+                    }
+                } catch (Exception e) {
+                    println("  KD parsing failed: " + e.getMessage());
+                }
             }
+
+            // Fallback: just disassemble from block start
+            disassemble(blockStart);
+            String funcName = name.startsWith(".text.") ? name.substring(6) :
+                              name.equals(".text") ? "_kernel" : name;
+            if (getFunctionAt(blockStart) == null) {
+                try {
+                    createFunction(blockStart, funcName);
+                } catch (Exception e) { /* skip */ }
+            }
+            blockCount++;
         }
 
         println("Disassembled " + blockCount + " executable block(s)");

@@ -114,7 +114,7 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
 
             AddressSpace globalSpace = program.getAddressFactory().getDefaultAddressSpace();
             AddressSpace ldsSpace = program.getAddressFactory().getAddressSpace("lds");
-            long textLoadAddr = 0;
+            long textFallbackAddr = 0;
 
             for (int i = 0; i < shnum; i++) {
                 long shEntryOff = shoff + (long) i * shentsize;
@@ -142,7 +142,10 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
 
                 if (name.startsWith(".text")) {
                     byte[] data = reader.readByteArray(shFileOff, (int) shSize);
-                    Address addr = globalSpace.getAddress(textLoadAddr);
+                    // Use the section's actual virtual address from the ELF header
+                    // AMD GPU code objects have real VAs (e.g., 0x1A00 for kernels)
+                    long loadAddr = (shAddr != 0) ? shAddr : textFallbackAddr;
+                    Address addr = globalSpace.getAddress(loadAddr);
                     InputStream is = new java.io.ByteArrayInputStream(data);
                     MemoryBlock block = memory.createInitializedBlock(
                         name, addr, is, data.length, monitor, false);
@@ -163,8 +166,8 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                             log.appendMsg("Function creation: " + e.getMessage());
                         }
                     }
-                    textLoadAddr += shSize;
-                    textLoadAddr = (textLoadAddr + 0xFF) & ~0xFFL;
+                    textFallbackAddr = loadAddr + shSize;
+                    textFallbackAddr = (textFallbackAddr + 0xFF) & ~0xFFL;
                     log.appendMsg("Loaded: " + name + " (" + shSize + " bytes) at " + addr);
 
                 } else if (name.equals(".note") || name.startsWith(".note.")) {
@@ -184,7 +187,7 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                 } else if (name.equals(".rodata") || name.startsWith(".rodata.")) {
                     byte[] data = reader.readByteArray(shFileOff, (int) shSize);
                     try {
-                        Address addr = globalSpace.getAddress(0x10000000L + textLoadAddr);
+                        Address addr = globalSpace.getAddress(0x10000000L + textFallbackAddr);
                         InputStream is = new java.io.ByteArrayInputStream(data);
                         MemoryBlock block = memory.createInitializedBlock(
                             name, addr, is, data.length, monitor, false);
