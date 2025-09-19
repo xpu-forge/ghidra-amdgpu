@@ -8,16 +8,16 @@
 # Encoding: [31]=0, [30:25]=opcode, [24:17]=vdst, [16:9]=vsrc1, [8:0]=src0
 #
 # GFX11 VOP2 opcodes (bits[30:25]):
-#   0x00=v_cndmask_b32, 0x03=v_add_f32, 0x04=v_sub_f32, 0x05=v_subrev_f32,
+#   0x01=v_cndmask_b32, 0x03=v_add_f32, 0x04=v_sub_f32, 0x05=v_subrev_f32,
 #   0x08=v_mul_f32, 0x09=v_mul_i32_i24, 0x0B=v_mul_u32_u24,
 #   0x0F=v_min_f32, 0x10=v_max_f32,
 #   0x11=v_min_i32, 0x12=v_max_i32, 0x13=v_min_u32, 0x14=v_max_u32,
-#   0x16=v_lshrrev_b32, 0x17=v_ashrrev_i32, 0x18=v_lshlrev_b32,
-#   0x19=v_and_b32, 0x1A=v_or_b32, 0x1B=v_xor_b32,
+#   0x19=v_lshrrev_b32, 0x1A=v_ashrrev_i32, 0x18=v_lshlrev_b32,
+#   0x1B=v_and_b32, 0x1C=v_or_b32, 0x1D=v_xor_b32,
 #   0x20=v_add_nc_u32, 0x2B=v_fmac_f32
 # ============================================================================
 
-:V_CNDMASK_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x00 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_CNDMASK_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x01 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     local src0:4 = vop2_src0;
     if (VCC != 0) goto <use_vsrc1>;
     vop2_vdst = src0;
@@ -109,11 +109,11 @@
     <done>
 }
 
-:V_LSHRREV_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x16 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_LSHRREV_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x19 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     vop2_vdst = vop2_vsrc1 >> (vop2_src0 & 0x1F);
 }
 
-:V_ASHRREV_I32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x17 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_ASHRREV_I32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1A & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     vop2_vdst = vop2_vsrc1 s>> (vop2_src0 & 0x1F);
 }
 
@@ -121,17 +121,17 @@
     vop2_vdst = vop2_vsrc1 << (vop2_src0 & 0x1F);
 }
 
-:V_AND_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x19 & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_AND_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1B & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     local src0:4 = vop2_src0;
     vop2_vdst = src0 & vop2_vsrc1;
 }
 
-:V_OR_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1A & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_OR_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1C & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     local src0:4 = vop2_src0;
     vop2_vdst = src0 | vop2_vsrc1;
 }
 
-:V_XOR_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1B & vop2_vdst & vop2_src0 & vop2_vsrc1 {
+:V_XOR_B32 vop2_vdst, vop2_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1D & vop2_vdst & vop2_src0 & vop2_vsrc1 {
     local src0:4 = vop2_src0;
     vop2_vdst = src0 ^ vop2_vsrc1;
 }
@@ -209,7 +209,7 @@
     vop1_vdst = vop1_src0;
 }
 
-:V_BFREV_B32 vop1_vdst, vop1_src0 is vop1_enc=0b0111111 & vop1_op=0x1C & vop1_vdst & vop1_src0 {
+:V_BFREV_B32 vop1_vdst, vop1_src0 is vop1_enc=0b0111111 & vop1_op=0x38 & vop1_vdst & vop1_src0 {
     vop1_vdst = vop1_src0;
 }
 
@@ -327,35 +327,36 @@
 # v_cmp_* writes VCC, v_cmpx_* writes EXEC
 #
 # GFX11 VOPC opcodes (bits[24:17]):
-#   Float compares: 0x01=lt, 0x02=eq, 0x03=le, 0x04=gt, 0x05=ne, 0x06=ge
-#   Float cmpx:     0x41=lt, 0x42=eq, 0x43=le, 0x44=gt, 0x45=ne, 0x46=ge
-#   Int32 compares: 0x81=lt, 0x82=eq, 0x83=le, 0x84=gt, 0x85=ne, 0x86=ge
+#   Float compares: 0x11=lt, 0x12=eq, 0x13=le, 0x14=gt, 0x15=ne, 0x16=ge
+#   Float cmpx:     0x91=lt, 0x92=eq, 0x93=le, 0x94=gt, 0x95=ne, 0x96=ge
+#   Int32 compares: 0x41=lt, 0x42=eq, 0x43=le, 0x44=gt, 0x45=ne, 0x46=ge
 #   Int32 cmpx:     0xC1=lt, 0xC2=eq, 0xC3=le, 0xC4=gt, 0xC5=ne, 0xC6=ge
-#   Uint32 compares:0xC9=lt, 0xCA=eq, 0xCB=le, 0xCC=gt, 0xCD=ne, 0xCE=ge
+#   Uint32 compares:0x49=lt, 0x4A=eq, 0x4B=le, 0x4C=gt, 0x4D=ne, 0x4E=ge
+#   Uint32 cmpx:    0xC9=lt, 0xCA=eq, 0xCC=gt, 0xCD=ne
 # ============================================================================
 
 # Float v_cmp_*
-:V_CMP_LT_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x01 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LT_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x11 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw f< vopc_vsrc1);
 }
 
-:V_CMP_EQ_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x02 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_EQ_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x12 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw f== vopc_vsrc1);
 }
 
-:V_CMP_LE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x03 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x13 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw f<= vopc_vsrc1);
 }
 
-:V_CMP_GT_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x04 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GT_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x14 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw f> vopc_vsrc1);
 }
 
-:V_CMP_NE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x05 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_NE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x15 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(!(vopc_src0_raw f== vopc_vsrc1));
 }
 
-:V_CMP_GE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x06 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GE_F32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x16 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw f>= vopc_vsrc1);
 }
 
@@ -406,27 +407,27 @@
 }
 
 # Int32 v_cmp_*
-:V_CMP_LT_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x81 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LT_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x41 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw s< vopc_vsrc1);
 }
 
-:V_CMP_EQ_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x82 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_EQ_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x42 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw == vopc_vsrc1);
 }
 
-:V_CMP_LE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x83 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x43 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw s<= vopc_vsrc1);
 }
 
-:V_CMP_GT_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x84 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GT_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x44 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw s> vopc_vsrc1);
 }
 
-:V_CMP_NE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x85 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_NE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x45 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw != vopc_vsrc1);
 }
 
-:V_CMP_GE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x86 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GE_I32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x46 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw s>= vopc_vsrc1);
 }
 
@@ -448,44 +449,44 @@
 }
 
 # Uint32 v_cmp_*
-:V_CMP_LT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xC9 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x49 & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw < vopc_vsrc1);
 }
 
-:V_CMP_EQ_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCA & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_EQ_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4A & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw == vopc_vsrc1);
 }
 
-:V_CMP_LE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCB & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_LE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4B & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw <= vopc_vsrc1);
 }
 
-:V_CMP_GT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCC & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4C & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw > vopc_vsrc1);
 }
 
-:V_CMP_NE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCD & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_NE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4D & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw != vopc_vsrc1);
 }
 
-:V_CMP_GE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCE & vopc_src0_raw & vopc_vsrc1 {
+:V_CMP_GE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4E & vopc_src0_raw & vopc_vsrc1 {
     VCC = zext(vopc_src0_raw >= vopc_vsrc1);
 }
 
 # Uint32 v_cmpx_*
-:V_CMPX_EQ_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xD2 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMPX_EQ_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCA & vopc_src0_raw & vopc_vsrc1 {
     EXEC = zext(vopc_src0_raw == vopc_vsrc1);
 }
 
-:V_CMPX_LT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xD1 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMPX_LT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xC9 & vopc_src0_raw & vopc_vsrc1 {
     EXEC = zext(vopc_src0_raw < vopc_vsrc1);
 }
 
-:V_CMPX_GT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xD4 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMPX_GT_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCC & vopc_src0_raw & vopc_vsrc1 {
     EXEC = zext(vopc_src0_raw > vopc_vsrc1);
 }
 
-:V_CMPX_NE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xD5 & vopc_src0_raw & vopc_vsrc1 {
+:V_CMPX_NE_U32 vopc_src0_raw, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0xCD & vopc_src0_raw & vopc_vsrc1 {
     EXEC = zext(vopc_src0_raw != vopc_vsrc1);
 }
 
