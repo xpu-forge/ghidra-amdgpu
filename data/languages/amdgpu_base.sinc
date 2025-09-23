@@ -237,6 +237,10 @@ define token instr32(32)
     vopc_vsrc1  = (9,16)
     vopc_src0_raw   = (0,8)
 
+    # Sub-fields of 9-bit src0 for register resolution
+    src0_regidx = (0,7)      # low 8 bits = register index
+    src0_is_vgpr = (8,8)     # bit 8: 0=SGPR/special/const, 1=VGPR
+
     # --- SMEM (gfx11): [31:26]=111101 ---
     smem_enc    = (26,31)
     smem_op     = (18,25)
@@ -418,6 +422,28 @@ attach variables [ smem_sbase ] [
     S48  S49  S50  S51  S52  S53  S54  S55
     S56  S57  S58  S59  S60  S61  S62  S63
 ];
+
+# ----------------------------------------------------------------------------
+# VOP src0 Sub-Table (9-bit source operand resolution)
+# ----------------------------------------------------------------------------
+# 9-bit src0: 0-105=SGPR, 106=VCC, 112=EXEC, 124=M0, 128-192=inline const,
+#             255=literal, 256-511=VGPR (index & 0xFF)
+#
+# When src0_is_vgpr=1 (bit8=1), read from VGPR[src0_regidx]
+# When src0_is_vgpr=0 and src0_regidx < 106, read from SGPR[src0_regidx]
+# Otherwise use the raw value (constants, special regs)
+
+# VGPR source (bit 8 = 1): reads from the vector register file
+vop_src0: src0_regidx is src0_is_vgpr=1 & src0_regidx {
+    local regoff:4 = src0_regidx * 4;
+    export *[register]:4 regoff;
+}
+
+# SGPR source (bit 8 = 0, index < 106): reads from the scalar register file
+vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
+    local regoff:4 = 0x400 + src0_regidx * 4;
+    export *[register]:4 regoff;
+}
 
 # ----------------------------------------------------------------------------
 # User-defined P-code Operations
