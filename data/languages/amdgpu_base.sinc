@@ -277,6 +277,14 @@ define token instr32ext(32)
     vop3w1_neg    = (29,31)
     vop3w1_omod   = (27,28)
 
+    # Sub-fields for VOP3 register resolution
+    vop3_s0_idx   = (0,7)
+    vop3_s0_hi    = (8,8)
+    vop3_s1_idx   = (9,16)
+    vop3_s1_hi    = (17,17)
+    vop3_s2_idx   = (18,25)
+    vop3_s2_hi    = (26,26)
+
     # SMEM second dword: offset[20:0], soffset[31:25]
     smem_ext_offset = (0,20) signed
     smem_ext_soffset = (25,31)
@@ -442,6 +450,37 @@ vop_src0: src0_regidx is src0_is_vgpr=1 & src0_regidx {
 # SGPR source (bit 8 = 0, index < 106): reads from the scalar register file
 vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
     local regoff:4 = 0x400 + src0_regidx * 4;
+    export *[register]:4 regoff;
+}
+
+# VOP3 source sub-tables (in extension token)
+# src0 in VOP3 second dword (bits 8:0)
+vop3_src0: vop3_s0_idx is vop3_s0_hi=1 & vop3_s0_idx {
+    local regoff:4 = vop3_s0_idx * 4;
+    export *[register]:4 regoff;
+}
+vop3_src0: vop3_s0_idx is vop3_s0_hi=0 & vop3_s0_idx {
+    local regoff:4 = 0x400 + vop3_s0_idx * 4;
+    export *[register]:4 regoff;
+}
+
+# src1 in VOP3 second dword (bits 17:9)
+vop3_src1: vop3_s1_idx is vop3_s1_hi=1 & vop3_s1_idx {
+    local regoff:4 = vop3_s1_idx * 4;
+    export *[register]:4 regoff;
+}
+vop3_src1: vop3_s1_idx is vop3_s1_hi=0 & vop3_s1_idx {
+    local regoff:4 = 0x400 + vop3_s1_idx * 4;
+    export *[register]:4 regoff;
+}
+
+# src2 in VOP3 second dword (bits 26:18)
+vop3_src2: vop3_s2_idx is vop3_s2_hi=1 & vop3_s2_idx {
+    local regoff:4 = vop3_s2_idx * 4;
+    export *[register]:4 regoff;
+}
+vop3_src2: vop3_s2_idx is vop3_s2_hi=0 & vop3_s2_idx {
+    local regoff:4 = 0x400 + vop3_s2_idx * 4;
     export *[register]:4 regoff;
 }
 
