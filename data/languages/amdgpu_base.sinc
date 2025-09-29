@@ -306,8 +306,9 @@ define token instr32ext(32)
 # ----------------------------------------------------------------------------
 
 # 7-bit scalar dest fields (128 entries)
-# 0-105=SGPR, 106=VCC_LO, 107=VCC_HI, 108=FLAT_SCRATCH_LO, 109=FLAT_SCRATCH_HI,
-# 112=EXEC, 113=EXEC_HI, 124=M0, 127=SCC
+# GFX11 register encoding:
+# 0-105=SGPR, 106=VCC_LO, 107=VCC_HI, 108-123=TTMP/reserved,
+# 124=M0, 125=NULL, 126=EXEC_LO, 127=EXEC_HI
 attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
     S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
     S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
@@ -322,9 +323,9 @@ attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
     S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
     S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI _ _ # 104-111
-    EXEC EXEC_HI _ _ _ _ _ _                    # 112-119
-    _ _ _ _ M0 _ _ SCC                          # 120-127
+    S104 S105 VCC  VCC_HI _ _ _ _               # 104-111
+    _ _ _ _ _ _ _ _                             # 112-119
+    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
 ];
 
 # 8-bit scalar source fields (256 entries)
@@ -342,9 +343,9 @@ attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
     S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
     S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI _ _ # 104-111
-    EXEC EXEC_HI _ _ _ _ _ _                    # 112-119
-    _ _ _ _ M0 _ _ SCC                          # 120-127
+    S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
+    _ _ _ _ _ _ _ _                             # 112-119
+    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
     _ _ _ _ _ _ _ _                             # 128-135 (inline int constants)
     _ _ _ _ _ _ _ _                             # 136-143
     _ _ _ _ _ _ _ _                             # 144-151
@@ -414,9 +415,9 @@ attach variables [ vop3w0_sdst5 flat_saddr ] [
     S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
     S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI _ _ # 104-111
-    EXEC EXEC_HI _ _ _ _ _ _                    # 112-119
-    _ _ _ _ M0 _ _ SCC                          # 120-127
+    S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
+    _ _ _ _ _ _ _ _                             # 112-119
+    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
 ];
 
 # SMEM base register (6-bit, SGPR pair index)
@@ -447,7 +448,27 @@ vop_src0: src0_regidx is src0_is_vgpr=1 & src0_regidx {
     export *[register]:4 regoff;
 }
 
-# SGPR source (bit 8 = 0, index < 106): reads from the scalar register file
+# Special register source: VCC (106)
+vop_src0: "VCC" is src0_is_vgpr=0 & src0_regidx=106 {
+    export VCC;
+}
+
+# Special register source: EXEC (126)
+vop_src0: "EXEC" is src0_is_vgpr=0 & src0_regidx=126 {
+    export EXEC;
+}
+
+# Special register source: M0 (124)
+vop_src0: "M0" is src0_is_vgpr=0 & src0_regidx=124 {
+    export M0;
+}
+
+# Inline constant 0 (128)
+vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 {
+    export 0:4;
+}
+
+# SGPR source (bit 8 = 0, general): reads from the scalar register file
 vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
     local regoff:4 = 0x400 + src0_regidx * 4;
     export *[register]:4 regoff;
