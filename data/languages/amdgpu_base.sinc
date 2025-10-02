@@ -265,6 +265,9 @@ define token instr32(32)
     top6        = (26,31)
     top7        = (25,31)
     top9        = (23,31)
+
+    # Raw field for bits(8,15) - used for SOP2/SOPC inline constants
+    raw_src1_8  = (8,15)
 ;
 
 define token instr32ext(32)

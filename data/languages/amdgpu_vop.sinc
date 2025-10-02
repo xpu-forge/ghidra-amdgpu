@@ -17,6 +17,100 @@
 #   0x20=v_add_nc_u32, 0x2B=v_fmac_f32
 # ============================================================================
 
+# ============================================================================
+# VOP2 with literal constant (64-bit: src0=0xFF means next dword is literal)
+# These MUST come before regular VOP2 to get priority matching.
+# ============================================================================
+
+:V_CNDMASK_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x01 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    if (VCC != 0) goto <use_vsrc1>;
+    vop2_vdst = lit;
+    goto <done>;
+    <use_vsrc1>
+    vop2_vdst = vop2_vsrc1;
+    <done>
+}
+
+:V_ADD_F32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x03 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit f+ vop2_vsrc1;
+}
+
+:V_SUB_F32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x04 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit f- vop2_vsrc1;
+}
+
+:V_SUBREV_F32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x05 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = vop2_vsrc1 f- lit;
+}
+
+:V_MUL_F32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x08 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit f* vop2_vsrc1;
+}
+
+:V_MUL_I32_I24 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x09 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit * vop2_vsrc1;
+}
+
+:V_MUL_U32_U24 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x0B & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit * vop2_vsrc1;
+}
+
+:V_LSHLREV_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x18 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = vop2_vsrc1 << (lit & 0x1F);
+}
+
+:V_LSHRREV_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x19 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = vop2_vsrc1 >> (lit & 0x1F);
+}
+
+:V_ASHRREV_I32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1A & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = vop2_vsrc1 s>> (lit & 0x1F);
+}
+
+:V_AND_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1B & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit & vop2_vsrc1;
+}
+
+:V_OR_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1C & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit | vop2_vsrc1;
+}
+
+:V_XOR_B32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x1D & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit ^ vop2_vsrc1;
+}
+
+:V_ADD_NC_U32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x25 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit + vop2_vsrc1;
+}
+
+:V_SUB_NC_U32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x26 & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = lit - vop2_vsrc1;
+}
+
+:V_FMAC_F32 vop2_vdst, ext_imm32u, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x2B & vop2_vdst & src0_is_vgpr=0 & src0_regidx=0xFF & vop2_vsrc1 ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop2_vdst = (lit f* vop2_vsrc1) f+ vop2_vdst;
+}
+
+# ============================================================================
+# Regular VOP2 (32-bit, no literal)
+# ============================================================================
+
 :V_CNDMASK_B32 vop2_vdst, vop_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x01 & vop2_vdst & vop_src0 & vop2_vsrc1 {
     local src0:4 = vop_src0;
     if (VCC != 0) goto <use_vsrc1>;
@@ -201,6 +295,25 @@
 }
 
 # ============================================================================
+# VOP1 with literal constant (64-bit: src0=0xFF means next dword is literal)
+# These MUST come before regular VOP1 to get priority matching.
+# ============================================================================
+
+:V_MOV_B32 vop1_vdst, ext_imm32u is vop1_enc=0b0111111 & vop1_op=0x01 & vop1_vdst & src0_is_vgpr=0 & src0_regidx=0xFF ; ext_imm32u {
+    vop1_vdst = ext_imm32u;
+}
+
+:V_CVT_F32_I32 vop1_vdst, ext_imm32u is vop1_enc=0b0111111 & vop1_op=0x05 & vop1_vdst & src0_is_vgpr=0 & src0_regidx=0xFF ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop1_vdst = int2float(lit);
+}
+
+:V_CVT_F32_U32 vop1_vdst, ext_imm32u is vop1_enc=0b0111111 & vop1_op=0x06 & vop1_vdst & src0_is_vgpr=0 & src0_regidx=0xFF ; ext_imm32u {
+    local lit:4 = ext_imm32u;
+    vop1_vdst = int2float(lit);
+}
+
+# ============================================================================
 # VOP1 - Vector ALU with one source (32-bit encoding)
 # Encoding: [31:25]=0111111, [24:17]=vdst, [16:9]=opcode, [8:0]=src0
 # ============================================================================
@@ -333,6 +446,89 @@
 #   Int32 cmpx:     0xC1=lt, 0xC2=eq, 0xC3=le, 0xC4=gt, 0xC5=ne, 0xC6=ge
 #   Uint32 compares:0x49=lt, 0x4A=eq, 0x4B=le, 0x4C=gt, 0x4D=ne, 0x4E=ge
 #   Uint32 cmpx:    0xC9=lt, 0xCA=eq, 0xCC=gt, 0xCD=ne
+# ============================================================================
+
+# ============================================================================
+# VOPC with literal constant (64-bit: src0=0xFF means next dword is literal)
+# ============================================================================
+
+# Float v_cmp_* with literal
+:V_CMP_LT_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x11 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u f< vopc_vsrc1);
+}
+
+:V_CMP_EQ_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x12 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u f== vopc_vsrc1);
+}
+
+:V_CMP_LE_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x13 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u f<= vopc_vsrc1);
+}
+
+:V_CMP_GT_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x14 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u f> vopc_vsrc1);
+}
+
+:V_CMP_NE_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x15 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(!(ext_imm32u f== vopc_vsrc1));
+}
+
+:V_CMP_GE_F32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x16 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u f>= vopc_vsrc1);
+}
+
+# Int32 v_cmp_* with literal
+:V_CMP_LT_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x41 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u s< vopc_vsrc1);
+}
+
+:V_CMP_EQ_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x42 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u == vopc_vsrc1);
+}
+
+:V_CMP_LE_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x43 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u s<= vopc_vsrc1);
+}
+
+:V_CMP_GT_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x44 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u s> vopc_vsrc1);
+}
+
+:V_CMP_NE_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x45 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u != vopc_vsrc1);
+}
+
+:V_CMP_GE_I32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x46 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u s>= vopc_vsrc1);
+}
+
+# Uint32 v_cmp_* with literal
+:V_CMP_LT_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x49 & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u < vopc_vsrc1);
+}
+
+:V_CMP_EQ_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4A & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u == vopc_vsrc1);
+}
+
+:V_CMP_LE_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4B & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u <= vopc_vsrc1);
+}
+
+:V_CMP_GT_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4C & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u > vopc_vsrc1);
+}
+
+:V_CMP_NE_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4D & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u != vopc_vsrc1);
+}
+
+:V_CMP_GE_U32 ext_imm32u, vopc_vsrc1 is vopc_enc=0b0111110 & vopc_op=0x4E & src0_is_vgpr=0 & src0_regidx=0xFF & vopc_vsrc1 ; ext_imm32u {
+    VCC = zext(ext_imm32u >= vopc_vsrc1);
+}
+
+# ============================================================================
+# Regular VOPC (32-bit, no literal)
 # ============================================================================
 
 # Float v_cmp_*
@@ -972,8 +1168,8 @@
 # Decode generically since the dual-issue pairing is complex.
 # ============================================================================
 
-# Generic VOPD (top6=0b110010, covers 0xC8-0xCB)
-:V_DUAL_OP op_full32 is top6=0b110010 & op_full32 {
+# Generic VOPD (top6=0b110010, covers 0xC8-0xCB) - 64-bit encoding
+:V_DUAL_OP op_full32 is top6=0b110010 & op_full32 ; ext_imm32u {
     local result:4 = op_full32;
     Nop();
 }

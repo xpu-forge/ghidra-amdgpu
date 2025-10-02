@@ -67,6 +67,172 @@
     SCC = zext(nz);
 }
 
+# --- SOP2 with inline integer constant in ssrc1 (128 <= ssrc1 <= 208) ---
+# We use sop2_ssrc1 value constraints to match specific inline constant values.
+# Since sop2_ssrc1 is attached to registers and indices 128+ map to '_', we need
+# a workaround: individual constructors per common constant value.
+# sop1_op is bits(8,15) raw - used in semantics but NOT as display operand.
+
+# --- Inline constant constructors: use specific sop2_ssrc1 values ---
+# For each SOP2 instruction that needs inline constants, we add constructors
+# matching specific constant values (0, 1, 2, 4, 8, 16, -1, -2, etc.)
+
+# Helper sub-table: sop2_iconst1 extracts inline constant from bits(8,15)
+# We use op_full32 (family symbol) and extract the ssrc1 byte from it.
+# Positive range: 128..192 -> 0..64
+sop2_iconst1: op_full32 is op_full32 & raw_src1_8>127 & raw_src1_8<193 {
+    local rawbyte:4 = (op_full32 >> 8) & 0xFF;
+    local val:4 = rawbyte - 128;
+    export val;
+}
+# Negative range: 193..208 -> -1..-16
+sop2_iconst1: op_full32 is op_full32 & raw_src1_8>192 & raw_src1_8<209 {
+    local rawbyte:4 = (op_full32 >> 8) & 0xFF;
+    local val:4 = 192 - rawbyte;
+    export val;
+}
+
+# Helper sub-table: sop2_iconst0 extracts inline constant from bits(0,7)
+sop2_iconst0: op_full32 is op_full32 & src0_regidx>127 & src0_regidx<193 {
+    local rawbyte:4 = op_full32 & 0xFF;
+    local val:4 = rawbyte - 128;
+    export val;
+}
+sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
+    local rawbyte:4 = op_full32 & 0xFF;
+    local val:4 = 192 - rawbyte;
+    export val;
+}
+
+:S_ADD_U32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=0 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 + imm;
+    SCC = zext(carry(sop2_ssrc0, imm));
+}
+
+:S_SUB_U32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=1 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 - imm;
+    local borrow:1 = (sop2_ssrc0 < imm);
+    SCC = zext(borrow);
+}
+
+:S_ADD_I32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=2 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 + imm;
+    SCC = zext(scarry(sop2_ssrc0, imm));
+}
+
+:S_SUB_I32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=3 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 - imm;
+    SCC = zext(sborrow(sop2_ssrc0, imm));
+}
+
+:S_ADDC_U32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=4 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local tmp:4 = sop2_ssrc0 + imm + zext(SCC);
+    local c:1 = carry(sop2_ssrc0, imm) | carry(sop2_ssrc0 + imm, zext(SCC));
+    SCC = zext(c);
+    sop2_sdst = tmp;
+}
+
+:S_LSHL_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=8 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 << (imm & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_LSHL_B64 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=9 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 << (imm & 0x3F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_LSHR_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=10 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 >> (imm & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_ASHR_I32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=12 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 s>> (imm & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_AND_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=22 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 & imm;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_OR_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=24 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 | imm;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_XOR_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=26 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 ^ imm;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_AND_NOT1_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=28 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 & ~imm;
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_MUL_I32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=42 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    sop2_sdst = sop2_ssrc0 * imm;
+}
+
+:S_CSELECT_B32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=36 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    if (SCC != 0) goto <true>;
+    sop2_sdst = imm;
+    goto <done>;
+    <true>
+    sop2_sdst = sop2_ssrc0;
+    <done>
+}
+
+:S_BFE_U32 sop2_sdst, sop2_ssrc0, sop2_iconst1 is sop2_enc=0b10 & sop2_op=46 & sop2_sdst & sop2_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local offset_val:4 = imm & 0x1F;
+    local width:4 = (imm >> 16) & 0x7F;
+    sop2_sdst = (sop2_ssrc0 >> offset_val) & ((1 << width) - 1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+# --- SOP2 with inline constant in ssrc0 (128 <= ssrc0 <= 208) ---
+
+:S_LSHL_B32 sop2_sdst, sop2_iconst0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=8 & sop2_sdst & sop2_iconst0 & sop2_ssrc1 {
+    local imm:4 = sop2_iconst0;
+    sop2_sdst = imm << (sop2_ssrc1 & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_LSHR_B32 sop2_sdst, sop2_iconst0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=10 & sop2_sdst & sop2_iconst0 & sop2_ssrc1 {
+    local imm:4 = sop2_iconst0;
+    sop2_sdst = imm >> (sop2_ssrc1 & 0x1F);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
 # --- Regular SOP2 (32-bit, no literal) ---
 
 :S_ADD_U32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=0 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
@@ -222,6 +388,24 @@
     SCC = zext(nz);
 }
 
+:S_NAND_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=32 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = ~(sop2_ssrc0 & sop2_ssrc1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_NOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=34 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = ~(sop2_ssrc0 | sop2_ssrc1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
+:S_XNOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=35 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
+    sop2_sdst = ~(sop2_ssrc0 ^ sop2_ssrc1);
+    local nz:1 = (sop2_sdst != 0);
+    SCC = zext(nz);
+}
+
 :S_CSELECT_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=36 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
     if (SCC != 0) goto <true>;
     sop2_sdst = sop2_ssrc1;
@@ -277,6 +461,12 @@
 # Encoding: [31:23]=101111101, [22:16]=sdst, [15:8]=opcode, [7:0]=ssrc0
 # ============================================================================
 
+# --- SOP1 with inline constant in ssrc0 ---
+:S_MOV_B32 sop1_sdst, sop2_iconst0 is sop1_enc=0b101111101 & sop1_op=0x00 & sop1_sdst & sop2_iconst0 {
+    sop1_sdst = sop2_iconst0;
+}
+
+# --- Regular SOP1 ---
 :S_MOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x00 & sop1_sdst & sop1_ssrc0 {
     sop1_sdst = sop1_ssrc0;
 }
@@ -334,23 +524,29 @@
 }
 
 :S_AND_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x20 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0 & EXEC;
-    local nz:1 = (EXEC != 0);
+    local prev:4 = EXEC;
+    local new_exec:4 = sop1_ssrc0 & prev;
+    sop1_sdst = prev;
+    EXEC = new_exec;
+    local nz:1 = (new_exec != 0);
     SCC = zext(nz);
 }
 
 :S_OR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x21 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0 | EXEC;
-    local nz:1 = (EXEC != 0);
+    local prev:4 = EXEC;
+    local new_exec:4 = sop1_ssrc0 | prev;
+    sop1_sdst = prev;
+    EXEC = new_exec;
+    local nz:1 = (new_exec != 0);
     SCC = zext(nz);
 }
 
 :S_XOR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x22 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0 ^ EXEC;
-    local nz:1 = (EXEC != 0);
+    local prev:4 = EXEC;
+    local new_exec:4 = sop1_ssrc0 ^ prev;
+    sop1_sdst = prev;
+    EXEC = new_exec;
+    local nz:1 = (new_exec != 0);
     SCC = zext(nz);
 }
 
@@ -369,9 +565,11 @@
 }
 
 :S_AND_NOT1_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x30 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0 & ~EXEC;
-    local nz:1 = (EXEC != 0);
+    local prev:4 = EXEC;
+    local new_exec:4 = sop1_ssrc0 & ~prev;
+    sop1_sdst = prev;
+    EXEC = new_exec;
+    local nz:1 = (new_exec != 0);
     SCC = zext(nz);
 }
 
@@ -379,6 +577,83 @@
 # SOPC - Scalar Compare
 # Encoding: [31:23]=101111110, [22:16]=opcode, [15:8]=ssrc1, [7:0]=ssrc0
 # ============================================================================
+
+# --- SOPC with inline integer constant in ssrc1 (128 <= ssrc1 <= 208) ---
+# Uses the sop2_iconst1 sub-table defined above.
+
+:S_CMP_EQ_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x00 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 == imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LG_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x01 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 != imm);
+    SCC = zext(result);
+}
+
+:S_CMP_GT_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x02 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 s> imm);
+    SCC = zext(result);
+}
+
+:S_CMP_GE_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x03 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 s>= imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LT_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x04 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 s< imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LE_I32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x05 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 s<= imm);
+    SCC = zext(result);
+}
+
+:S_CMP_EQ_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x06 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 == imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LG_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x07 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 != imm);
+    SCC = zext(result);
+}
+
+:S_CMP_GT_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x08 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 > imm);
+    SCC = zext(result);
+}
+
+:S_CMP_GE_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x09 & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 >= imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LT_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x0A & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 < imm);
+    SCC = zext(result);
+}
+
+:S_CMP_LE_U32 sopc_ssrc0, sop2_iconst1 is sopc_enc=0b101111110 & sopc_op=0x0B & sopc_ssrc0 & sop2_iconst1 {
+    local imm:4 = sop2_iconst1;
+    local result:1 = (sopc_ssrc0 <= imm);
+    SCC = zext(result);
+}
+
+# --- Regular SOPC ---
 
 :S_CMP_EQ_I32 sopc_ssrc0, sopc_ssrc1 is sopc_enc=0b101111110 & sopc_op=0x00 & sopc_ssrc0 & sopc_ssrc1 {
     local result:1 = (sopc_ssrc0 == sopc_ssrc1);

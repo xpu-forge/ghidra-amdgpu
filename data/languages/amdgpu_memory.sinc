@@ -9,42 +9,56 @@
 # Ext word: [31:25]=soffset, [20:0]=offset (signed)
 # ============================================================================
 
-:S_LOAD_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x00 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_LOAD_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x00 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x01 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_LOAD_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x01 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B256 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x02 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_LOAD_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x02 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B512 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x03 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_LOAD_B256 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x03 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_STORE_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x08 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_LOAD_B512 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x04 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+    local base:8 = zext(smem_sbase);
+    local off:4 = smem_ext_offset;
+    local addr:8 = base + zext(off);
+    smem_sdata = *:4 addr;
+}
+
+:S_STORE_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x08 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
     *:4 addr = smem_sdata;
 }
 
-:S_STORE_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x09 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+:S_STORE_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x09 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
+    local base:8 = zext(smem_sbase);
+    local off:4 = smem_ext_offset;
+    local addr:8 = base + zext(off);
+    *:4 addr = smem_sdata;
+}
+
+:S_STORE_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x0A & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
     local base:8 = zext(smem_sbase);
     local off:4 = smem_ext_offset;
     local addr:8 = base + zext(off);
@@ -135,6 +149,15 @@
     local off:4 = flat_offset;
     local addr:8 = va + sa + zext(off);
     *:4 addr = flat_vdata;
+}
+
+:GLOBAL_ATOMIC_SWAP_B32 flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x34 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = zext(flat_vaddr);
+    local sa:8 = zext(flat_saddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sa + zext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
 }
 
 :GLOBAL_ATOMIC_ADD_U32 flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x35 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
@@ -238,6 +261,13 @@
     local lane:4 = flat_vaddr;
     local src:4 = flat_vdata;
     flat_vdst = DsPermute(lane, src);
+}
+
+# DS_BPERMUTE_FI_B32 - cross-lane broadcast permute (full-wave, index-based)
+:DS_BPERMUTE_FI_B32 flat_vdst, flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0xB3 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local lane:4 = flat_vaddr;
+    local src:4 = flat_vdata;
+    flat_vdst = DsBpermute(lane, src);
 }
 
 # DS_ADD_U32 - LDS atomic add
