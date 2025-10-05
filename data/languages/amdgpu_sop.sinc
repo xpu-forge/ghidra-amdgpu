@@ -524,30 +524,21 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 :S_AND_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x20 & sop1_sdst & sop1_ssrc0 {
-    local prev:4 = EXEC;
-    local new_exec:4 = sop1_ssrc0 & prev;
-    sop1_sdst = prev;
-    EXEC = new_exec;
-    local nz:1 = (new_exec != 0);
-    SCC = zext(nz);
+    sop1_sdst = EXEC;
+    EXEC = sop1_ssrc0;
+    SCC = zext(EXEC != 0);
 }
 
 :S_OR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x21 & sop1_sdst & sop1_ssrc0 {
-    local prev:4 = EXEC;
-    local new_exec:4 = sop1_ssrc0 | prev;
-    sop1_sdst = prev;
-    EXEC = new_exec;
-    local nz:1 = (new_exec != 0);
-    SCC = zext(nz);
+    sop1_sdst = EXEC;
+    EXEC = sop1_ssrc0;
+    SCC = zext(EXEC != 0);
 }
 
 :S_XOR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x22 & sop1_sdst & sop1_ssrc0 {
-    local prev:4 = EXEC;
-    local new_exec:4 = sop1_ssrc0 ^ prev;
-    sop1_sdst = prev;
-    EXEC = new_exec;
-    local nz:1 = (new_exec != 0);
-    SCC = zext(nz);
+    sop1_sdst = EXEC;
+    EXEC = sop1_ssrc0;
+    SCC = zext(EXEC != 0);
 }
 
 :S_CMOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x02 & sop1_sdst & sop1_ssrc0 {
@@ -565,12 +556,9 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 :S_AND_NOT1_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x30 & sop1_sdst & sop1_ssrc0 {
-    local prev:4 = EXEC;
-    local new_exec:4 = sop1_ssrc0 & ~prev;
-    sop1_sdst = prev;
-    EXEC = new_exec;
-    local nz:1 = (new_exec != 0);
-    SCC = zext(nz);
+    sop1_sdst = EXEC;
+    EXEC = sop1_ssrc0;
+    SCC = zext(EXEC != 0);
 }
 
 # ============================================================================
@@ -803,9 +791,7 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 :S_WAITCNT_VSCNT sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x18 & sopk_sdst & sopk_simm16 {
-    WaitCnt(sopk_simm16:2);
 }
 
 :S_WAITCNT_LGKMCNT sopk_simm16 is sopk_enc=0b1011 & sopk_op=0x1B & sopk_sdst & sopk_simm16 {
-    WaitCnt(sopk_simm16:2);
 }

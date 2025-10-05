@@ -246,6 +246,7 @@ define token instr32(32)
     smem_op     = (18,25)
     smem_sdata  = (6,12)
     smem_sbase  = (0,5)
+    smem_sbase_raw = (0,5)
 
     # --- VOP3 first dword: [31:26]=1101xx ---
     vop3w0_enc  = (26,31)
@@ -253,6 +254,7 @@ define token instr32(32)
     vop3w0_clamp = (15,15)
     vop3w0_sdst5 = (8,14)
     vop3w0_vdst = (0,7)
+    vop3w0_vdst_raw = (0,7)
 
     # --- FLAT/GLOBAL first dword: [31:26]=110111 ---
     flat_enc    = (26,31)
@@ -466,10 +468,89 @@ vop_src0: "M0" is src0_is_vgpr=0 & src0_regidx=124 {
     export M0;
 }
 
-# Inline constant 0 (128)
-vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 {
-    export 0:4;
-}
+# Inline integer constants (128=0, 129=1, ..., 192=64)
+vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:4; }
+vop_src0: "1" is src0_is_vgpr=0 & src0_regidx=129 { export 1:4; }
+vop_src0: "2" is src0_is_vgpr=0 & src0_regidx=130 { export 2:4; }
+vop_src0: "3" is src0_is_vgpr=0 & src0_regidx=131 { export 3:4; }
+vop_src0: "4" is src0_is_vgpr=0 & src0_regidx=132 { export 4:4; }
+vop_src0: "5" is src0_is_vgpr=0 & src0_regidx=133 { export 5:4; }
+vop_src0: "6" is src0_is_vgpr=0 & src0_regidx=134 { export 6:4; }
+vop_src0: "7" is src0_is_vgpr=0 & src0_regidx=135 { export 7:4; }
+vop_src0: "8" is src0_is_vgpr=0 & src0_regidx=136 { export 8:4; }
+vop_src0: "9" is src0_is_vgpr=0 & src0_regidx=137 { export 9:4; }
+vop_src0: "10" is src0_is_vgpr=0 & src0_regidx=138 { export 10:4; }
+vop_src0: "11" is src0_is_vgpr=0 & src0_regidx=139 { export 11:4; }
+vop_src0: "12" is src0_is_vgpr=0 & src0_regidx=140 { export 12:4; }
+vop_src0: "13" is src0_is_vgpr=0 & src0_regidx=141 { export 13:4; }
+vop_src0: "14" is src0_is_vgpr=0 & src0_regidx=142 { export 14:4; }
+vop_src0: "15" is src0_is_vgpr=0 & src0_regidx=143 { export 15:4; }
+vop_src0: "16" is src0_is_vgpr=0 & src0_regidx=144 { export 16:4; }
+vop_src0: "17" is src0_is_vgpr=0 & src0_regidx=145 { export 17:4; }
+vop_src0: "18" is src0_is_vgpr=0 & src0_regidx=146 { export 18:4; }
+vop_src0: "19" is src0_is_vgpr=0 & src0_regidx=147 { export 19:4; }
+vop_src0: "20" is src0_is_vgpr=0 & src0_regidx=148 { export 20:4; }
+vop_src0: "21" is src0_is_vgpr=0 & src0_regidx=149 { export 21:4; }
+vop_src0: "22" is src0_is_vgpr=0 & src0_regidx=150 { export 22:4; }
+vop_src0: "23" is src0_is_vgpr=0 & src0_regidx=151 { export 23:4; }
+vop_src0: "24" is src0_is_vgpr=0 & src0_regidx=152 { export 24:4; }
+vop_src0: "25" is src0_is_vgpr=0 & src0_regidx=153 { export 25:4; }
+vop_src0: "26" is src0_is_vgpr=0 & src0_regidx=154 { export 26:4; }
+vop_src0: "27" is src0_is_vgpr=0 & src0_regidx=155 { export 27:4; }
+vop_src0: "28" is src0_is_vgpr=0 & src0_regidx=156 { export 28:4; }
+vop_src0: "29" is src0_is_vgpr=0 & src0_regidx=157 { export 29:4; }
+vop_src0: "30" is src0_is_vgpr=0 & src0_regidx=158 { export 30:4; }
+vop_src0: "31" is src0_is_vgpr=0 & src0_regidx=159 { export 31:4; }
+vop_src0: "32" is src0_is_vgpr=0 & src0_regidx=160 { export 32:4; }
+vop_src0: "33" is src0_is_vgpr=0 & src0_regidx=161 { export 33:4; }
+vop_src0: "34" is src0_is_vgpr=0 & src0_regidx=162 { export 34:4; }
+vop_src0: "35" is src0_is_vgpr=0 & src0_regidx=163 { export 35:4; }
+vop_src0: "36" is src0_is_vgpr=0 & src0_regidx=164 { export 36:4; }
+vop_src0: "37" is src0_is_vgpr=0 & src0_regidx=165 { export 37:4; }
+vop_src0: "38" is src0_is_vgpr=0 & src0_regidx=166 { export 38:4; }
+vop_src0: "39" is src0_is_vgpr=0 & src0_regidx=167 { export 39:4; }
+vop_src0: "40" is src0_is_vgpr=0 & src0_regidx=168 { export 40:4; }
+vop_src0: "41" is src0_is_vgpr=0 & src0_regidx=169 { export 41:4; }
+vop_src0: "42" is src0_is_vgpr=0 & src0_regidx=170 { export 42:4; }
+vop_src0: "43" is src0_is_vgpr=0 & src0_regidx=171 { export 43:4; }
+vop_src0: "44" is src0_is_vgpr=0 & src0_regidx=172 { export 44:4; }
+vop_src0: "45" is src0_is_vgpr=0 & src0_regidx=173 { export 45:4; }
+vop_src0: "46" is src0_is_vgpr=0 & src0_regidx=174 { export 46:4; }
+vop_src0: "47" is src0_is_vgpr=0 & src0_regidx=175 { export 47:4; }
+vop_src0: "48" is src0_is_vgpr=0 & src0_regidx=176 { export 48:4; }
+vop_src0: "49" is src0_is_vgpr=0 & src0_regidx=177 { export 49:4; }
+vop_src0: "50" is src0_is_vgpr=0 & src0_regidx=178 { export 50:4; }
+vop_src0: "51" is src0_is_vgpr=0 & src0_regidx=179 { export 51:4; }
+vop_src0: "52" is src0_is_vgpr=0 & src0_regidx=180 { export 52:4; }
+vop_src0: "53" is src0_is_vgpr=0 & src0_regidx=181 { export 53:4; }
+vop_src0: "54" is src0_is_vgpr=0 & src0_regidx=182 { export 54:4; }
+vop_src0: "55" is src0_is_vgpr=0 & src0_regidx=183 { export 55:4; }
+vop_src0: "56" is src0_is_vgpr=0 & src0_regidx=184 { export 56:4; }
+vop_src0: "57" is src0_is_vgpr=0 & src0_regidx=185 { export 57:4; }
+vop_src0: "58" is src0_is_vgpr=0 & src0_regidx=186 { export 58:4; }
+vop_src0: "59" is src0_is_vgpr=0 & src0_regidx=187 { export 59:4; }
+vop_src0: "60" is src0_is_vgpr=0 & src0_regidx=188 { export 60:4; }
+vop_src0: "61" is src0_is_vgpr=0 & src0_regidx=189 { export 61:4; }
+vop_src0: "62" is src0_is_vgpr=0 & src0_regidx=190 { export 62:4; }
+vop_src0: "63" is src0_is_vgpr=0 & src0_regidx=191 { export 63:4; }
+vop_src0: "64" is src0_is_vgpr=0 & src0_regidx=192 { export 64:4; }
+# Inline negative constants (193=-1, ..., 208=-16)
+vop_src0: "-1" is src0_is_vgpr=0 & src0_regidx=193 { export 0xFFFFFFFF:4; }
+vop_src0: "-2" is src0_is_vgpr=0 & src0_regidx=194 { export 0xFFFFFFFE:4; }
+vop_src0: "-3" is src0_is_vgpr=0 & src0_regidx=195 { export 0xFFFFFFFD:4; }
+vop_src0: "-4" is src0_is_vgpr=0 & src0_regidx=196 { export 0xFFFFFFFC:4; }
+vop_src0: "-5" is src0_is_vgpr=0 & src0_regidx=197 { export 0xFFFFFFFB:4; }
+vop_src0: "-6" is src0_is_vgpr=0 & src0_regidx=198 { export 0xFFFFFFFA:4; }
+vop_src0: "-7" is src0_is_vgpr=0 & src0_regidx=199 { export 0xFFFFFFF9:4; }
+vop_src0: "-8" is src0_is_vgpr=0 & src0_regidx=200 { export 0xFFFFFFF8:4; }
+vop_src0: "-9" is src0_is_vgpr=0 & src0_regidx=201 { export 0xFFFFFFF7:4; }
+vop_src0: "-10" is src0_is_vgpr=0 & src0_regidx=202 { export 0xFFFFFFF6:4; }
+vop_src0: "-11" is src0_is_vgpr=0 & src0_regidx=203 { export 0xFFFFFFF5:4; }
+vop_src0: "-12" is src0_is_vgpr=0 & src0_regidx=204 { export 0xFFFFFFF4:4; }
+vop_src0: "-13" is src0_is_vgpr=0 & src0_regidx=205 { export 0xFFFFFFF3:4; }
+vop_src0: "-14" is src0_is_vgpr=0 & src0_regidx=206 { export 0xFFFFFFF2:4; }
+vop_src0: "-15" is src0_is_vgpr=0 & src0_regidx=207 { export 0xFFFFFFF1:4; }
+vop_src0: "-16" is src0_is_vgpr=0 & src0_regidx=208 { export 0xFFFFFFF0:4; }
 
 # SGPR source (bit 8 = 0, general): reads from the scalar register file
 vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
@@ -478,11 +559,103 @@ vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
 }
 
 # VOP3 source sub-tables (in extension token)
+# 9-bit src encoding: 0-105=SGPR, 106=VCC, 124=M0, 126=EXEC,
+# 128=const_0, 129-192=int_const(1..64), 193-208=int_const(-1..-16),
+# 240-247=float_const, 255=literal, 256-511=VGPR
+
 # src0 in VOP3 second dword (bits 8:0)
 vop3_src0: vop3_s0_idx is vop3_s0_hi=1 & vop3_s0_idx {
     local regoff:4 = vop3_s0_idx * 4;
     export *[register]:4 regoff;
 }
+# Inline integer constants (128=0, 129=1, ..., 192=64)
+vop3_src0: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:4; }
+vop3_src0: "1" is vop3_s0_hi=0 & vop3_s0_idx=129 { export 1:4; }
+vop3_src0: "2" is vop3_s0_hi=0 & vop3_s0_idx=130 { export 2:4; }
+vop3_src0: "3" is vop3_s0_hi=0 & vop3_s0_idx=131 { export 3:4; }
+vop3_src0: "4" is vop3_s0_hi=0 & vop3_s0_idx=132 { export 4:4; }
+vop3_src0: "5" is vop3_s0_hi=0 & vop3_s0_idx=133 { export 5:4; }
+vop3_src0: "6" is vop3_s0_hi=0 & vop3_s0_idx=134 { export 6:4; }
+vop3_src0: "7" is vop3_s0_hi=0 & vop3_s0_idx=135 { export 7:4; }
+vop3_src0: "8" is vop3_s0_hi=0 & vop3_s0_idx=136 { export 8:4; }
+vop3_src0: "9" is vop3_s0_hi=0 & vop3_s0_idx=137 { export 9:4; }
+vop3_src0: "10" is vop3_s0_hi=0 & vop3_s0_idx=138 { export 10:4; }
+vop3_src0: "11" is vop3_s0_hi=0 & vop3_s0_idx=139 { export 11:4; }
+vop3_src0: "12" is vop3_s0_hi=0 & vop3_s0_idx=140 { export 12:4; }
+vop3_src0: "13" is vop3_s0_hi=0 & vop3_s0_idx=141 { export 13:4; }
+vop3_src0: "14" is vop3_s0_hi=0 & vop3_s0_idx=142 { export 14:4; }
+vop3_src0: "15" is vop3_s0_hi=0 & vop3_s0_idx=143 { export 15:4; }
+vop3_src0: "16" is vop3_s0_hi=0 & vop3_s0_idx=144 { export 16:4; }
+vop3_src0: "17" is vop3_s0_hi=0 & vop3_s0_idx=145 { export 17:4; }
+vop3_src0: "18" is vop3_s0_hi=0 & vop3_s0_idx=146 { export 18:4; }
+vop3_src0: "19" is vop3_s0_hi=0 & vop3_s0_idx=147 { export 19:4; }
+vop3_src0: "20" is vop3_s0_hi=0 & vop3_s0_idx=148 { export 20:4; }
+vop3_src0: "21" is vop3_s0_hi=0 & vop3_s0_idx=149 { export 21:4; }
+vop3_src0: "22" is vop3_s0_hi=0 & vop3_s0_idx=150 { export 22:4; }
+vop3_src0: "23" is vop3_s0_hi=0 & vop3_s0_idx=151 { export 23:4; }
+vop3_src0: "24" is vop3_s0_hi=0 & vop3_s0_idx=152 { export 24:4; }
+vop3_src0: "25" is vop3_s0_hi=0 & vop3_s0_idx=153 { export 25:4; }
+vop3_src0: "26" is vop3_s0_hi=0 & vop3_s0_idx=154 { export 26:4; }
+vop3_src0: "27" is vop3_s0_hi=0 & vop3_s0_idx=155 { export 27:4; }
+vop3_src0: "28" is vop3_s0_hi=0 & vop3_s0_idx=156 { export 28:4; }
+vop3_src0: "29" is vop3_s0_hi=0 & vop3_s0_idx=157 { export 29:4; }
+vop3_src0: "30" is vop3_s0_hi=0 & vop3_s0_idx=158 { export 30:4; }
+vop3_src0: "31" is vop3_s0_hi=0 & vop3_s0_idx=159 { export 31:4; }
+vop3_src0: "32" is vop3_s0_hi=0 & vop3_s0_idx=160 { export 32:4; }
+vop3_src0: "33" is vop3_s0_hi=0 & vop3_s0_idx=161 { export 33:4; }
+vop3_src0: "34" is vop3_s0_hi=0 & vop3_s0_idx=162 { export 34:4; }
+vop3_src0: "35" is vop3_s0_hi=0 & vop3_s0_idx=163 { export 35:4; }
+vop3_src0: "36" is vop3_s0_hi=0 & vop3_s0_idx=164 { export 36:4; }
+vop3_src0: "37" is vop3_s0_hi=0 & vop3_s0_idx=165 { export 37:4; }
+vop3_src0: "38" is vop3_s0_hi=0 & vop3_s0_idx=166 { export 38:4; }
+vop3_src0: "39" is vop3_s0_hi=0 & vop3_s0_idx=167 { export 39:4; }
+vop3_src0: "40" is vop3_s0_hi=0 & vop3_s0_idx=168 { export 40:4; }
+vop3_src0: "41" is vop3_s0_hi=0 & vop3_s0_idx=169 { export 41:4; }
+vop3_src0: "42" is vop3_s0_hi=0 & vop3_s0_idx=170 { export 42:4; }
+vop3_src0: "43" is vop3_s0_hi=0 & vop3_s0_idx=171 { export 43:4; }
+vop3_src0: "44" is vop3_s0_hi=0 & vop3_s0_idx=172 { export 44:4; }
+vop3_src0: "45" is vop3_s0_hi=0 & vop3_s0_idx=173 { export 45:4; }
+vop3_src0: "46" is vop3_s0_hi=0 & vop3_s0_idx=174 { export 46:4; }
+vop3_src0: "47" is vop3_s0_hi=0 & vop3_s0_idx=175 { export 47:4; }
+vop3_src0: "48" is vop3_s0_hi=0 & vop3_s0_idx=176 { export 48:4; }
+vop3_src0: "49" is vop3_s0_hi=0 & vop3_s0_idx=177 { export 49:4; }
+vop3_src0: "50" is vop3_s0_hi=0 & vop3_s0_idx=178 { export 50:4; }
+vop3_src0: "51" is vop3_s0_hi=0 & vop3_s0_idx=179 { export 51:4; }
+vop3_src0: "52" is vop3_s0_hi=0 & vop3_s0_idx=180 { export 52:4; }
+vop3_src0: "53" is vop3_s0_hi=0 & vop3_s0_idx=181 { export 53:4; }
+vop3_src0: "54" is vop3_s0_hi=0 & vop3_s0_idx=182 { export 54:4; }
+vop3_src0: "55" is vop3_s0_hi=0 & vop3_s0_idx=183 { export 55:4; }
+vop3_src0: "56" is vop3_s0_hi=0 & vop3_s0_idx=184 { export 56:4; }
+vop3_src0: "57" is vop3_s0_hi=0 & vop3_s0_idx=185 { export 57:4; }
+vop3_src0: "58" is vop3_s0_hi=0 & vop3_s0_idx=186 { export 58:4; }
+vop3_src0: "59" is vop3_s0_hi=0 & vop3_s0_idx=187 { export 59:4; }
+vop3_src0: "60" is vop3_s0_hi=0 & vop3_s0_idx=188 { export 60:4; }
+vop3_src0: "61" is vop3_s0_hi=0 & vop3_s0_idx=189 { export 61:4; }
+vop3_src0: "62" is vop3_s0_hi=0 & vop3_s0_idx=190 { export 62:4; }
+vop3_src0: "63" is vop3_s0_hi=0 & vop3_s0_idx=191 { export 63:4; }
+vop3_src0: "64" is vop3_s0_hi=0 & vop3_s0_idx=192 { export 64:4; }
+# Inline negative constants (193=-1, 194=-2, ..., 208=-16)
+vop3_src0: "-1" is vop3_s0_hi=0 & vop3_s0_idx=193 { export 0xFFFFFFFF:4; }
+vop3_src0: "-2" is vop3_s0_hi=0 & vop3_s0_idx=194 { export 0xFFFFFFFE:4; }
+vop3_src0: "-3" is vop3_s0_hi=0 & vop3_s0_idx=195 { export 0xFFFFFFFD:4; }
+vop3_src0: "-4" is vop3_s0_hi=0 & vop3_s0_idx=196 { export 0xFFFFFFFC:4; }
+vop3_src0: "-5" is vop3_s0_hi=0 & vop3_s0_idx=197 { export 0xFFFFFFFB:4; }
+vop3_src0: "-6" is vop3_s0_hi=0 & vop3_s0_idx=198 { export 0xFFFFFFFA:4; }
+vop3_src0: "-7" is vop3_s0_hi=0 & vop3_s0_idx=199 { export 0xFFFFFFF9:4; }
+vop3_src0: "-8" is vop3_s0_hi=0 & vop3_s0_idx=200 { export 0xFFFFFFF8:4; }
+vop3_src0: "-9" is vop3_s0_hi=0 & vop3_s0_idx=201 { export 0xFFFFFFF7:4; }
+vop3_src0: "-10" is vop3_s0_hi=0 & vop3_s0_idx=202 { export 0xFFFFFFF6:4; }
+vop3_src0: "-11" is vop3_s0_hi=0 & vop3_s0_idx=203 { export 0xFFFFFFF5:4; }
+vop3_src0: "-12" is vop3_s0_hi=0 & vop3_s0_idx=204 { export 0xFFFFFFF4:4; }
+vop3_src0: "-13" is vop3_s0_hi=0 & vop3_s0_idx=205 { export 0xFFFFFFF3:4; }
+vop3_src0: "-14" is vop3_s0_hi=0 & vop3_s0_idx=206 { export 0xFFFFFFF2:4; }
+vop3_src0: "-15" is vop3_s0_hi=0 & vop3_s0_idx=207 { export 0xFFFFFFF1:4; }
+vop3_src0: "-16" is vop3_s0_hi=0 & vop3_s0_idx=208 { export 0xFFFFFFF0:4; }
+# Special registers
+vop3_src0: "VCC" is vop3_s0_hi=0 & vop3_s0_idx=106 { export VCC; }
+vop3_src0: "EXEC" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC; }
+vop3_src0: "M0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export M0; }
+# SGPR source (default, must be last)
 vop3_src0: vop3_s0_idx is vop3_s0_hi=0 & vop3_s0_idx {
     local regoff:4 = 0x400 + vop3_s0_idx * 4;
     export *[register]:4 regoff;
@@ -493,6 +666,90 @@ vop3_src1: vop3_s1_idx is vop3_s1_hi=1 & vop3_s1_idx {
     local regoff:4 = vop3_s1_idx * 4;
     export *[register]:4 regoff;
 }
+vop3_src1: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:4; }
+vop3_src1: "1" is vop3_s1_hi=0 & vop3_s1_idx=129 { export 1:4; }
+vop3_src1: "2" is vop3_s1_hi=0 & vop3_s1_idx=130 { export 2:4; }
+vop3_src1: "3" is vop3_s1_hi=0 & vop3_s1_idx=131 { export 3:4; }
+vop3_src1: "4" is vop3_s1_hi=0 & vop3_s1_idx=132 { export 4:4; }
+vop3_src1: "5" is vop3_s1_hi=0 & vop3_s1_idx=133 { export 5:4; }
+vop3_src1: "6" is vop3_s1_hi=0 & vop3_s1_idx=134 { export 6:4; }
+vop3_src1: "7" is vop3_s1_hi=0 & vop3_s1_idx=135 { export 7:4; }
+vop3_src1: "8" is vop3_s1_hi=0 & vop3_s1_idx=136 { export 8:4; }
+vop3_src1: "9" is vop3_s1_hi=0 & vop3_s1_idx=137 { export 9:4; }
+vop3_src1: "10" is vop3_s1_hi=0 & vop3_s1_idx=138 { export 10:4; }
+vop3_src1: "11" is vop3_s1_hi=0 & vop3_s1_idx=139 { export 11:4; }
+vop3_src1: "12" is vop3_s1_hi=0 & vop3_s1_idx=140 { export 12:4; }
+vop3_src1: "13" is vop3_s1_hi=0 & vop3_s1_idx=141 { export 13:4; }
+vop3_src1: "14" is vop3_s1_hi=0 & vop3_s1_idx=142 { export 14:4; }
+vop3_src1: "15" is vop3_s1_hi=0 & vop3_s1_idx=143 { export 15:4; }
+vop3_src1: "16" is vop3_s1_hi=0 & vop3_s1_idx=144 { export 16:4; }
+vop3_src1: "17" is vop3_s1_hi=0 & vop3_s1_idx=145 { export 17:4; }
+vop3_src1: "18" is vop3_s1_hi=0 & vop3_s1_idx=146 { export 18:4; }
+vop3_src1: "19" is vop3_s1_hi=0 & vop3_s1_idx=147 { export 19:4; }
+vop3_src1: "20" is vop3_s1_hi=0 & vop3_s1_idx=148 { export 20:4; }
+vop3_src1: "21" is vop3_s1_hi=0 & vop3_s1_idx=149 { export 21:4; }
+vop3_src1: "22" is vop3_s1_hi=0 & vop3_s1_idx=150 { export 22:4; }
+vop3_src1: "23" is vop3_s1_hi=0 & vop3_s1_idx=151 { export 23:4; }
+vop3_src1: "24" is vop3_s1_hi=0 & vop3_s1_idx=152 { export 24:4; }
+vop3_src1: "25" is vop3_s1_hi=0 & vop3_s1_idx=153 { export 25:4; }
+vop3_src1: "26" is vop3_s1_hi=0 & vop3_s1_idx=154 { export 26:4; }
+vop3_src1: "27" is vop3_s1_hi=0 & vop3_s1_idx=155 { export 27:4; }
+vop3_src1: "28" is vop3_s1_hi=0 & vop3_s1_idx=156 { export 28:4; }
+vop3_src1: "29" is vop3_s1_hi=0 & vop3_s1_idx=157 { export 29:4; }
+vop3_src1: "30" is vop3_s1_hi=0 & vop3_s1_idx=158 { export 30:4; }
+vop3_src1: "31" is vop3_s1_hi=0 & vop3_s1_idx=159 { export 31:4; }
+vop3_src1: "32" is vop3_s1_hi=0 & vop3_s1_idx=160 { export 32:4; }
+vop3_src1: "33" is vop3_s1_hi=0 & vop3_s1_idx=161 { export 33:4; }
+vop3_src1: "34" is vop3_s1_hi=0 & vop3_s1_idx=162 { export 34:4; }
+vop3_src1: "35" is vop3_s1_hi=0 & vop3_s1_idx=163 { export 35:4; }
+vop3_src1: "36" is vop3_s1_hi=0 & vop3_s1_idx=164 { export 36:4; }
+vop3_src1: "37" is vop3_s1_hi=0 & vop3_s1_idx=165 { export 37:4; }
+vop3_src1: "38" is vop3_s1_hi=0 & vop3_s1_idx=166 { export 38:4; }
+vop3_src1: "39" is vop3_s1_hi=0 & vop3_s1_idx=167 { export 39:4; }
+vop3_src1: "40" is vop3_s1_hi=0 & vop3_s1_idx=168 { export 40:4; }
+vop3_src1: "41" is vop3_s1_hi=0 & vop3_s1_idx=169 { export 41:4; }
+vop3_src1: "42" is vop3_s1_hi=0 & vop3_s1_idx=170 { export 42:4; }
+vop3_src1: "43" is vop3_s1_hi=0 & vop3_s1_idx=171 { export 43:4; }
+vop3_src1: "44" is vop3_s1_hi=0 & vop3_s1_idx=172 { export 44:4; }
+vop3_src1: "45" is vop3_s1_hi=0 & vop3_s1_idx=173 { export 45:4; }
+vop3_src1: "46" is vop3_s1_hi=0 & vop3_s1_idx=174 { export 46:4; }
+vop3_src1: "47" is vop3_s1_hi=0 & vop3_s1_idx=175 { export 47:4; }
+vop3_src1: "48" is vop3_s1_hi=0 & vop3_s1_idx=176 { export 48:4; }
+vop3_src1: "49" is vop3_s1_hi=0 & vop3_s1_idx=177 { export 49:4; }
+vop3_src1: "50" is vop3_s1_hi=0 & vop3_s1_idx=178 { export 50:4; }
+vop3_src1: "51" is vop3_s1_hi=0 & vop3_s1_idx=179 { export 51:4; }
+vop3_src1: "52" is vop3_s1_hi=0 & vop3_s1_idx=180 { export 52:4; }
+vop3_src1: "53" is vop3_s1_hi=0 & vop3_s1_idx=181 { export 53:4; }
+vop3_src1: "54" is vop3_s1_hi=0 & vop3_s1_idx=182 { export 54:4; }
+vop3_src1: "55" is vop3_s1_hi=0 & vop3_s1_idx=183 { export 55:4; }
+vop3_src1: "56" is vop3_s1_hi=0 & vop3_s1_idx=184 { export 56:4; }
+vop3_src1: "57" is vop3_s1_hi=0 & vop3_s1_idx=185 { export 57:4; }
+vop3_src1: "58" is vop3_s1_hi=0 & vop3_s1_idx=186 { export 58:4; }
+vop3_src1: "59" is vop3_s1_hi=0 & vop3_s1_idx=187 { export 59:4; }
+vop3_src1: "60" is vop3_s1_hi=0 & vop3_s1_idx=188 { export 60:4; }
+vop3_src1: "61" is vop3_s1_hi=0 & vop3_s1_idx=189 { export 61:4; }
+vop3_src1: "62" is vop3_s1_hi=0 & vop3_s1_idx=190 { export 62:4; }
+vop3_src1: "63" is vop3_s1_hi=0 & vop3_s1_idx=191 { export 63:4; }
+vop3_src1: "64" is vop3_s1_hi=0 & vop3_s1_idx=192 { export 64:4; }
+vop3_src1: "-1" is vop3_s1_hi=0 & vop3_s1_idx=193 { export 0xFFFFFFFF:4; }
+vop3_src1: "-2" is vop3_s1_hi=0 & vop3_s1_idx=194 { export 0xFFFFFFFE:4; }
+vop3_src1: "-3" is vop3_s1_hi=0 & vop3_s1_idx=195 { export 0xFFFFFFFD:4; }
+vop3_src1: "-4" is vop3_s1_hi=0 & vop3_s1_idx=196 { export 0xFFFFFFFC:4; }
+vop3_src1: "-5" is vop3_s1_hi=0 & vop3_s1_idx=197 { export 0xFFFFFFFB:4; }
+vop3_src1: "-6" is vop3_s1_hi=0 & vop3_s1_idx=198 { export 0xFFFFFFFA:4; }
+vop3_src1: "-7" is vop3_s1_hi=0 & vop3_s1_idx=199 { export 0xFFFFFFF9:4; }
+vop3_src1: "-8" is vop3_s1_hi=0 & vop3_s1_idx=200 { export 0xFFFFFFF8:4; }
+vop3_src1: "-9" is vop3_s1_hi=0 & vop3_s1_idx=201 { export 0xFFFFFFF7:4; }
+vop3_src1: "-10" is vop3_s1_hi=0 & vop3_s1_idx=202 { export 0xFFFFFFF6:4; }
+vop3_src1: "-11" is vop3_s1_hi=0 & vop3_s1_idx=203 { export 0xFFFFFFF5:4; }
+vop3_src1: "-12" is vop3_s1_hi=0 & vop3_s1_idx=204 { export 0xFFFFFFF4:4; }
+vop3_src1: "-13" is vop3_s1_hi=0 & vop3_s1_idx=205 { export 0xFFFFFFF3:4; }
+vop3_src1: "-14" is vop3_s1_hi=0 & vop3_s1_idx=206 { export 0xFFFFFFF2:4; }
+vop3_src1: "-15" is vop3_s1_hi=0 & vop3_s1_idx=207 { export 0xFFFFFFF1:4; }
+vop3_src1: "-16" is vop3_s1_hi=0 & vop3_s1_idx=208 { export 0xFFFFFFF0:4; }
+vop3_src1: "VCC" is vop3_s1_hi=0 & vop3_s1_idx=106 { export VCC; }
+vop3_src1: "EXEC" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC; }
+vop3_src1: "M0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export M0; }
 vop3_src1: vop3_s1_idx is vop3_s1_hi=0 & vop3_s1_idx {
     local regoff:4 = 0x400 + vop3_s1_idx * 4;
     export *[register]:4 regoff;
@@ -503,6 +760,90 @@ vop3_src2: vop3_s2_idx is vop3_s2_hi=1 & vop3_s2_idx {
     local regoff:4 = vop3_s2_idx * 4;
     export *[register]:4 regoff;
 }
+vop3_src2: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:4; }
+vop3_src2: "1" is vop3_s2_hi=0 & vop3_s2_idx=129 { export 1:4; }
+vop3_src2: "2" is vop3_s2_hi=0 & vop3_s2_idx=130 { export 2:4; }
+vop3_src2: "3" is vop3_s2_hi=0 & vop3_s2_idx=131 { export 3:4; }
+vop3_src2: "4" is vop3_s2_hi=0 & vop3_s2_idx=132 { export 4:4; }
+vop3_src2: "5" is vop3_s2_hi=0 & vop3_s2_idx=133 { export 5:4; }
+vop3_src2: "6" is vop3_s2_hi=0 & vop3_s2_idx=134 { export 6:4; }
+vop3_src2: "7" is vop3_s2_hi=0 & vop3_s2_idx=135 { export 7:4; }
+vop3_src2: "8" is vop3_s2_hi=0 & vop3_s2_idx=136 { export 8:4; }
+vop3_src2: "9" is vop3_s2_hi=0 & vop3_s2_idx=137 { export 9:4; }
+vop3_src2: "10" is vop3_s2_hi=0 & vop3_s2_idx=138 { export 10:4; }
+vop3_src2: "11" is vop3_s2_hi=0 & vop3_s2_idx=139 { export 11:4; }
+vop3_src2: "12" is vop3_s2_hi=0 & vop3_s2_idx=140 { export 12:4; }
+vop3_src2: "13" is vop3_s2_hi=0 & vop3_s2_idx=141 { export 13:4; }
+vop3_src2: "14" is vop3_s2_hi=0 & vop3_s2_idx=142 { export 14:4; }
+vop3_src2: "15" is vop3_s2_hi=0 & vop3_s2_idx=143 { export 15:4; }
+vop3_src2: "16" is vop3_s2_hi=0 & vop3_s2_idx=144 { export 16:4; }
+vop3_src2: "17" is vop3_s2_hi=0 & vop3_s2_idx=145 { export 17:4; }
+vop3_src2: "18" is vop3_s2_hi=0 & vop3_s2_idx=146 { export 18:4; }
+vop3_src2: "19" is vop3_s2_hi=0 & vop3_s2_idx=147 { export 19:4; }
+vop3_src2: "20" is vop3_s2_hi=0 & vop3_s2_idx=148 { export 20:4; }
+vop3_src2: "21" is vop3_s2_hi=0 & vop3_s2_idx=149 { export 21:4; }
+vop3_src2: "22" is vop3_s2_hi=0 & vop3_s2_idx=150 { export 22:4; }
+vop3_src2: "23" is vop3_s2_hi=0 & vop3_s2_idx=151 { export 23:4; }
+vop3_src2: "24" is vop3_s2_hi=0 & vop3_s2_idx=152 { export 24:4; }
+vop3_src2: "25" is vop3_s2_hi=0 & vop3_s2_idx=153 { export 25:4; }
+vop3_src2: "26" is vop3_s2_hi=0 & vop3_s2_idx=154 { export 26:4; }
+vop3_src2: "27" is vop3_s2_hi=0 & vop3_s2_idx=155 { export 27:4; }
+vop3_src2: "28" is vop3_s2_hi=0 & vop3_s2_idx=156 { export 28:4; }
+vop3_src2: "29" is vop3_s2_hi=0 & vop3_s2_idx=157 { export 29:4; }
+vop3_src2: "30" is vop3_s2_hi=0 & vop3_s2_idx=158 { export 30:4; }
+vop3_src2: "31" is vop3_s2_hi=0 & vop3_s2_idx=159 { export 31:4; }
+vop3_src2: "32" is vop3_s2_hi=0 & vop3_s2_idx=160 { export 32:4; }
+vop3_src2: "33" is vop3_s2_hi=0 & vop3_s2_idx=161 { export 33:4; }
+vop3_src2: "34" is vop3_s2_hi=0 & vop3_s2_idx=162 { export 34:4; }
+vop3_src2: "35" is vop3_s2_hi=0 & vop3_s2_idx=163 { export 35:4; }
+vop3_src2: "36" is vop3_s2_hi=0 & vop3_s2_idx=164 { export 36:4; }
+vop3_src2: "37" is vop3_s2_hi=0 & vop3_s2_idx=165 { export 37:4; }
+vop3_src2: "38" is vop3_s2_hi=0 & vop3_s2_idx=166 { export 38:4; }
+vop3_src2: "39" is vop3_s2_hi=0 & vop3_s2_idx=167 { export 39:4; }
+vop3_src2: "40" is vop3_s2_hi=0 & vop3_s2_idx=168 { export 40:4; }
+vop3_src2: "41" is vop3_s2_hi=0 & vop3_s2_idx=169 { export 41:4; }
+vop3_src2: "42" is vop3_s2_hi=0 & vop3_s2_idx=170 { export 42:4; }
+vop3_src2: "43" is vop3_s2_hi=0 & vop3_s2_idx=171 { export 43:4; }
+vop3_src2: "44" is vop3_s2_hi=0 & vop3_s2_idx=172 { export 44:4; }
+vop3_src2: "45" is vop3_s2_hi=0 & vop3_s2_idx=173 { export 45:4; }
+vop3_src2: "46" is vop3_s2_hi=0 & vop3_s2_idx=174 { export 46:4; }
+vop3_src2: "47" is vop3_s2_hi=0 & vop3_s2_idx=175 { export 47:4; }
+vop3_src2: "48" is vop3_s2_hi=0 & vop3_s2_idx=176 { export 48:4; }
+vop3_src2: "49" is vop3_s2_hi=0 & vop3_s2_idx=177 { export 49:4; }
+vop3_src2: "50" is vop3_s2_hi=0 & vop3_s2_idx=178 { export 50:4; }
+vop3_src2: "51" is vop3_s2_hi=0 & vop3_s2_idx=179 { export 51:4; }
+vop3_src2: "52" is vop3_s2_hi=0 & vop3_s2_idx=180 { export 52:4; }
+vop3_src2: "53" is vop3_s2_hi=0 & vop3_s2_idx=181 { export 53:4; }
+vop3_src2: "54" is vop3_s2_hi=0 & vop3_s2_idx=182 { export 54:4; }
+vop3_src2: "55" is vop3_s2_hi=0 & vop3_s2_idx=183 { export 55:4; }
+vop3_src2: "56" is vop3_s2_hi=0 & vop3_s2_idx=184 { export 56:4; }
+vop3_src2: "57" is vop3_s2_hi=0 & vop3_s2_idx=185 { export 57:4; }
+vop3_src2: "58" is vop3_s2_hi=0 & vop3_s2_idx=186 { export 58:4; }
+vop3_src2: "59" is vop3_s2_hi=0 & vop3_s2_idx=187 { export 59:4; }
+vop3_src2: "60" is vop3_s2_hi=0 & vop3_s2_idx=188 { export 60:4; }
+vop3_src2: "61" is vop3_s2_hi=0 & vop3_s2_idx=189 { export 61:4; }
+vop3_src2: "62" is vop3_s2_hi=0 & vop3_s2_idx=190 { export 62:4; }
+vop3_src2: "63" is vop3_s2_hi=0 & vop3_s2_idx=191 { export 63:4; }
+vop3_src2: "64" is vop3_s2_hi=0 & vop3_s2_idx=192 { export 64:4; }
+vop3_src2: "-1" is vop3_s2_hi=0 & vop3_s2_idx=193 { export 0xFFFFFFFF:4; }
+vop3_src2: "-2" is vop3_s2_hi=0 & vop3_s2_idx=194 { export 0xFFFFFFFE:4; }
+vop3_src2: "-3" is vop3_s2_hi=0 & vop3_s2_idx=195 { export 0xFFFFFFFD:4; }
+vop3_src2: "-4" is vop3_s2_hi=0 & vop3_s2_idx=196 { export 0xFFFFFFFC:4; }
+vop3_src2: "-5" is vop3_s2_hi=0 & vop3_s2_idx=197 { export 0xFFFFFFFB:4; }
+vop3_src2: "-6" is vop3_s2_hi=0 & vop3_s2_idx=198 { export 0xFFFFFFFA:4; }
+vop3_src2: "-7" is vop3_s2_hi=0 & vop3_s2_idx=199 { export 0xFFFFFFF9:4; }
+vop3_src2: "-8" is vop3_s2_hi=0 & vop3_s2_idx=200 { export 0xFFFFFFF8:4; }
+vop3_src2: "-9" is vop3_s2_hi=0 & vop3_s2_idx=201 { export 0xFFFFFFF7:4; }
+vop3_src2: "-10" is vop3_s2_hi=0 & vop3_s2_idx=202 { export 0xFFFFFFF6:4; }
+vop3_src2: "-11" is vop3_s2_hi=0 & vop3_s2_idx=203 { export 0xFFFFFFF5:4; }
+vop3_src2: "-12" is vop3_s2_hi=0 & vop3_s2_idx=204 { export 0xFFFFFFF4:4; }
+vop3_src2: "-13" is vop3_s2_hi=0 & vop3_s2_idx=205 { export 0xFFFFFFF3:4; }
+vop3_src2: "-14" is vop3_s2_hi=0 & vop3_s2_idx=206 { export 0xFFFFFFF2:4; }
+vop3_src2: "-15" is vop3_s2_hi=0 & vop3_s2_idx=207 { export 0xFFFFFFF1:4; }
+vop3_src2: "-16" is vop3_s2_hi=0 & vop3_s2_idx=208 { export 0xFFFFFFF0:4; }
+vop3_src2: "VCC" is vop3_s2_hi=0 & vop3_s2_idx=106 { export VCC; }
+vop3_src2: "EXEC" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC; }
+vop3_src2: "M0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export M0; }
 vop3_src2: vop3_s2_idx is vop3_s2_hi=0 & vop3_s2_idx {
     local regoff:4 = 0x400 + vop3_s2_idx * 4;
     export *[register]:4 regoff;

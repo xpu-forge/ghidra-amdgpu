@@ -22,19 +22,15 @@
 # ============================================================================
 
 :S_NOP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x00 & sopp_simm16 & sopp_simm16u {
-    Nop();
 }
 
 :S_CLAUSE sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x05 & sopp_simm16 & sopp_simm16u {
-    Clause(sopp_simm16u:2);
 }
 
 :S_DELAY_ALU sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x07 & sopp_simm16 & sopp_simm16u {
-    DelayAlu(sopp_simm16u:2);
 }
 
 :S_WAITCNT sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x09 & sopp_simm16 & sopp_simm16u {
-    WaitCnt(sopp_simm16u:2);
 }
 
 :S_CODE_END is sopp_enc=0b101111111 & sopp_op=0x1F & sopp_simm16 {
@@ -78,7 +74,6 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
 }
 
 :S_SENDMSG sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x36 & sopp_simm16 & sopp_simm16u {
-    SendMsg(sopp_simm16u:2);
 }
 
 :S_BARRIER is sopp_enc=0b101111111 & sopp_op=0x3D & sopp_simm16 {
@@ -102,9 +97,7 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
 }
 
 :S_SET_INST_PREFETCH_DISTANCE sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x04 & sopp_simm16 & sopp_simm16u {
-    Nop();
 }
 
 :S_WAITCNT_DEPCTR sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x08 & sopp_simm16 & sopp_simm16u {
-    WaitCnt(sopp_simm16u:2);
 }

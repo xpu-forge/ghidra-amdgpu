@@ -9,59 +9,67 @@
 # Ext word: [31:25]=soffset, [20:0]=offset (signed)
 # ============================================================================
 
-:S_LOAD_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x00 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_LOAD_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x00 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x01 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_LOAD_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x01 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x02 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_LOAD_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x02 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B256 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x03 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_LOAD_B256 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x03 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_LOAD_B512 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x04 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_LOAD_B512 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x04 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     smem_sdata = *:4 addr;
 }
 
-:S_STORE_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x08 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_STORE_B32 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x08 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     *:4 addr = smem_sdata;
 }
 
-:S_STORE_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x09 & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_STORE_B64 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x09 & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     *:4 addr = smem_sdata;
 }
 
-:S_STORE_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x0A & smem_sdata & smem_sbase ; smem_ext_offset & smem_ext_soffset {
-    local base:8 = zext(smem_sbase);
+:S_STORE_B128 smem_sdata, smem_sbase, smem_ext_offset is smem_enc=0b111101 & smem_op=0x0A & smem_sdata & smem_sbase & smem_sbase_raw ; smem_ext_offset & smem_ext_soffset {
+    local pair_off:4 = 0x400 + smem_sbase_raw * 4;
+    local base:8 = *[register]:8 pair_off;
     local off:4 = smem_ext_offset;
-    local addr:8 = base + zext(off);
+    local addr:8 = base + sext(off);
     *:4 addr = smem_sdata;
 }
 
@@ -73,107 +81,94 @@
 
 :GLOBAL_LOAD_U16 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x12 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     flat_vdst = zext(*:2 addr);
 }
 
 :GLOBAL_LOAD_U8 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x10 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     flat_vdst = zext(*:1 addr);
 }
 
 :GLOBAL_LOAD_B32 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x14 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
 :GLOBAL_LOAD_B64 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x15 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
 :GLOBAL_LOAD_B128 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x17 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
 :GLOBAL_STORE_B32 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1A & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
 :GLOBAL_STORE_B8 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x18 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     *:1 addr = flat_vdata:1;
 }
 
 :GLOBAL_STORE_B16 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x19 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     *:2 addr = flat_vdata:2;
 }
 
 :GLOBAL_STORE_B64 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1B & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
 :GLOBAL_STORE_B128 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1D & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
 :GLOBAL_ATOMIC_SWAP_B32 flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x34 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     local data:4 = flat_vdata;
     flat_vdst = AtomicCAS(addr, data);
 }
 
 :GLOBAL_ATOMIC_ADD_U32 flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x35 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     local data:4 = flat_vdata;
     flat_vdst = AtomicAdd(addr, data);
 }
 
 :GLOBAL_ATOMIC_CMPSWAP_B32 flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x33 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local va:8 = zext(flat_vaddr);
-    local sa:8 = zext(flat_saddr);
     local off:4 = flat_offset;
-    local addr:8 = va + sa + zext(off);
+    local addr:8 = va + sext(off);
     local data:4 = flat_vdata;
     flat_vdst = AtomicCAS(addr, data);
 }
