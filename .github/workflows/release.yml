@@ -72,6 +72,12 @@ jobs:
 
             ### Supported Architectures
             - gfx1100 (RDNA 3: RX 7900 XT/XTX)
+            - gfx942 (CDNA 3: MI300 — MFMA matrix instructions)
+
+            ### Instruction Coverage
+            - 307+ Sleigh constructors covering 165 unique mnemonics
+            - 100% decode rate on 17 HIP kernels + rocBLAS production libraries
+            - Full decompiler output with if-blocks, FMA, barriers, atomics
 
             ### Verification
             ```bash

@@ -143,7 +143,7 @@ jobs:
           EXTENSION_ZIP=$(ls dist/*.zip | head -1)
           unzip -q -o "$EXTENSION_ZIP" -d /opt/ghidra/Ghidra/Extensions/
 
-      - name: Test gfx1100 code objects
+      - name: Test gfx1100 code objects (flow-following)
         run: |
           PASS=0; FAIL=0
           for co in test/code_objects/*_gfx1100.co; do
@@ -177,6 +177,38 @@ jobs:
           done
           echo ""
           echo "Results: $PASS passed, $FAIL failed"
+          [ "$FAIL" -eq 0 ] || exit 1
+
+      - name: Test gfx1100 full-section decode (force disassemble)
+        run: |
+          PASS=0; FAIL=0; TOTAL_INSTR=0
+          for co in test/code_objects/*_gfx1100.co; do
+            [ -f "$co" ] || continue
+            NAME=$(basename "$co" .co)
+            DIR=$(mktemp -d)
+            /opt/ghidra/support/analyzeHeadless "$DIR" Test \
+              -import "$co" \
+              -processor "AMDGPU:LE:64:gfx1100" -cspec amdhsa \
+              -scriptPath scripts \
+              -preScript DisassembleAll.java \
+              -postScript DumpUnknown.java \
+              -deleteProject 2>&1 > /dev/null || true
+            TOTAL=$(head -1 /tmp/ghidra_unknown.txt 2>/dev/null)
+            UNKNOWN=$(echo "$TOTAL" | grep -oE '[0-9]+ UNKNOWN' | awk '{print $1}')
+            INSTR=$(echo "$TOTAL" | grep -oE '[0-9]+ instructions' | awk '{print $1}')
+            UNKNOWN=${UNKNOWN:-0}; INSTR=${INSTR:-0}
+            TOTAL_INSTR=$((TOTAL_INSTR + INSTR))
+            if [ "$UNKNOWN" = "0" ]; then
+              echo "PASS: $NAME ($INSTR instructions)"
+              PASS=$((PASS + 1))
+            else
+              echo "FAIL: $NAME ($UNKNOWN UNKNOWN / $INSTR instructions)"
+              FAIL=$((FAIL + 1))
+            fi
+            rm -rf "$DIR"
+          done
+          echo ""
+          echo "Full decode: $TOTAL_INSTR instructions, $PASS passed, $FAIL failed"
           [ "$FAIL" -eq 0 ] || exit 1
 
   # Test - Python Scripts

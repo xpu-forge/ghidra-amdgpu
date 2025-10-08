@@ -23,3 +23,12 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Large production library code objects (extracted from ROCm, not needed in repo)
+test/code_objects/rocblas_*.co
+test/code_objects/rocblas_*.hsaco
+
+# HIP compilation intermediates (raw fatbin bundles and extracted objects)
+test/hip/*_gfx1100.co
+test/hip/*_gfx1100_extracted.co
+test/hip/rocblas_*
