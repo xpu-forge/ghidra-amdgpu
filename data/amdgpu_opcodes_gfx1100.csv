@@ -1,0 +1,231 @@
+hex_encoding,mnemonic,category,description,operand_pattern
+0xE0AC0000,buffer_gl0_inv,BUFFER,Buffer GL0 cache invalidate,
+0xE05C0000,buffer_load_b128,BUFFER,Buffer load 128-bit,v[N:M]; vN; s[N:M]; 0 offen
+0xE0500000,buffer_load_b32,BUFFER,Buffer load 32-bit,vN; vN; s[N:M]; 0 offen
+0xE0540000,buffer_load_b64,BUFFER,Buffer load 64-bit,v[N:M]; vN; s[N:M]; 0 offen
+0xE0800000,buffer_load_d16_b16,BUFFER,Buffer load d16 16-bit,vN; vN; s[N:M]; 0 offen
+0xE08C0002,buffer_load_d16_hi_b16,BUFFER,Buffer load d16 high 16-bit,vN; vN; s[N:M]; 0 offen
+0xE0640000,buffer_store_b16,BUFFER,Buffer store 16-bit,vN; vN; s[N:M]; 0 offen
+0xE0680000,buffer_store_b32,BUFFER,Buffer store 32-bit,vN; vN; s[N:M]; 0 offen
+0xE06C0000,buffer_store_b64,BUFFER,Buffer store 64-bit,v[N:M]; vN; s[N:M]; 0 offen
+0xDACC0000,ds_bpermute_b32,DS,LDS broadcast permute 32-bit,vN; vN; vN
+0xD8DC1000,ds_load_2addr_b32,DS,LDS load 2-address 32-bit,v[N:M]; vN offset1:16
+0xD9DC0100,ds_load_2addr_b64,DS,LDS load 2-address 64-bit,v[N:M]; vN offset1:1
+0xDBFC0000,ds_load_b128,DS,LDS load 128-bit,v[N:M]; vN
+0xD8D80000,ds_load_b32,DS,LDS load 32-bit,vN; vN
+0xD9D80800,ds_load_b64,DS,LDS load 64-bit,v[N:M]; vN offset:2048
+0xD8F00240,ds_load_u16,DS,LDS load unsigned 16-bit,vN; vN
+0xDA9C0020,ds_load_u16_d16_hi,DS,LDS load u16 into high 16 bits,vN; vN offset:96
+0xD9380100,ds_store_2addr_b64,DS,LDS store 2-address 64-bit,vN; v[N:M]; v[N:M] offset1:1
+0xDB7C0000,ds_store_b128,DS,LDS store 128-bit,vN; v[N:M]
+0xD87C0000,ds_store_b16,DS,LDS store 16-bit,vN; vN
+0xDA840080,ds_store_b16_d16_hi,DS,LDS store high 16 bits as b16,vN; vN offset:128
+0xD8340000,ds_store_b32,DS,LDS store 32-bit,vN; vN
+0xD9340000,ds_store_b64,DS,LDS store 64-bit,vN; v[N:M]
+0xDC5C0000,flat_load_b128,FLAT,Flat memory load 128-bit,v[N:M]; v[N:M]
+0xDC506000,flat_load_b32,FLAT,Flat memory load 32-bit,vN; v[N:M] glc dlc
+0xDC480000,flat_load_u16,FLAT,Flat memory load unsigned 16-bit,vN; v[N:M]
+0xDC682000,flat_store_b32,FLAT,Flat memory store 32-bit,v[N:M]; vN dlc
+0xDCD60000,global_atomic_add_u32,GLOBAL,Global atomic add unsigned 32-bit,v[N:M]; vN; off
+0xDCD24000,global_atomic_cmpswap_b32,GLOBAL,Global atomic compare-and-swap 32-bit,vN; vN; v[N:M]; s[N:M] glc
+0xDC5E0000,global_load_b128,GLOBAL,Global memory load 128-bit,v[N:M]; vN; s[N:M]
+0xDC520000,global_load_b32,GLOBAL,Global memory load 32-bit,vN; v[N:M]; off
+0xDC560000,global_load_b64,GLOBAL,Global memory load 64-bit,v[N:M]; v[N:M]; off
+0xDC4A0000,global_load_u16,GLOBAL,Global memory load unsigned 16-bit,vN; v[N:M]; off
+0xDC420000,global_load_u8,GLOBAL,Global memory load unsigned 8-bit,vN; v[N:M]; off
+0xDC760000,global_store_b128,GLOBAL,Global memory store 128-bit,v[N:M]; v[N:M]; off
+0xDC660000,global_store_b16,GLOBAL,Global memory store 16-bit,v[N:M]; vN; off
+0xDC6A0000,global_store_b32,GLOBAL,Global memory store 32-bit,vN; vN; s[N:M]
+0xDC6E0000,global_store_b64,GLOBAL,Global memory store 64-bit,v[N:M]; v[N:M]; off
+0xDC620000,global_store_b8,GLOBAL,Global memory store 8-bit,vN; vN; s[N:M]
+0x81050D05,s_add_i32,SOP2,Scalar add signed 32-bit,sN; sN; 2
+0x80000004,s_add_u32,SOP2,Scalar add unsigned 32-bit,sN; sN; 2
+0x82010105,s_addc_u32,SOP2,Scalar add with carry unsigned 32-bit,sN; sN; 0
+0x8B00FF08,s_and_b32,SOP2,Scalar bitwise AND 32-bit,sN; sN; 3
+0x917E0A7E,s_and_not1_b32,SOP2,Scalar AND with complement 32-bit,sN; sN; sN
+0xBE803002,s_and_not1_saveexec_b32,SOP1,AND-NOT with EXEC and save old EXEC,sN; sN
+0xBE86206A,s_and_saveexec_b32,SOP1,AND with EXEC and save old EXEC,sN; sN
+0x86088101,s_ashr_i32,SOP2,Scalar arithmetic right shift 32-bit,sN; sN; 1
+0xBFBD0000,s_barrier,SOPP,Workgroup barrier,
+0xBFA0000A,s_branch,SOPP,Unconditional branch,9
+0xBFA60002,s_cbranch_execnz,SOPP,Branch if EXEC is non-zero,2
+0xBFA5000A,s_cbranch_execz,SOPP,Branch if EXEC is zero,4
+0xBFA10012,s_cbranch_scc0,SOPP,Branch if SCC is 0,6
+0xBFA20010,s_cbranch_scc1,SOPP,Branch if SCC is 1,9
+0xBFA40010,s_cbranch_vccnz,SOPP,Branch if VCC is non-zero,4
+0xBFA306B6,s_cbranch_vccz,SOPP,Branch if VCC is zero,20
+0xBF850002,s_clause,SOPP,Mark start of clause (group of instructions),IMM
+0xBEA5023F,s_cmov_b32,SOP1,Scalar conditional move 32-bit,sN; sN
+0xBF008105,s_cmp_eq_i32,SOPP,Scalar compare equal signed,sN; 1
+0xBF060B0A,s_cmp_eq_u32,SOPP,Scalar compare equal unsigned,sN; 0
+0xBF030206,s_cmp_ge_i32,SOPP,Scalar compare greater or equal signed,sN; sN
+0xBF09020E,s_cmp_ge_u32,SOPP,Scalar compare greater or equal unsigned,sN; sN
+0xBF028306,s_cmp_gt_i32,SOPP,Scalar compare greater than signed,sN; 1
+0xBF08810B,s_cmp_gt_u32,SOPP,Scalar compare greater than unsigned,sN; 1
+0xBF058005,s_cmp_le_i32,SOPP,Scalar compare less or equal signed,sN; 0
+0xBF0B8105,s_cmp_le_u32,SOPP,Scalar compare less or equal unsigned,sN; 1
+0xBF078002,s_cmp_lg_u32,SOPP,Scalar compare not equal unsigned,sN; 0
+0xBF048306,s_cmp_lt_i32,SOPP,Scalar compare less than signed,sN; 3
+0xBF0A8205,s_cmp_lt_u32,SOPP,Scalar compare less than unsigned,sN; 2
+0xB4AD0000,s_cmpk_eq_u32,SOPK,Scalar compare with immediate equal unsigned,sN; IMM
+0xB5A20000,s_cmpk_gt_u32,SOPK,Scalar compare with immediate greater unsigned,sN; IMM
+0xB6800042,s_cmpk_lt_u32,SOPC,Scalar compare with immediate less unsigned,sN; IMM
+0xBF9F0000,s_code_end,SOPP,Code end marker,
+0x98068004,s_cselect_b32,SOP2,Scalar conditional select 32-bit,sN; -1; 0
+0xBE830802,s_ctz_i32_b32,SOP1,Scalar count trailing zeros 32-bit,sN; sN
+0xBF870499,s_delay_alu,SOPP,Delay ALU for dependency resolution,instid0(VALU_DEP_2)
+0xBFB00000,s_endpgm,SOPP,End program,
+0xBE804700,s_getpc_b64,SOP1,Get program counter,s[N:M]
+0xF4080100,s_load_b128,SMEM,Scalar load 128-bit from memory,s[N:M]; s[N:M]; IMM
+0xF40C0B00,s_load_b256,SMEM,Scalar load 256-bit from memory,s[N:M]; s[N:M]; IMM
+0xF4000200,s_load_b32,SMEM,Scalar load 32-bit from memory,sN; s[N:M]; IMM
+0xF4100400,s_load_b512,SMEM,Scalar load 512-bit from memory,s[N:M]; s[N:M]; IMM
+0xF4040000,s_load_b64,SMEM,Scalar load 64-bit from memory,s[N:M]; s[N:M]; sN
+0x84030381,s_lshl_b32,SOP2,Scalar left shift 32-bit,sN; sN; 3
+0x84808202,s_lshl_b64,SOP2,Scalar left shift 64-bit,s[N:M]; s[N:M]; 7
+0x85018100,s_lshr_b32,SOP2,Scalar logical right shift 32-bit,sN; sN; 3
+0x85A29F22,s_lshr_b64,SOP2,Scalar logical right shift 64-bit,s[N:M]; s[N:M]; 31
+0xBE82000F,s_mov_b32,SOP1,Scalar move 32-bit,sN; 3
+0xBE8601EB,s_mov_b64,SOP1,Scalar move 64-bit,s[N:M]; 0
+0xB01400F0,s_movk_i32,SOPK,Scalar move 16-bit constant,sN; IMM
+0x9682FF05,s_mul_hi_u32,SOP2,Scalar multiply high unsigned 32-bit,sN; sN; 32
+0x9601000F,s_mul_i32,SOP2,Scalar multiply signed 32-bit,sN; sN; 7
+0xBF800000,s_nop,SOPP,No operation,1
+0xBE801E00,s_not_b32,SOP1,Scalar bitwise NOT 32-bit,sN; sN
+0x8C7E017E,s_or_b32,SOP2,Scalar bitwise OR 32-bit,sN; sN; 1
+0xBE802203,s_or_saveexec_b32,SOP1,OR with EXEC and save old EXEC,sN; sN
+0xBFB60003,s_sendmsg,SOPP,Send message to fixed-function hardware,sendmsg(MSG_DEALLOC_VGPRS)
+0xBF840001,s_set_inst_prefetch_distance,SOPP,Set instruction prefetch distance,IMM
+0xBE804822,s_setpc_b64,SOP1,Set program counter (indirect jump),s[N:M]
+0xBFB50003,s_setprio,SOPP,Set wave priority,1
+0x81840205,s_sub_i32,SOP2,Scalar subtract signed 32-bit,sN; 3; sN
+0x80830380,s_sub_u32,SOP2,Scalar subtract unsigned 32-bit,sN; 0; sN
+0x82858080,s_subb_u32,SOP2,Scalar subtract with borrow unsigned 32-bit,sN; 0; 0
+0xBF89FC07,s_waitcnt,SOPP,Wait for outstanding memory operations,vmcnt(5)
+0xBF880FFF,s_waitcnt_depctr,SOPP,Wait for dependency counter,IMM
+0xBDFC0000,s_waitcnt_lgkmcnt,UNKNOWN,Wait for LDS/GDS/KMSG count,null; IMM
+0xBC7C0000,s_waitcnt_vscnt,UNKNOWN,Wait for vector store count,null; IMM
+0x8D03007E,s_xor_b32,SOP2,Scalar bitwise XOR 32-bit,sN; sN; -1
+0xD6550001,v_add3_u32,VOP3,Vector 3-input add unsigned 32-bit,vN; vN; sN; 1
+0x400A0A07,v_add_co_ci_u32_e32,VOP2,Vector add with carry-in/out unsigned 32-bit,vN; vcc_lo; 0; vN; vcc_lo
+0xD5200003,v_add_co_ci_u32_e64,VOP3,Vector add with carry-in/out unsigned 32-bit (VOP3),vN; sN; sN; vN; sN
+0xD7006A04,v_add_co_u32,VOP3,Vector add with carry-out unsigned 32-bit,vN; sN; vN; sN
+0x06040702,v_add_f32_e32,VOP2,Vector add float32,vN; sN; vN
+0xD647000A,v_add_lshl_u32,VOP3,Vector add then left shift unsigned 32-bit,vN; vN; vN; 0
+0x4A020200,v_add_nc_u32_e32,VOP2,Vector add no-carry unsigned 32-bit,vN; 4; vN
+0xD525000C,v_add_nc_u32_e64,VOP3,Vector add no-carry unsigned 32-bit (VOP3),vN; vN; sN
+0xD616000E,v_alignbit_b32,VOP3,Vector align bit 32-bit,vN; 0; sN; 29
+0x360406FF,v_and_b32_e32,VOP2,Vector bitwise AND 32-bit,vN; 3; vN
+0xD51B0000,v_and_b32_e64,VOP3,Vector bitwise AND 32-bit (VOP3),vN; sN; 1
+0xD6570010,v_and_or_b32,VOP3,Vector AND then OR 32-bit,vN; vN; 31; sN
+0x3404029F,v_ashrrev_i32_e32,VOP2,Vector arithmetic right shift reverse 32-bit,vN; 31; vN
+0xD71E0002,v_bcnt_u32_b32,VOP3,Vector bit count unsigned 32-bit,vN; vN; 0
+0xD6100009,v_bfe_u32,VOP3,Vector bit field extract unsigned 32-bit,vN; vN; 29; 1
+0x7E047081,v_bfrev_b32_e32,VOP1,Vector bit field reverse 32-bit,vN; 1
+0x7E18730A,v_clz_i32_u32_e32,VOP1,Vector count leading zeros 32-bit,vN; vN
+0xD47E0000,v_cmp_class_f32_e64,VOP3,Vector compare float class (NaN/Inf/etc),sN; vN; IMM
+0xD4020001,v_cmp_eq_f16_e64,VOP3,Vector compare equal float16 (VOP3),sN; sN; 0
+0xD412006A,v_cmp_eq_f32_e64,VOP3,Vector compare equal float32 (VOP3),vcc_lo; sN; 0
+0xD422000C,v_cmp_eq_f64_e64,VOP3,Vector compare equal float64 (VOP3),sN; s[N:M]; 0
+0xD4420024,v_cmp_eq_i32_e64,VOP3,Vector compare equal signed 32-bit (VOP3),sN; sN; 1
+0x7C940A80,v_cmp_eq_u32_e32,VOPC,Vector compare equal unsigned 32-bit,vcc_lo; 0; vN
+0xD44A0000,v_cmp_eq_u32_e64,VOP3,Vector compare equal unsigned 32-bit (VOP3),sN; 0; vN
+0x7C2C2280,v_cmp_ge_f32_e32,VOPC,Vector compare greater or equal float32,vcc_lo; 0; vN
+0xD4460000,v_cmp_ge_i32_e64,VOP3,Vector compare greater or equal signed 32-bit (VOP3),sN; vN; vN
+0x7C280702,v_cmp_gt_f32_e32,VOPC,Vector compare greater float32,vcc_lo; 0; vN
+0xD4140001,v_cmp_gt_f32_e64,VOP3,Vector compare greater float32 (VOP3),sN; vN; vN
+0x7C880003,v_cmp_gt_i32_e32,VOPC,Vector compare greater signed 32-bit,vcc_lo; sN; vN
+0xD4440002,v_cmp_gt_i32_e64,VOP3,Vector compare greater signed 32-bit (VOP3),sN; sN; vN
+0x7C980206,v_cmp_gt_u32_e32,VOPC,Vector compare greater unsigned 32-bit,vcc_lo; 28; vN
+0xD44C0001,v_cmp_gt_u32_e64,VOP3,Vector compare greater unsigned 32-bit (VOP3),sN; 4; vN
+0x7C860003,v_cmp_le_i32_e32,VOPC,Vector compare less or equal signed 32-bit,vcc_lo; sN; vN
+0xD4430002,v_cmp_le_i32_e64,VOP3,Vector compare less or equal signed 32-bit (VOP3),sN; sN; vN
+0x7C960002,v_cmp_le_u32_e32,VOPC,Vector compare less or equal unsigned 32-bit,vcc_lo; sN; vN
+0x7C220702,v_cmp_lt_f32_e32,VOPC,Vector compare less float32,vcc_lo; 0; vN
+0x7C820280,v_cmp_lt_i32_e32,VOPC,Vector compare less signed 32-bit,vcc_lo; 0; vN
+0xD4410004,v_cmp_lt_i32_e64,VOP3,Vector compare less signed 32-bit (VOP3),sN; 0; vN
+0xD4390000,v_cmp_lt_u16_e64,VOP3,Vector compare less unsigned 16-bit (VOP3),sN; 1; vN
+0x7C920ABF,v_cmp_lt_u32_e32,VOPC,Vector compare less unsigned 32-bit,vcc_lo; 63; vN
+0xD4490000,v_cmp_lt_u32_e64,VOP3,Vector compare less unsigned 32-bit (VOP3),sN; vN; sN
+0x7C9A04C1,v_cmp_ne_u32_e32,VOPC,Vector compare not equal unsigned 32-bit,vcc_lo; 31; vN
+0xD44D0000,v_cmp_ne_u32_e64,VOP3,Vector compare not equal unsigned 32-bit (VOP3),sN; -1; vN
+0xD40D0009,v_cmp_neq_f16_e64,VOP3,Vector compare not equal float16 (VOP3),sN; sN; 0
+0xD42D0011,v_cmp_neq_f64_e64,VOP3,Vector compare not equal float64 (VOP3),sN; s[N:M]; 0
+0x7C361EFF,v_cmp_ngt_f32_e32,VOPC,Vector compare not greater float32,vcc_lo; IMM; vN
+0xD41B0202,v_cmp_ngt_f32_e64,VOP3,Vector compare not greater float32 (VOP3),sN; IMM; vN
+0x7C3C1EFF,v_cmp_nlt_f32_e32,VOPC,Vector compare not less float32,vcc_lo; IMM; vN
+0xD41E0002,v_cmp_nlt_f32_e64,VOP3,Vector compare not less float32 (VOP3),sN; IMM; vN
+0x7D940080,v_cmpx_eq_u32_e32,VOPC,Vector compare and update EXEC equal unsigned,0; vN
+0xD4C4007E,v_cmpx_gt_i32_e64,VOP3,Vector compare and update EXEC greater signed (VOP3),sN; vN
+0x7D9800A0,v_cmpx_gt_u32_e32,VOPC,Vector compare and update EXEC greater unsigned,32; vN
+0xD4CC007E,v_cmpx_gt_u32_e64,VOP3,Vector compare and update EXEC greater unsigned (VOP3),sN; vN
+0x7D220680,v_cmpx_lt_f32_e32,VOPC,Vector compare and update EXEC less float32,0; vN
+0x7D820680,v_cmpx_lt_i32_e32,VOPC,Vector compare and update EXEC less signed,0; vN
+0xD4C1007E,v_cmpx_lt_i32_e64,VOP3,Vector compare and update EXEC less signed (VOP3),vN; vN
+0xD4C9007E,v_cmpx_lt_u32_e64,VOP3,Vector compare and update EXEC less unsigned (VOP3),vN; vN
+0x7D3C06FF,v_cmpx_nlt_f32_e32,VOPC,Vector compare and update EXEC not less float32,IMM; vN
+0x02080480,v_cndmask_b32_e32,VOP2,Vector conditional mask select,vN; 0; vN; vcc_lo
+0xD5010003,v_cndmask_b32_e64,VOP3,Vector conditional mask select (VOP3),vN; vN; 0; sN
+0x7E241512,v_cvt_f16_f32_e32,VOP1,Vector convert float32 to float16,vN; vN
+0xD58A008A,v_cvt_f16_f32_e64,VOP3,Vector convert float32 to float16 (VOP3),vN; vN
+0x7E020C2F,v_cvt_f32_u32_e32,VOP1,Vector convert unsigned int to float32,vN; sN
+0x7E0A1105,v_cvt_i32_f32_e32,VOP1,Vector convert float32 to signed int,vN; vN
+0x7E020F01,v_cvt_u32_f32_e32,VOP1,Vector convert float32 to unsigned int,vN; vN
+0xD6270001,v_div_fixup_f32,VOP3,Vector division fixup float32,vN; vN; vN; vN
+0xD6370007,v_div_fmas_f32,VOP3,Vector division FMA special float32,vN; vN; vN; vN
+0xD6FC7C07,v_div_scale_f32,VOP3,Vector division scale float32,vN; null; vN; vN; vN
+0xC9220704,v_dual_add_f32,VOPD,Dual-issue vector add float32,vN; vN; vN :: v_dual_lshlrev_b32 vN; 2; vN
+0xCA480280,v_dual_cndmask_b32,VOPD,Dual-issue vector conditional mask,vN; 0; vN :: v_dual_add_f32 vN; vN; vN
+0xC8620C00,v_dual_fmaak_f32,VOPD,Dual-issue vector FMA with constant,vN; vN; vN; IMM :: v_dual_add_nc_u32 vN; 1; vN
+0xC8021504,v_dual_fmac_f32,VOPD,Dual-issue vector FMA float32,vN; vN; vN :: v_dual_add_nc_u32 vN; 16; vN
+0xCA100080,v_dual_mov_b32,VOPD,Dual-issue vector move 32-bit,vN; 0 :: v_dual_mov_b32 vN; 0
+0xC8E41909,v_dual_mul_f32,VOPD,Dual-issue vector multiply float32,vN; IMM; vN :: v_dual_mov_b32 vN; 0
+0xC9401307,v_dual_sub_f32,VOPD,Dual-issue vector subtract float32,vN; vN; vN :: v_dual_fmac_f32 vN; IMM; vN
+0x7E0C4B0A,v_exp_f32_e32,VOP1,Vector exponential (base 2) float32,vN; vN
+0xD613000A,v_fma_f32,VOP3,Vector fused multiply-add float32 (VOP3),vN; vN; vN; 0
+0xD6140024,v_fma_f64,VOP3,Vector fused multiply-add float64,v[N:M]; v[N:M]; -0.5; v[N:M]
+0xCC200013,v_fma_mix_f32,VOP3,Vector FMA mixed precision,vN; sN; vN; vN op_sel_hi:[0;1;0]
+0x5A160C01,v_fmaak_f32,VOP2,Vector FMA with inline constant (AK),vN; vN; vN; IMM
+0x6C080A0A,v_fmac_f16_e32,VOP2,Vector fused multiply-add float16,vN; sN; vN
+0x56140EFF,v_fmac_f32_e32,VOP2,Vector fused multiply-add float32,vN; sN; vN
+0x58080505,v_fmamk_f32,VOP2,Vector FMA with inline constant (MK),vN; vN; IMM; vN
+0x00000000,v_illegal,VOP2,Illegal instruction encoding,
+0xD71C0006,v_ldexp_f32,VOP3,Vector load exponent float32,vN; vN; vN
+0x7E064F03,v_log_f32_e32,VOP1,Vector logarithm (base 2) float32,vN; vN
+0xD6460001,v_lshl_add_u32,VOP3,Vector left shift then add unsigned 32-bit,vN; vN; 2; -4
+0xD656002C,v_lshl_or_b32,VOP3,Vector left shift then OR 32-bit,vN; vN; 1; 1
+0xD7380000,v_lshlrev_b16,VOP3,Vector left shift reverse 16-bit,vN; 2; vN
+0x30020082,v_lshlrev_b32_e32,VOP2,Vector left shift reverse 32-bit,vN; 4; vN
+0xD73C0004,v_lshlrev_b64,VOP3,Vector left shift reverse 64-bit,v[N:M]; 3; v[N:M]
+0x320C0497,v_lshrrev_b32_e32,VOP2,Vector logical right shift reverse 32-bit,vN; 4; vN
+0xD60B0006,v_mad_u32_u24,VOP3,Vector multiply-add unsigned 24-bit,vN; IMM; vN; vN
+0xD6FE7C01,v_mad_u64_u32,VOP3,Vector multiply-add unsigned 64=32x32,v[N:M]; null; IMM; vN; 0
+0xD7200001,v_mbcnt_hi_u32_b32,VOP3,Vector masked bit count high 32-bit,vN; -1; vN
+0xD71F0001,v_mbcnt_lo_u32_b32,VOP3,Vector masked bit count low 32-bit,vN; -1; 0
+0x261818A0,v_min_u32_e32,VOP2,Vector minimum unsigned 32-bit,vN; sN; vN
+0x7E040280,v_mov_b32_e32,VOP1,Vector move 32-bit,vN; 0
+0x6A085224,v_mul_f16_e32,VOP2,Vector multiply float16,vN; sN; vN
+0x10160EFF,v_mul_f32_e32,VOP2,Vector multiply float32,vN; sN; vN
+0xD7280000,v_mul_f64,VOP3,Vector multiply float64,v[N:M]; s[N:M]; v[N:M]
+0xD72D0003,v_mul_hi_u32,VOP3,Vector multiply high unsigned 32-bit,vN; vN; vN
+0xD72C000A,v_mul_lo_u32,VOP3,Vector multiply low unsigned 32-bit,vN; vN; sN
+0x16360090,v_mul_u32_u24_e32,VOP2,Vector multiply unsigned 24-bit,vN; 16; vN
+0x381A10F0,v_or_b32_e32,VOP2,Vector bitwise OR 32-bit,vN; 1; vN
+0xD711002A,v_pack_b32_f16,VOP3,Vector pack two f16 into b32,vN; vN; vN
+0xD6440029,v_perm_b32,VOP3,Vector byte permute 32-bit,vN; vN; vN; IMM
+0xCC0E4029,v_pk_fma_f16,VOP3,Packed FMA float16 (two lanes),vN; vN; vN; vN op_sel:[0;1;0]
+0x7E105507,v_rcp_f32_e32,VOP1,Vector reciprocal float32,vN; vN
+0x7E025701,v_rcp_iflag_f32_e32,VOP1,Vector reciprocal with flag float32,vN; vN
+0x7E100501,v_readfirstlane_b32,VOP1,Read first active lane into SGPR,sN; vN
+0xD7600005,v_readlane_b32,VOP3,Read specific lane into SGPR,sN; vN; sN
+0x7E0A4709,v_rndne_f32_e32,VOP1,Vector round to nearest even float32,vN; vN
+0x7E1A6709,v_sqrt_f32_e32,VOP1,Vector square root float32,vN; vN
+0xD7016A12,v_sub_co_u32,VOP3,Vector subtract with carry-out unsigned 32-bit,vN; vcc_lo; vN; sN
+0x08060B03,v_sub_f32_e32,VOP2,Vector subtract float32,vN; vN; vN
+0x4C1A0AA0,v_sub_nc_u32_e32,VOP2,Vector subtract no-carry unsigned 32-bit,vN; 0; vN
+0x4426261F,v_subrev_co_ci_u32_e32,VOP2,Vector reverse subtract with carry unsigned 32-bit,vN; vcc_lo; sN; vN; vcc_lo
+0x0A040405,v_subrev_f32_e32,VOP2,Vector reverse subtract float32,vN; sN; vN
+0x4E0C0C02,v_subrev_nc_u32_e32,VOP2,Vector reverse subtract no-carry unsigned 32-bit,vN; sN; vN
+0xCC404000,v_wmma_f32_16x16x16_f16,VOP3,Wave matrix multiply-accumulate f16->f32,v[N:M]; v[N:M]; v[N:M]; v[N:M]
+0xD6400004,v_xor3_b32,VOP3,Vector 3-input XOR 32-bit,vN; vN; vN; vN
+0x3A14170A,v_xor_b32_e32,VOP2,Vector bitwise XOR 32-bit,vN; vN; vN
