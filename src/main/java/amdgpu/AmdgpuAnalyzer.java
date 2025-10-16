@@ -9,6 +9,7 @@ import ghidra.program.model.mem.Memory;
 import ghidra.program.model.mem.MemoryBlock;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.data.*;
+import ghidra.program.model.lang.Register;
 import ghidra.util.task.TaskMonitor;
 
 import java.nio.ByteBuffer;
@@ -40,9 +41,9 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
     private static final String AMDGPU_NOTE_NAME = "AMDGPU";
 
     public AmdgpuAnalyzer() {
-        super(NAME, DESCRIPTION, AnalyzerType.INSTRUCTION_ANALYZER);
+        super(NAME, DESCRIPTION, AnalyzerType.BYTE_ANALYZER);
         setDefaultEnablement(true);
-        setPriority(ghidra.app.services.AnalysisPriority.DATA_ANALYSIS.after());
+        setPriority(ghidra.app.services.AnalysisPriority.DATA_ANALYSIS);
         setSupportsOneTimeAnalysis();
     }
 
@@ -194,6 +195,10 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
                         summary.append("\n");
                     }
                     setComment(listing, noteAddr, summary.toString().trim());
+
+                    // Extract kernel name and update function signatures
+                    String kernelName = readMsgpackStringNear(descBytes, 0, descBytes.length, ".name");
+                    applyKernelSignature(program, args, kernelName, log);
                 }
             }
         }
@@ -218,36 +223,51 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
     private List<KernelArgInfo> extractKernelArgs(byte[] desc, MessageLog log) {
         List<KernelArgInfo> results = new ArrayList<>();
 
-        // Scan for argument blocks by finding ".name" key occurrences within
-        // ".args" context. Each ".name" key signals a new argument entry.
-        List<Integer> namePositions = findMsgpackStringPositions(desc, ".name");
+        // Scan for argument blocks by finding ".value_kind" key occurrences.
+        // Each ".value_kind" signals a kernel argument entry.
+        // (Note: hipcc --genco does NOT embed .name keys for arguments,
+        //  only .offset, .size, and .value_kind)
+        List<Integer> valueKindPositions = findMsgpackStringPositions(desc, ".value_kind");
 
-        for (int namePos : namePositions) {
+        int argIndex = 0;
+        for (int vkPos : valueKindPositions) {
             KernelArgInfo arg = new KernelArgInfo();
 
-            // Extract the value following ".name" key
-            arg.name = readMsgpackStringValue(desc, namePos);
-            if (arg.name == null || arg.name.isEmpty()) {
-                continue;
-            }
+            // Extract value_kind
+            arg.valueKind = readMsgpackStringValue(desc, vkPos);
 
-            // Search nearby for .size, .offset, .value_kind, .type_name
-            // These keys typically appear within ~200 bytes of .name in the
-            // same map entry.
-            int searchStart = Math.max(0, namePos - 64);
-            int searchEnd = Math.min(desc.length, namePos + 256);
-            byte[] region = Arrays.copyOfRange(desc, searchStart, searchEnd);
-            int regionOffset = searchStart;
+            // Search nearby for .size, .offset, .type_name, .name
+            int searchStart = Math.max(0, vkPos - 128);
+            int searchEnd = Math.min(desc.length, vkPos + 128);
 
             arg.size = readMsgpackIntNear(desc, searchStart, searchEnd, ".size");
             arg.offset = readMsgpackIntNear(desc, searchStart, searchEnd, ".offset");
-            arg.valueKind = readMsgpackStringNear(desc, searchStart, searchEnd, ".value_kind");
             arg.typeName = readMsgpackStringNear(desc, searchStart, searchEnd, ".type_name");
 
-            // Record the offset within the descriptor where we found this arg
-            arg.descOffset = namePos;
+            // Try to find .name for this arg (may not exist)
+            String name = readMsgpackStringNear(desc, searchStart, searchEnd, ".name");
+            if (name != null && !name.isEmpty()) {
+                arg.name = name;
+            } else {
+                // Generate a name based on value_kind and index
+                if (arg.valueKind != null) {
+                    if (arg.valueKind.equals("global_buffer")) {
+                        arg.name = "ptr_" + argIndex;
+                    } else if (arg.valueKind.equals("by_value")) {
+                        arg.name = "val_" + argIndex;
+                    } else if (arg.valueKind.startsWith("hidden_")) {
+                        arg.name = arg.valueKind;
+                    } else {
+                        arg.name = "arg_" + argIndex;
+                    }
+                } else {
+                    arg.name = "arg_" + argIndex;
+                }
+            }
 
+            arg.descOffset = vkPos;
             results.add(arg);
+            argIndex++;
         }
 
         return results;
@@ -422,6 +442,133 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
         String valueKind;
         String typeName;
         int descOffset;  // position within the descriptor blob
+    }
+
+    // -----------------------------------------------------------------------
+    // Kernel function signature application
+    // -----------------------------------------------------------------------
+
+    /**
+     * Apply kernel argument metadata to function signatures.
+     * Finds all functions in the program and updates their signatures
+     * with typed parameters from the .note metadata.
+     */
+    private void applyKernelSignature(Program program, List<KernelArgInfo> allArgs,
+                                       String kernelName, MessageLog log) {
+        // Filter to user-visible arguments (not hidden_*)
+        List<KernelArgInfo> userArgs = new ArrayList<>();
+        for (KernelArgInfo arg : allArgs) {
+            if (arg.valueKind != null && arg.valueKind.startsWith("hidden_")) {
+                continue;
+            }
+            userArgs.add(arg);
+        }
+
+        if (userArgs.isEmpty()) return;
+
+        // Find functions to update
+        FunctionIterator funcs = program.getListing().getFunctions(true);
+        while (funcs.hasNext()) {
+            Function func = funcs.next();
+            try {
+                // Rename function to kernel name
+                if (kernelName != null && !kernelName.isEmpty()) {
+                    func.setName(kernelName, SourceType.ANALYSIS);
+                }
+
+                // Build parameter list
+                List<Variable> params = new ArrayList<>();
+                DataTypeManager dtm = program.getDataTypeManager();
+
+                for (int i = 0; i < userArgs.size(); i++) {
+                    KernelArgInfo arg = userArgs.get(i);
+                    DataType dt = mapArgToDataType(arg, dtm);
+                    String paramName = sanitizeLabel(arg.name);
+                    if (paramName.equals("unknown")) {
+                        paramName = "arg_" + i;
+                    }
+
+                    try {
+                        Parameter param = new ParameterImpl(
+                            paramName, dt, program);
+                        params.add(param);
+                    } catch (Exception e) {
+                        log.appendMsg("Could not create param " + paramName + ": " + e.getMessage());
+                    }
+                }
+
+                if (!params.isEmpty()) {
+                    // Set return type to void for GPU kernels
+                    func.setReturnType(VoidDataType.dataType, SourceType.ANALYSIS);
+
+                    // Remove existing auto-detected parameters
+                    while (func.getParameterCount() > 0) {
+                        func.removeParameter(0);
+                    }
+
+                    // Add typed parameters from kernel metadata
+                    for (int pi = 0; pi < params.size(); pi++) {
+                        Variable p = params.get(pi);
+                        func.addParameter(p, SourceType.ANALYSIS);
+                    }
+
+                    log.appendMsg("Applied kernel signature: " + kernelName +
+                        "(" + params.size() + " params) to " + func.getEntryPoint());
+                }
+
+            } catch (Exception e) {
+                log.appendMsg("Error applying kernel signature: " + e.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Map a kernel argument's value_kind and size to a Ghidra DataType.
+     */
+    private DataType mapArgToDataType(KernelArgInfo arg, DataTypeManager dtm) {
+        String kind = arg.valueKind != null ? arg.valueKind : "";
+        int size = arg.size;
+
+        // Pointer types (global_buffer, dynamic_shared_pointer, etc.)
+        if (kind.equals("global_buffer") || kind.contains("pointer") ||
+            kind.equals("queue") || kind.equals("image") || kind.equals("sampler")) {
+            return new PointerDataType(dtm);
+        }
+
+        // By-value scalar types
+        if (kind.equals("by_value")) {
+            // Try to use .type_name for more precise typing
+            if (arg.typeName != null) {
+                String tn = arg.typeName.toLowerCase();
+                if (tn.equals("float") || tn.equals("float32")) return new FloatDataType();
+                if (tn.equals("double") || tn.equals("float64")) return new DoubleDataType();
+                if (tn.equals("int") || tn.equals("int32_t") || tn.equals("int32")) return new IntegerDataType();
+                if (tn.equals("uint") || tn.equals("uint32_t") || tn.equals("unsigned int") || tn.equals("uint32"))
+                    return new UnsignedIntegerDataType();
+                if (tn.equals("long") || tn.equals("int64_t") || tn.equals("int64")) return new LongDataType();
+                if (tn.equals("ulong") || tn.equals("uint64_t") || tn.equals("uint64"))
+                    return new UnsignedLongDataType();
+                if (tn.equals("short") || tn.equals("int16_t")) return new ShortDataType();
+                if (tn.equals("char") || tn.equals("int8_t")) return new CharDataType();
+                if (tn.equals("uchar") || tn.equals("uint8_t") || tn.equals("unsigned char"))
+                    return new UnsignedCharDataType();
+            }
+
+            // Fall back to size-based typing
+            switch (size) {
+                case 1: return new UnsignedCharDataType();
+                case 2: return new ShortDataType();
+                case 4: return new IntegerDataType();
+                case 8: return new LongDataType();
+                default: return new IntegerDataType();
+            }
+        }
+
+        // Default: integer based on size
+        if (size == 8) return new LongDataType();
+        if (size == 4) return new IntegerDataType();
+        if (size == 2) return new ShortDataType();
+        return new IntegerDataType();
     }
 
     // -----------------------------------------------------------------------
