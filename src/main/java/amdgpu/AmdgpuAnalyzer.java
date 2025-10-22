@@ -474,43 +474,10 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
 
         DataTypeManager dtm = program.getDataTypeManager();
 
-        // Create a structure type for the kernel arguments
-        String structName = (kernelName != null ? kernelName : "kernel") + "_args_t";
-        StructureDataType argsStruct = new StructureDataType(structName, 0, dtm);
-
-        for (KernelArgInfo arg : userArgs) {
-            DataType dt = mapArgToDataType(arg, dtm);
-            String fieldName = sanitizeLabel(arg.name);
-            if (fieldName.equals("unknown")) {
-                fieldName = "arg_" + arg.offset;
-            }
-            try {
-                if (arg.offset >= 0 && arg.size > 0) {
-                    // Grow the struct to fit this field at its offset
-                    while (argsStruct.getLength() < arg.offset + arg.size) {
-                        argsStruct.add(new ByteDataType(), 1, null, null);
-                    }
-                    argsStruct.replaceAtOffset(arg.offset, dt, arg.size, fieldName, null);
-                }
-            } catch (Exception e) {
-                // Fall back to appending
-                try {
-                    argsStruct.add(dt, fieldName, null);
-                } catch (Exception e2) { /* skip */ }
-            }
-        }
-
-        // Register the struct type
-        try {
-            dtm.addDataType(argsStruct, DataTypeConflictHandler.REPLACE_HANDLER);
-        } catch (Exception e) {
-            log.appendMsg("Could not register kernarg struct: " + e.getMessage());
-        }
-
-        // Create a pointer-to-struct type for the function parameter
-        PointerDataType argsPtr = new PointerDataType(argsStruct, 8, dtm);
-
-        // Find functions and update their signatures
+        // Find functions and rename them with the kernel name.
+        // AMD GPU kernels receive args via S_LOAD from S[0:1] pointer,
+        // not via register-passed parameters. The decompiler shows
+        // these as in_S0_64[offset] array accesses, which is correct.
         FunctionIterator funcs = program.getListing().getFunctions(true);
         while (funcs.hasNext()) {
             Function func = funcs.next();
@@ -520,35 +487,38 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
                     func.setName(kernelName, SourceType.ANALYSIS);
                 }
 
-                // Set return type to void
+                // Set return type to void for GPU kernels
                 func.setReturnType(VoidDataType.dataType, SourceType.ANALYSIS);
 
-                // Set single parameter: pointer to kernarg struct
-                // S[0:1] holds the kernarg base address (64-bit pointer)
-                while (func.getParameterCount() > 0) {
-                    func.removeParameter(0);
+                // Add a plate comment with the full kernel prototype
+                StringBuilder proto = new StringBuilder();
+                proto.append("__global__ void ").append(kernelName).append("(\n");
+                for (int i = 0; i < userArgs.size(); i++) {
+                    KernelArgInfo arg = userArgs.get(i);
+                    if (i > 0) proto.append(",\n");
+                    proto.append("    ");
+                    if (arg.valueKind != null && arg.valueKind.equals("global_buffer")) {
+                        proto.append("/* ptr */  ");
+                    } else if (arg.valueKind != null && arg.valueKind.equals("by_value")) {
+                        if (arg.size == 4) proto.append("/* i32 */  ");
+                        else if (arg.size == 8) proto.append("/* i64 */  ");
+                    }
+                    proto.append(arg.name);
+                    proto.append("  /* offset=").append(arg.offset);
+                    proto.append(", size=").append(arg.size).append(" */");
                 }
+                proto.append("\n)");
 
-                // Create parameter with explicit register storage for S0_64
-                Register s0_64 = program.getRegister("S0_64");
-                if (s0_64 != null) {
-                    ghidra.program.model.listing.VariableStorage storage =
-                        new ghidra.program.model.listing.VariableStorage(
-                            program, s0_64);
-                    Parameter kernargParam = new ParameterImpl(
-                        "args", argsPtr, storage, program);
-                    func.addParameter(kernargParam, SourceType.ANALYSIS);
-                } else {
-                    Parameter kernargParam = new ParameterImpl(
-                        "args", argsPtr, program);
-                    func.addParameter(kernargParam, SourceType.ANALYSIS);
-                }
+                // Set as plate comment on the function entry
+                Listing listing = program.getListing();
+                listing.setComment(func.getEntryPoint(),
+                    CodeUnit.PLATE_COMMENT, proto.toString());
 
-                log.appendMsg("Applied kernel signature: void " + kernelName +
-                    "(" + structName + " *args) with " + userArgs.size() +
-                    " fields at " + func.getEntryPoint());
+                log.appendMsg("Kernel: " + kernelName + " with " +
+                    userArgs.size() + " args at " + func.getEntryPoint());
+
             } catch (Exception e) {
-                log.appendMsg("Error applying signature: " + e.getMessage());
+                log.appendMsg("Error applying kernel name: " + e.getMessage());
             }
         }
     }

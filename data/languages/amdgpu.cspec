@@ -23,13 +23,15 @@
   <stackpointer register="SP" space="global"/>
 
   <!-- AMD GPU kernel parameter passing.
-       S[0:1] = 64-bit kernarg base pointer. Kernel arguments are
-       loaded from this address via S_LOAD_B32/B64 at known offsets.
-       We model S0_64 as the first parameter (kernarg pointer). -->
+       S[0:1] = kernarg base pointer (64-bit). Individual kernel arguments
+       are loaded from memory at S[0:1]+offset via S_LOAD_B32/B64.
+       We model the first 8 SGPRs as parameter slots. The analyzer
+       renames them based on .note kernel metadata. -->
   <default_proto>
     <prototype name="__kernel" extrapop="0" stackshift="0">
       <input>
-        <pentry minsize="1" maxsize="8"><register name="S0_64"/></pentry>
+        <pentry minsize="1" maxsize="4"><register name="S0"/></pentry>
+        <pentry minsize="1" maxsize="4"><register name="S1"/></pentry>
         <pentry minsize="1" maxsize="4"><register name="S2"/></pentry>
         <pentry minsize="1" maxsize="4"><register name="S3"/></pentry>
         <pentry minsize="1" maxsize="4"><register name="S4"/></pentry>
