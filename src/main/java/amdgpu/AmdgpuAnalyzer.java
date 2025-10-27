@@ -472,102 +472,43 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
 
         if (userArgs.isEmpty()) return;
 
-        // Find functions and apply kernel metadata:
-        // 1. Rename to kernel name
-        // 2. Set custom parameter storage with the registers used as inputs
-        // 3. Type the parameters based on kernel arg metadata
+        // Find functions and apply kernel name + plate comment.
+        // Don't manipulate parameters — the decompiler's auto-detection
+        // of in_S0_64, in_S3, in_V0 etc. produces the cleanest output.
+        // We just rename the function and add a reference comment.
         FunctionIterator funcs = program.getListing().getFunctions(true);
         while (funcs.hasNext()) {
             Function func = funcs.next();
             try {
-                // Rename function to kernel name
                 if (kernelName != null && !kernelName.isEmpty()) {
                     func.setName(kernelName, SourceType.ANALYSIS);
                 }
-
-                // Set return type to void
                 func.setReturnType(VoidDataType.dataType, SourceType.ANALYSIS);
 
-                // Enable custom variable storage so we can explicitly
-                // place parameters in specific registers
-                func.setCustomVariableStorage(true);
-
-                // Remove any auto-detected parameters
-                while (func.getParameterCount() > 0) {
-                    func.removeParameter(0);
+                // Add plate comment with kernel argument layout
+                // so analysts can map in_S0_64[offset] to argument names
+                StringBuilder comment = new StringBuilder();
+                comment.append("Kernel arguments (loaded from kernarg segment via S_LOAD):\n");
+                comment.append("  in_S0_64 = kernarg base pointer\n");
+                for (KernelArgInfo arg : userArgs) {
+                    comment.append("  in_S0_64[").append(arg.offset / 4).append("]");
+                    comment.append(" = ").append(arg.name);
+                    comment.append(" (");
+                    if (arg.valueKind != null) comment.append(arg.valueKind);
+                    comment.append(", ").append(arg.size).append(" bytes");
+                    comment.append(" at offset 0x").append(Integer.toHexString(arg.offset));
+                    comment.append(")\n");
                 }
+                comment.append("  in_S15 = workgroup_size * workgroup_id\n");
+                comment.append("  in_V0 = threadIdx_x (workitem ID)");
 
-                DataTypeManager dtm = program.getDataTypeManager();
+                program.getListing().setComment(func.getEntryPoint(),
+                    CodeUnit.PLATE_COMMENT, comment.toString());
 
-                // Add parameters for the hardware-preloaded registers.
-                // S[0:1] = kernarg pointer, S14/S15 = workgroup IDs,
-                // V0 = workitem ID. Additional SGPRs hold S_LOAD results.
-                //
-                // We add one param per user-visible kernel arg, mapping to
-                // the registers that the S_LOAD instructions populate.
-                // The first arg maps to S0 (kernarg_lo), second to S1 (kernarg_hi),
-                // and the S_LOAD destinations (S2-S7) map to loaded args.
-
-                String[][] regParams = {
-                    {"S0", "kernarg_lo"},
-                    {"S1", "kernarg_hi"},
-                };
-
-                // Add kernarg base pointer as first two params (S0, S1)
-                for (String[] rp : regParams) {
-                    Register reg = program.getRegister(rp[0]);
-                    if (reg != null) {
-                        ghidra.program.model.listing.VariableStorage storage =
-                            new ghidra.program.model.listing.VariableStorage(program, reg);
-                        Parameter p = new ParameterImpl(rp[1],
-                            new Undefined4DataType(), storage, program);
-                        func.addParameter(p, SourceType.ANALYSIS);
-                    }
-                }
-
-                // Add user-visible kernel args mapped to S2-S7
-                // (these are the SGPRs that S_LOAD populates)
-                int regIdx = 2;
-                for (int i = 0; i < userArgs.size() && regIdx <= 7; i++) {
-                    KernelArgInfo arg = userArgs.get(i);
-                    DataType dt = mapArgToDataType(arg, dtm);
-                    String paramName = sanitizeLabel(arg.name);
-
-                    Register reg = program.getRegister("S" + regIdx);
-                    if (reg != null) {
-                        ghidra.program.model.listing.VariableStorage storage =
-                            new ghidra.program.model.listing.VariableStorage(program, reg);
-                        Parameter p = new ParameterImpl(paramName, dt, storage, program);
-                        func.addParameter(p, SourceType.ANALYSIS);
-                    }
-                    regIdx++;
-                    // Pointers use 2 regs (8 bytes)
-                    if (arg.size == 8) regIdx++;
-                }
-
-                // Add workgroup size (S15) and thread ID (V0)
-                Register s15 = program.getRegister("S15");
-                Register v0 = program.getRegister("V0");
-                if (s15 != null) {
-                    ghidra.program.model.listing.VariableStorage storage =
-                        new ghidra.program.model.listing.VariableStorage(program, s15);
-                    Parameter p = new ParameterImpl("workgroup_size",
-                        new IntegerDataType(), storage, program);
-                    func.addParameter(p, SourceType.ANALYSIS);
-                }
-                if (v0 != null) {
-                    ghidra.program.model.listing.VariableStorage storage =
-                        new ghidra.program.model.listing.VariableStorage(program, v0);
-                    Parameter p = new ParameterImpl("threadIdx_x",
-                        new IntegerDataType(), storage, program);
-                    func.addParameter(p, SourceType.ANALYSIS);
-                }
-
-                log.appendMsg("Kernel: " + kernelName + " → " +
-                    func.getPrototypeString(true, false));
-
+                log.appendMsg("Kernel: " + kernelName + " with " +
+                    userArgs.size() + " args");
             } catch (Exception e) {
-                log.appendMsg("Error applying kernel signature: " + e.getMessage());
+                log.appendMsg("Error: " + e.getMessage());
             }
         }
     }

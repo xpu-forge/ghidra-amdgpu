@@ -23,16 +23,10 @@
   <stackpointer register="SP" space="global"/>
 
   <!-- AMD GPU kernel parameter passing.
-       Hardware pre-loads these registers before kernel entry:
-         S[0:1]  = kernarg segment base pointer (64-bit)
-         S[2]    = dispatch pointer (workqueue)
-         S[3:14] = available for S_LOAD destinations
-         S[14]   = workgroup ID Y
-         S[15]   = workgroup ID X (blockIdx.x * blockDim.x stride)
-         V[0]    = workitem ID X (threadIdx.x)
-       Individual kernel args are loaded from S[0:1]+offset via S_LOAD.
-       We model S0-S15 + V0 as parameter slots so the decompiler
-       shows them as named parameters instead of in_* locals. -->
+       S[0:1] = kernarg base pointer. Individual arguments loaded via S_LOAD.
+       S[14:15] = workgroup IDs, V[0] = workitem ID (threadIdx.x).
+       We keep simple S0-S7 slots; the decompiler auto-detects actual
+       register inputs as in_S0_64, in_S3, in_V0 etc. -->
   <default_proto>
     <prototype name="__kernel" extrapop="0" stackshift="0">
       <input>
@@ -44,15 +38,6 @@
         <pentry minsize="1" maxsize="4"><register name="S5"/></pentry>
         <pentry minsize="1" maxsize="4"><register name="S6"/></pentry>
         <pentry minsize="1" maxsize="4"><register name="S7"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S8"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S9"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S10"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S11"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S12"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S13"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S14"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="S15"/></pentry>
-        <pentry minsize="1" maxsize="4"><register name="V0"/></pentry>
       </input>
       <output>
         <pentry minsize="1" maxsize="4"><register name="V0"/></pentry>
