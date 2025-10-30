@@ -153,18 +153,20 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                     block.setWrite(false);
                     block.setExecute(true);
 
-                    // Extract kernel name from section name (e.g., ".text.kernel_name")
+                    // Create entry point and function so auto-analysis disassembles
+                    String kernelName = "_kernel";
                     if (name.length() > 6) {
-                        String kernelName = name.substring(6);
-                        program.getSymbolTable().createLabel(addr, kernelName, SourceType.IMPORTED);
-                        try {
-                            program.getFunctionManager().createFunction(
-                                kernelName, addr,
-                                new AddressSet(addr, addr.add(shSize - 1)),
-                                SourceType.IMPORTED);
-                        } catch (Exception e) {
-                            log.appendMsg("Function creation: " + e.getMessage());
-                        }
+                        kernelName = name.substring(6);  // e.g., ".text.saxpy" -> "saxpy"
+                    }
+                    program.getSymbolTable().createLabel(addr, kernelName, SourceType.IMPORTED);
+                    program.getSymbolTable().addExternalEntryPoint(addr);
+                    try {
+                        program.getFunctionManager().createFunction(
+                            kernelName, addr,
+                            new AddressSet(addr, addr.add(shSize - 1)),
+                            SourceType.IMPORTED);
+                    } catch (Exception e) {
+                        log.appendMsg("Function creation: " + e.getMessage());
                     }
                     textFallbackAddr = loadAddr + shSize;
                     textFallbackAddr = (textFallbackAddr + 0xFF) & ~0xFFL;
