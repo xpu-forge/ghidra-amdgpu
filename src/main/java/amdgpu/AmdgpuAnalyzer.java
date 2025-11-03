@@ -480,7 +480,11 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
         while (funcs.hasNext()) {
             Function func = funcs.next();
             try {
-                if (kernelName != null && !kernelName.isEmpty()) {
+                // Only rename if the function has a generic name
+                // (symbol table may have already set the correct name)
+                String currentName = func.getName();
+                if (kernelName != null && !kernelName.isEmpty() &&
+                    (currentName.startsWith("_kernel") || currentName.startsWith("FUN_"))) {
                     func.setName(kernelName, SourceType.ANALYSIS);
                 }
                 func.setReturnType(VoidDataType.dataType, SourceType.ANALYSIS);

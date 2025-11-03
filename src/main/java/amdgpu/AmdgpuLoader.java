@@ -153,20 +153,13 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                     block.setWrite(false);
                     block.setExecute(true);
 
-                    // Create entry point and function so auto-analysis disassembles
-                    String kernelName = "_kernel";
-                    if (name.length() > 6) {
-                        kernelName = name.substring(6);  // e.g., ".text.saxpy" -> "saxpy"
-                    }
-                    program.getSymbolTable().createLabel(addr, kernelName, SourceType.IMPORTED);
+                    // Create entry point so auto-analysis starts here.
+                    // If there's a symbol table with FUNC entries, those will
+                    // override this with proper kernel names.
                     program.getSymbolTable().addExternalEntryPoint(addr);
-                    try {
-                        program.getFunctionManager().createFunction(
-                            kernelName, addr,
-                            new AddressSet(addr, addr.add(shSize - 1)),
-                            SourceType.IMPORTED);
-                    } catch (Exception e) {
-                        log.appendMsg("Function creation: " + e.getMessage());
+                    if (name.length() > 6) {
+                        String kernelName = name.substring(6);
+                        program.getSymbolTable().createLabel(addr, kernelName, SourceType.IMPORTED);
                     }
                     textFallbackAddr = loadAddr + shSize;
                     textFallbackAddr = (textFallbackAddr + 0xFF) & ~0xFFL;
@@ -199,6 +192,78 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                         log.appendMsg("Loaded: " + name + " (" + shSize + " bytes)");
                     } catch (Exception e) {
                         log.appendMsg("Could not load " + name + ": " + e.getMessage());
+                    }
+                }
+            }
+            // Parse symbol table to find all kernel entry points.
+            // Multi-kernel code objects have STT_FUNC symbols for each kernel.
+            for (int i = 0; i < shnum; i++) {
+                long shEntryOff = shoff + (long) i * shentsize;
+                int shType = is64 ? reader.readInt(shEntryOff + 4) : reader.readInt((int) shEntryOff + 4);
+
+                // SHT_SYMTAB=2, SHT_DYNSYM=11
+                if (shType != 2 && shType != 11) continue;
+
+                long symOff, symSize;
+                int symEntSize;
+                if (is64) {
+                    symOff = reader.readLong(shEntryOff + 24);
+                    symSize = reader.readLong(shEntryOff + 32);
+                    symEntSize = 24; // sizeof(Elf64_Sym)
+                } else {
+                    symOff = reader.readInt((int) shEntryOff + 16) & 0xFFFFFFFFL;
+                    symSize = reader.readInt((int) shEntryOff + 20) & 0xFFFFFFFFL;
+                    symEntSize = 16;
+                }
+
+                // Get the linked string table
+                int symLink = is64 ? reader.readInt(shEntryOff + 40) : reader.readInt((int) shEntryOff + 24);
+                long symStrOff = 0, symStrSize = 0;
+                if (symLink > 0 && symLink < shnum) {
+                    long linkOff = shoff + (long) symLink * shentsize;
+                    symStrOff = is64 ? reader.readLong(linkOff + 24) : (reader.readInt((int) linkOff + 16) & 0xFFFFFFFFL);
+                    symStrSize = is64 ? reader.readLong(linkOff + 32) : (reader.readInt((int) linkOff + 20) & 0xFFFFFFFFL);
+                }
+                byte[] symStrTab = (symStrSize > 0) ? reader.readByteArray(symStrOff, (int) symStrSize) : new byte[0];
+
+                int numSyms = (int) (symSize / symEntSize);
+                for (int si = 0; si < numSyms; si++) {
+                    long soff = symOff + (long) si * symEntSize;
+                    int stName;
+                    long stValue, stSize;
+                    int stInfo;
+
+                    if (is64) {
+                        stName = reader.readInt(soff);
+                        stInfo = reader.readUnsignedByte(soff + 4);
+                        stValue = reader.readLong(soff + 8);
+                        stSize = reader.readLong(soff + 16);
+                    } else {
+                        stName = reader.readInt((int) soff);
+                        stValue = reader.readInt((int) soff + 4) & 0xFFFFFFFFL;
+                        stSize = reader.readInt((int) soff + 8) & 0xFFFFFFFFL;
+                        stInfo = reader.readUnsignedByte((int) soff + 12);
+                    }
+
+                    int stType = stInfo & 0xF;
+                    if (stType != 2) continue; // STT_FUNC = 2
+
+                    String symName = readString(symStrTab, stName);
+                    if (symName.isEmpty() || stValue == 0) continue;
+
+                    Address funcAddr = globalSpace.getAddress(stValue);
+                    if (!memory.contains(funcAddr)) continue;
+
+                    try {
+                        program.getSymbolTable().createLabel(funcAddr, symName, SourceType.IMPORTED);
+                        program.getSymbolTable().addExternalEntryPoint(funcAddr);
+                        program.getFunctionManager().createFunction(
+                            symName, funcAddr,
+                            new AddressSet(funcAddr, funcAddr.add(stSize > 0 ? stSize - 1 : 0)),
+                            SourceType.IMPORTED);
+                        log.appendMsg("Kernel: " + symName + " at " + funcAddr + " (" + stSize + " bytes)");
+                    } catch (Exception e) {
+                        // May already exist from .text section handling
                     }
                 }
             }
