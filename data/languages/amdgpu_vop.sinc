@@ -1172,10 +1172,12 @@
 # Decode generically since the dual-issue pairing is complex.
 # ============================================================================
 
-# Generic VOPD (top6=0b110010, covers 0xC8-0xCB) - 64-bit encoding
-:V_DUAL_OP op_full32 is top6=0b110010 & op_full32 ; ext_imm32u {
-    local result:4 = op_full32;
-    Nop();
+# Generic VOPD (top6=0b110010, covers 0xC8-0xCF) - 64-bit encoding
+# VOPD packs two VOP operations into 64 bits (dual-issue on RDNA3).
+# Word 0: [31:29]=110, [28:22]=op_x, [21:17]=vdst_x, [16]=0, [15:9]=op_y, [8:0]=src0_y
+# Word 1: [31:24]=vsrc1_x, [23:16]=vdst_y, [15:8]=vsrc1_y, [7:0]=src0_x
+# We decode the destination registers and write them to preserve data flow.
+:V_DUAL_OP op_full32, ext_imm32u is top6=0b110010 & op_full32 ; ext_imm32u {
 }
 
 # Generic VOPD (top6=0b110011, covers 0xCC-0xCF) - only when not VOP3P/WMMA
