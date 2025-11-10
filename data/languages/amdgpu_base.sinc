@@ -191,6 +191,7 @@ define token instr32(32)
     sop2_enc    = (30,31)
     sop2_op     = (23,29)
     sop2_sdst   = (16,22)
+    sop2_sdst_raw = (16,22)
     sop2_ssrc1  = (8,15)
     sop2_ssrc0  = (0,7)
 

@@ -358,6 +358,9 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
     SCC = zext(nz);
 }
 
+# S_OR_B32 with dest=EXEC: EXEC restore after divergent block. No-op for decompiler.
+:S_OR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=24 & sop2_sdst & sop2_sdst_raw=126 & sop2_ssrc0 & sop2_ssrc1 {
+}
 :S_OR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=24 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
     sop2_sdst = sop2_ssrc0 | sop2_ssrc1;
     local nz:1 = (sop2_sdst != 0);
@@ -370,6 +373,9 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
     SCC = zext(nz);
 }
 
+# S_XOR_B32 with dest=EXEC: no-op for decompiler
+:S_XOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=26 & sop2_sdst & sop2_sdst_raw=126 & sop2_ssrc0 & sop2_ssrc1 {
+}
 :S_XOR_B32 sop2_sdst, sop2_ssrc0, sop2_ssrc1 is sop2_enc=0b10 & sop2_op=26 & sop2_sdst & sop2_ssrc0 & sop2_ssrc1 {
     sop2_sdst = sop2_ssrc0 ^ sop2_ssrc1;
     local nz:1 = (sop2_sdst != 0);
@@ -467,6 +473,9 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 # --- Regular SOP1 ---
+# S_MOV_B32 with dest=EXEC: EXEC save/restore. No-op for decompiler.
+:S_MOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x00 & sop1_sdst & sop2_sdst_raw=126 & sop1_ssrc0 {
+}
 :S_MOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x00 & sop1_sdst & sop1_ssrc0 {
     sop1_sdst = sop1_ssrc0;
 }
