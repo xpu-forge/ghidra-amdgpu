@@ -34,7 +34,7 @@
 }
 
 :S_CODE_END is sopp_enc=0b101111111 & sopp_op=0x1F & sopp_simm16 {
-    goto inst_start;
+    return [SP];
 }
 
 sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 * 4; ] {
@@ -62,11 +62,11 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
 }
 
 :S_CBRANCH_EXECZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x25 & sopp_branch_target {
-    if (EXEC == 0) goto sopp_branch_target;
+    if (VCC == 0) goto sopp_branch_target;
 }
 
 :S_CBRANCH_EXECNZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x26 & sopp_branch_target {
-    if (EXEC != 0) goto sopp_branch_target;
+    if (VCC != 0) goto sopp_branch_target;
 }
 
 :S_ENDPGM is sopp_enc=0b101111111 & sopp_op=0x30 & sopp_simm16 {

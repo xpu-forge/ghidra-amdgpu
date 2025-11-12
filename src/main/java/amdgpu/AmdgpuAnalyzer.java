@@ -58,9 +58,46 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
     public boolean added(Program program, AddressSetView set,
                         TaskMonitor monitor, MessageLog log) {
 
+        forceDisassembleText(program, monitor, log);
         parseNoteMetadata(program, monitor, log);
         annotateInstructions(program, monitor, log);
         return true;
+    }
+
+    /**
+     * Force-disassemble all undecoded bytes in executable memory blocks.
+     * GPU divergent control flow (EXEC mask) prevents the linear disassembler
+     * from reaching all code paths. We iterate every 4-byte boundary and
+     * disassemble anything that wasn't already decoded.
+     */
+    private void forceDisassembleText(Program program, TaskMonitor monitor, MessageLog log) {
+        Memory memory = program.getMemory();
+        int count = 0;
+
+        for (MemoryBlock block : memory.getBlocks()) {
+            if (!block.isExecute() || !block.isInitialized()) continue;
+
+            Address addr = block.getStart();
+            Address end = block.getEnd();
+
+            while (addr.compareTo(end) < 0 && !monitor.isCancelled()) {
+                if (program.getListing().getInstructionAt(addr) == null &&
+                    program.getListing().getDataAt(addr) == null) {
+                    try {
+                        ghidra.app.cmd.disassemble.DisassembleCommand cmd =
+                            new ghidra.app.cmd.disassemble.DisassembleCommand(
+                                addr, null, true);
+                        cmd.applyTo(program, monitor);
+                        count++;
+                    } catch (Exception e) { /* skip undecidable bytes */ }
+                }
+                try { addr = addr.add(4); } catch (Exception e) { break; }
+            }
+        }
+
+        if (count > 0) {
+            log.appendMsg("Force-disassembled " + count + " additional code regions");
+        }
     }
 
     // -----------------------------------------------------------------------

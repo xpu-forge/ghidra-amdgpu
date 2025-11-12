@@ -533,21 +533,18 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 :S_AND_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x20 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0;
-    SCC = zext(EXEC != 0);
+    sop1_sdst = sop1_ssrc0;
+    VCC = sop1_ssrc0;
 }
 
 :S_OR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x21 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0;
-    SCC = zext(EXEC != 0);
+    sop1_sdst = sop1_ssrc0;
+    VCC = sop1_ssrc0;
 }
 
 :S_XOR_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x22 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0;
-    SCC = zext(EXEC != 0);
+    sop1_sdst = sop1_ssrc0;
+    VCC = sop1_ssrc0;
 }
 
 :S_CMOV_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x02 & sop1_sdst & sop1_ssrc0 {
@@ -565,9 +562,8 @@ sop2_iconst0: op_full32 is op_full32 & src0_regidx>192 & src0_regidx<209 {
 }
 
 :S_AND_NOT1_SAVEEXEC_B32 sop1_sdst, sop1_ssrc0 is sop1_enc=0b101111101 & sop1_op=0x30 & sop1_sdst & sop1_ssrc0 {
-    sop1_sdst = EXEC;
-    EXEC = sop1_ssrc0;
-    SCC = zext(EXEC != 0);
+    sop1_sdst = sop1_ssrc0;
+    VCC = sop1_ssrc0;
 }
 
 # ============================================================================

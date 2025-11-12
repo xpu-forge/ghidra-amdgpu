@@ -153,9 +153,7 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                     block.setWrite(false);
                     block.setExecute(true);
 
-                    // Create entry point so auto-analysis starts here.
-                    // If there's a symbol table with FUNC entries, those will
-                    // override this with proper kernel names.
+                    // Create entry point at section start for auto-analysis.
                     program.getSymbolTable().addExternalEntryPoint(addr);
                     if (name.length() > 6) {
                         String kernelName = name.substring(6);
