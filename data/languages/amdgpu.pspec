@@ -6,6 +6,9 @@
   <context_data>
     <tracked_set space="global">
       <set name="contextreg" val="0"/>
+      <set name="EXEC" val="0xFFFFFFFF"/>
+      <set name="EXEC_HI" val="0xFFFFFFFF"/>
+      <set name="VCC" val="0"/>
     </tracked_set>
   </context_data>
 
