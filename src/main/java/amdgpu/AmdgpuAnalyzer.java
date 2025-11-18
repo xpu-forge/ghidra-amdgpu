@@ -42,9 +42,9 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
     private static final String AMDGPU_NOTE_NAME = "AMDGPU";
 
     public AmdgpuAnalyzer() {
-        super(NAME, DESCRIPTION, AnalyzerType.BYTE_ANALYZER);
+        super(NAME, DESCRIPTION, AnalyzerType.INSTRUCTION_ANALYZER);
         setDefaultEnablement(true);
-        setPriority(ghidra.app.services.AnalysisPriority.DATA_ANALYSIS);
+        setPriority(ghidra.app.services.AnalysisPriority.DISASSEMBLY.after());
         setSupportsOneTimeAnalysis();
     }
 
@@ -95,9 +95,7 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
             }
         }
 
-        if (count > 0) {
-            log.appendMsg("Force-disassembled " + count + " additional code regions");
-        }
+        log.appendMsg("Force-disassemble: decoded " + count + " additional code regions");
     }
 
     // -----------------------------------------------------------------------

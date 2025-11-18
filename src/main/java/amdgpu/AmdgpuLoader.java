@@ -259,6 +259,7 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                             symName, funcAddr,
                             new AddressSet(funcAddr, funcAddr.add(stSize > 0 ? stSize - 1 : 0)),
                             SourceType.IMPORTED);
+
                         log.appendMsg("Kernel: " + symName + " at " + funcAddr + " (" + stSize + " bytes)");
                     } catch (Exception e) {
                         // May already exist from .text section handling
