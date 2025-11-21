@@ -159,6 +159,7 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                         String kernelName = name.substring(6);
                         program.getSymbolTable().createLabel(addr, kernelName, SourceType.IMPORTED);
                     }
+
                     textFallbackAddr = loadAddr + shSize;
                     textFallbackAddr = (textFallbackAddr + 0xFF) & ~0xFFL;
                     log.appendMsg("Loaded: " + name + " (" + shSize + " bytes) at " + addr);
