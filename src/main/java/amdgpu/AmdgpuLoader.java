@@ -256,12 +256,31 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
                     try {
                         program.getSymbolTable().createLabel(funcAddr, symName, SourceType.IMPORTED);
                         program.getSymbolTable().addExternalEntryPoint(funcAddr);
+
+                        // Find S_ENDPGM (0xBFB00000) within the function to trim
+                        // the function body. Don't include S_CODE_END padding.
+                        long codeEnd = stSize;
+                        try {
+                            int readLen = (int) Math.min(stSize, 4096);
+                            byte[] funcBytes = new byte[readLen];
+                            memory.getBytes(funcAddr, funcBytes);
+                            for (int scan = 0; scan + 3 < funcBytes.length; scan += 4) {
+                                int w = (funcBytes[scan] & 0xFF) | ((funcBytes[scan+1] & 0xFF) << 8) |
+                                        ((funcBytes[scan+2] & 0xFF) << 16) | ((funcBytes[scan+3] & 0xFF) << 24);
+                                if (w == 0xBFB00000) { // S_ENDPGM
+                                    codeEnd = scan + 4;
+                                    break;
+                                }
+                            }
+                        } catch (Exception ignore) { }
+
                         program.getFunctionManager().createFunction(
                             symName, funcAddr,
-                            new AddressSet(funcAddr, funcAddr.add(stSize > 0 ? stSize - 1 : 0)),
+                            new AddressSet(funcAddr, funcAddr.add(codeEnd > 0 ? codeEnd - 1 : 0)),
                             SourceType.IMPORTED);
 
-                        log.appendMsg("Kernel: " + symName + " at " + funcAddr + " (" + stSize + " bytes)");
+                        log.appendMsg("Kernel: " + symName + " at " + funcAddr +
+                            " (" + codeEnd + "/" + stSize + " bytes)");
                     } catch (Exception e) {
                         // May already exist from .text section handling
                     }
