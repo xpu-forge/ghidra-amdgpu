@@ -4,6 +4,30 @@
   <language processor="AMDGPU"
            endian="little"
            size="64"
+           variant="gfx900"
+           version="1.0"
+           slafile="amdgpu_gfx900.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx900">
+    <description>AMD GFX9 GPU (Vega / CDNA / CDNA2)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
+           variant="gfx1030"
+           version="1.0"
+           slafile="amdgpu_gfx1030.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx1030">
+    <description>AMD GFX10 GPU (RDNA 1 / RDNA 2)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
            variant="gfx1100"
            version="1.0"
            slafile="amdgpu_gfx1100.sla"

@@ -297,10 +297,20 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
      */
     static String getGfxVariant(int flags) {
         int mach = flags & 0xFF;
-        // RDNA 3: gfx1100-gfx1103
+        // RDNA 3: gfx1100=0x41, gfx1101=0x46, gfx1102=0x42, gfx1103=0x44
         if (mach >= 0x41 && mach <= 0x46) return "gfx1100";
-        // CDNA 3: gfx940/gfx942 (MI300)
-        if (mach >= 0x3C && mach <= 0x3F) return "gfx942";
+        // CDNA 3: gfx940=0x40, gfx942=0x4C
+        if (mach == 0x40 || mach == 0x4C) return "gfx942";
+        // GFX10 / RDNA 1+2: gfx1010=0x33, gfx1011=0x34, gfx1012=0x35,
+        //   gfx1030=0x36, gfx1031=0x37, gfx1032=0x38, gfx1033=0x39,
+        //   gfx1034=0x3A, gfx1035=0x3B, gfx1036=0x3E
+        if (mach >= 0x33 && mach <= 0x3B) return "gfx1030";
+        if (mach == 0x3E) return "gfx1030";
+        // GFX9 / Vega / CDNA / CDNA2: gfx900=0x2C, gfx902=0x2D, gfx904=0x2E,
+        //   gfx906=0x2F, gfx908=0x30, gfx909=0x31, gfx90a=0x3F, gfx90c=0x32,
+        //   gfx9-generic=0x3C, gfx9xx variants up to 0x3D
+        if (mach >= 0x2C && mach <= 0x32) return "gfx900";
+        if (mach == 0x3C || mach == 0x3D || mach == 0x3F) return "gfx900";
         // Default to gfx1100
         return "gfx1100";
     }

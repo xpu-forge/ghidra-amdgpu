@@ -1,5 +1,5 @@
 
-saxpy_gfx1100_extracted.co:	file format elf64-amdgpu
+saxpy_gfx1100.co:	file format elf64-amdgpu
 
 Disassembly of section .text:
 
