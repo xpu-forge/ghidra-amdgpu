@@ -13,6 +13,8 @@ import ghidra.program.model.data.DataTypeConflictHandler;
 import ghidra.program.model.lang.Register;
 import ghidra.util.task.TaskMonitor;
 
+import ghidra.util.Msg;
+
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
@@ -42,9 +44,9 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
     private static final String AMDGPU_NOTE_NAME = "AMDGPU";
 
     public AmdgpuAnalyzer() {
-        super(NAME, DESCRIPTION, AnalyzerType.INSTRUCTION_ANALYZER);
+        super(NAME, DESCRIPTION, AnalyzerType.BYTE_ANALYZER);
         setDefaultEnablement(true);
-        setPriority(ghidra.app.services.AnalysisPriority.DISASSEMBLY.after());
+        setPriority(ghidra.app.services.AnalysisPriority.DATA_ANALYSIS.after());
         setSupportsOneTimeAnalysis();
     }
 
@@ -95,7 +97,9 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
             }
         }
 
-        log.appendMsg("Force-disassemble: decoded " + count + " additional code regions");
+        String msg = "Force-disassemble: decoded " + count + " additional code regions";
+        log.appendMsg(msg);
+        Msg.info(this, msg);
     }
 
     // -----------------------------------------------------------------------
@@ -133,7 +137,9 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
         }
 
         if (totalArgs > 0) {
-            log.appendMsg("GPU Metadata: parsed " + totalArgs + " kernel argument(s) from .note sections");
+            String msg = "GPU Metadata: parsed " + totalArgs + " kernel argument(s) from .note sections";
+            log.appendMsg(msg);
+            Msg.info(this, msg);
         }
     }
 
@@ -544,8 +550,10 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
                 program.getListing().setComment(func.getEntryPoint(),
                     CodeUnit.PLATE_COMMENT, comment.toString());
 
-                log.appendMsg("Kernel: " + kernelName + " with " +
-                    userArgs.size() + " args");
+                String kmsg = "Kernel: " + kernelName + " with " +
+                    userArgs.size() + " args";
+                log.appendMsg(kmsg);
+                Msg.info(this, kmsg);
             } catch (Exception e) {
                 log.appendMsg("Error: " + e.getMessage());
             }
@@ -712,10 +720,12 @@ public class AmdgpuAnalyzer extends AbstractAnalyzer {
             }
         }
 
-        log.appendMsg("GPU Analysis: " + divergentBranches + " divergent branches, " +
+        String summary = "GPU Analysis: " + divergentBranches + " divergent branches, " +
             barriers + " barriers, " + crossLane + " cross-lane ops, " +
             globalMem + " global / " + localMem + " LDS / " + scratchMem + " scratch mem, " +
-            matrixOps + " matrix ops, " + waitCnts + " wait counts");
+            matrixOps + " matrix ops, " + waitCnts + " wait counts";
+        log.appendMsg(summary);
+        Msg.info(this, summary);
     }
 
     @SuppressWarnings("deprecation")

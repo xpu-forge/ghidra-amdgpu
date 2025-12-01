@@ -1,0 +1,18 @@
+# ============================================================================
+# AMD GPU Processor Module - gfx700 (GFX7 / Sea Islands)
+# Main Sleigh Specification
+#
+# GFX7 (Sea Islands): Hawaii, Bonaire, Kaveri
+# Encoding differences from later generations:
+# - No DPP or SDWA modifiers
+# - Different SMRD encoding (vs SMEM in GFX8+)
+# - 64 SGPRs, 256 VGPRs
+# For now, reuse common instruction definitions. VOP/SOP decode correctly;
+# generation-specific instructions will need additional definitions.
+# ============================================================================
+
+@include "amdgpu_base.sinc"
+@include "amdgpu_sop.sinc"
+@include "amdgpu_vop.sinc"
+@include "amdgpu_memory.sinc"
+@include "amdgpu_control.sinc"

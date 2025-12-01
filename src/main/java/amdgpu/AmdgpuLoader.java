@@ -297,20 +297,40 @@ public class AmdgpuLoader extends AbstractLibrarySupportLoader {
      */
     static String getGfxVariant(int flags) {
         int mach = flags & 0xFF;
-        // RDNA 3: gfx1100=0x41, gfx1101=0x46, gfx1102=0x42, gfx1103=0x44
-        if (mach >= 0x41 && mach <= 0x46) return "gfx1100";
-        // CDNA 3: gfx940=0x40, gfx942=0x4C
-        if (mach == 0x40 || mach == 0x4C) return "gfx942";
-        // GFX10 / RDNA 1+2: gfx1010=0x33, gfx1011=0x34, gfx1012=0x35,
-        //   gfx1030=0x36, gfx1031=0x37, gfx1032=0x38, gfx1033=0x39,
-        //   gfx1034=0x3A, gfx1035=0x3B, gfx1036=0x3E
-        if (mach >= 0x33 && mach <= 0x3B) return "gfx1030";
-        if (mach == 0x3E) return "gfx1030";
-        // GFX9 / Vega / CDNA / CDNA2: gfx900=0x2C, gfx902=0x2D, gfx904=0x2E,
-        //   gfx906=0x2F, gfx908=0x30, gfx909=0x31, gfx90a=0x3F, gfx90c=0x32,
-        //   gfx9-generic=0x3C, gfx9xx variants up to 0x3D
+
+        // --- Specific mach codes that overlap with other ranges ---
+        // These must be checked first to avoid misclassification.
+
+        // GFX7 outlier: gfx705=0x3B (overlaps GFX10 range 0x33-0x39)
+        if (mach == 0x3B) return "gfx700";
+        // GFX8 outlier: gfx805=0x3C (overlaps old GFX9 mapping)
+        if (mach == 0x3C) return "gfx803";
+        // GFX10 outliers in the GFX11 range:
+        //   gfx1013=0x42, gfx1036=0x45
+        if (mach == 0x42 || mach == 0x45) return "gfx1030";
+        // GFX10 outlier: gfx1034=0x3E, gfx1035=0x3D
+        if (mach == 0x3D || mach == 0x3E) return "gfx1030";
+
+        // --- GFX7 (Sea Islands): gfx700-gfx704 = 0x22-0x26 ---
+        if (mach >= 0x22 && mach <= 0x26) return "gfx700";
+
+        // --- GFX8 (Polaris/Fiji): gfx801=0x28, gfx802=0x29, gfx803=0x2A, gfx810=0x2B ---
+        if (mach >= 0x28 && mach <= 0x2B) return "gfx803";
+
+        // --- GFX9 (Vega/CDNA/CDNA2): gfx900-gfx90c = 0x2C-0x32, gfx90a=0x3F ---
         if (mach >= 0x2C && mach <= 0x32) return "gfx900";
-        if (mach == 0x3C || mach == 0x3D || mach == 0x3F) return "gfx900";
+        if (mach == 0x3F) return "gfx900";
+
+        // --- CDNA3: gfx940=0x40, gfx941=0x4B, gfx942=0x4C ---
+        if (mach == 0x40 || mach == 0x4B || mach == 0x4C) return "gfx942";
+
+        // --- GFX10 (RDNA 1/2): gfx1010-gfx1012 = 0x33-0x35,
+        //     gfx1030-gfx1033 = 0x36-0x39 ---
+        if (mach >= 0x33 && mach <= 0x39) return "gfx1030";
+
+        // --- GFX11 (RDNA 3): gfx1100=0x41, gfx1103=0x44, gfx1101=0x46, gfx1102=0x47 ---
+        if (mach == 0x41 || mach == 0x44 || mach == 0x46 || mach == 0x47) return "gfx1100";
+
         // Default to gfx1100
         return "gfx1100";
     }

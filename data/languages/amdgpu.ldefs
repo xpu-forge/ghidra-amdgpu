@@ -4,6 +4,30 @@
   <language processor="AMDGPU"
            endian="little"
            size="64"
+           variant="gfx700"
+           version="1.0"
+           slafile="amdgpu_gfx700.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx700">
+    <description>AMD GFX7 GPU (Sea Islands: Hawaii, Bonaire, Kaveri)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
+           variant="gfx803"
+           version="1.0"
+           slafile="amdgpu_gfx803.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx803">
+    <description>AMD GFX8 GPU (Polaris: RX 470/480/570/580, Fiji: R9 Fury)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
            variant="gfx900"
            version="1.0"
            slafile="amdgpu_gfx900.sla"
