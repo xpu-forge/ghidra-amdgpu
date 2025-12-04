@@ -2,7 +2,17 @@
 
 A Ghidra processor module for disassembling and decompiling AMD GPU machine code from ELF code objects produced by the ROCm/HIP toolchain.
 
-Supports **gfx1100** (RDNA 3 / RX 7900 series), with additional architectures planned.
+Supports **37 GPU targets** across all AMD GPU generations from GFX7 to GFX11:
+
+| Generation | Variant | GPUs | Architecture |
+|------------|---------|------|--------------|
+| GFX7 | gfx700–705 | Hawaii, Bonaire, Kaveri | Sea Islands (GCN 2) |
+| GFX8 | gfx801–810 | RX 470/480/570/580, R9 Fury | Polaris / Fiji (GCN 3/4) |
+| GFX9 | gfx900–90c | RX Vega 56/64, MI50, MI100 | Vega (GCN 5) |
+| CDNA 2 | gfx90a | MI200, MI250 | CDNA 2 |
+| CDNA 3 | gfx940–942 | MI300 (MFMA matrix ops) | CDNA 3 |
+| GFX10 | gfx1010–1036 | RX 5000/6000, Steam Deck | RDNA 1 / RDNA 2 |
+| GFX11 | gfx1100–1103 | RX 7000 series | RDNA 3 |
 
 ## Features
 
