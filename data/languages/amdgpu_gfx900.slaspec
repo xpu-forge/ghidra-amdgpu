@@ -3,16 +3,15 @@
 # Main Sleigh Specification
 #
 # GFX9 encoding differences from GFX11:
-# - SMEM uses top byte 0xC0 (bits[31:26]=110000) vs GFX11's 0xF4
-# - S_WAITCNT opcode differs within SOPP
-# - No S_CLAUSE instruction
+# - SMEM uses top byte 0xC0 (bits[31:26]=110000) vs GFX11's 0xF4 (111101)
+# - SOPP opcodes differ (s_endpgm=0x01, s_waitcnt=0x0C, etc.)
+# - SOP2 opcodes differ (s_and_b32=12, s_mul_i32=36, etc.)
+# - VOP2/VOPC/VOP3 opcodes differ
 # - Kernarg base in S[4:5] instead of S[0:1]
-# For now, reuse GFX11 instruction definitions. VOP/SOP decode correctly;
-# SMEM instructions will not decode until GFX9-specific memory defs are added.
 # ============================================================================
 
 @include "amdgpu_base.sinc"
-@include "amdgpu_sop.sinc"
-@include "amdgpu_vop.sinc"
-@include "amdgpu_memory.sinc"
-@include "amdgpu_control.sinc"
+@include "amdgpu_gfx9_sop.sinc"
+@include "amdgpu_gfx9_vop.sinc"
+@include "amdgpu_gfx9_memory.sinc"
+@include "amdgpu_gfx9_control.sinc"

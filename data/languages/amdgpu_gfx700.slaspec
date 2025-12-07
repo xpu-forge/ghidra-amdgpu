@@ -3,16 +3,17 @@
 # Main Sleigh Specification
 #
 # GFX7 (Sea Islands): Hawaii, Bonaire, Kaveri
-# Encoding differences from later generations:
-# - No DPP or SDWA modifiers
-# - Different SMRD encoding (vs SMEM in GFX8+)
-# - 64 SGPRs, 256 VGPRs
-# For now, reuse common instruction definitions. VOP/SOP decode correctly;
-# generation-specific instructions will need additional definitions.
+# Key differences from GFX8/9:
+# - Uses SMRD (32-bit scalar memory read) instead of SMEM (64-bit)
+# - SOP2 opcodes match GFX10 (s_and_b32=14, s_mul_i32=38)
+# - SOP1 opcodes are unique (s_and_saveexec_b64=36)
+# - VOP2 opcodes are unique (v_add_f32=3, v_add_i32=37, etc.)
+# - VOPC opcodes offset by -0x40 from GFX9 (v_cmp_gt_i32=0x84)
+# - FLAT opcodes match GFX10 (flat_load_dword=0x0C)
 # ============================================================================
 
 @include "amdgpu_base.sinc"
-@include "amdgpu_sop.sinc"
-@include "amdgpu_vop.sinc"
-@include "amdgpu_memory.sinc"
-@include "amdgpu_control.sinc"
+@include "amdgpu_gfx7_sop.sinc"
+@include "amdgpu_gfx7_vop.sinc"
+@include "amdgpu_gfx7_memory.sinc"
+@include "amdgpu_gfx9_control.sinc"

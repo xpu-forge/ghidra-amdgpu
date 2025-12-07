@@ -118,6 +118,7 @@ define register offset=0x0600 size=4 [
     M0          # Misc register
     FLAT_SCRATCH_LO
     FLAT_SCRATCH_HI
+    SGPR_NULL       # Null register (SGPR_NULL, index 125 in GFX10+)
 ];
 
 # 64-bit overlapping views of VCC, EXEC, FLAT_SCRATCH
@@ -249,6 +250,15 @@ define token instr32(32)
     smem_sbase  = (0,5)
     smem_sbase_raw = (0,5)
 
+    # --- SMRD (gfx7): [31:27]=11000, 32-bit instruction ---
+    smrd_enc5   = (27,31)
+    smrd_op     = (22,26)
+    smrd_sdst   = (15,21)
+    smrd_sbase  = (9,14)
+    smrd_sbase_raw = (9,14)
+    smrd_imm    = (8,8)
+    smrd_offset = (0,7)
+
     # --- VOP3 first dword: [31:26]=1101xx ---
     vop3w0_enc  = (26,31)
     vop3w0_op   = (16,25)
@@ -315,7 +325,7 @@ define token instr32ext(32)
 # GFX11 register encoding:
 # 0-105=SGPR, 106=VCC_LO, 107=VCC_HI, 108-123=TTMP/reserved,
 # 124=M0, 125=NULL, 126=EXEC_LO, 127=EXEC_HI
-attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
+attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata smrd_sdst ] [
     S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
     S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
     S16  S17  S18  S19  S20  S21  S22  S23      # 16-23
@@ -331,7 +341,7 @@ attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata ] [
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
     S104 S105 VCC  VCC_HI _ _ _ _               # 104-111
     _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
+    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
 ];
 
 # 8-bit scalar source fields (256 entries)
@@ -351,7 +361,7 @@ attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
     S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
     _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
+    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
     _ _ _ _ _ _ _ _                             # 128-135 (inline int constants)
     _ _ _ _ _ _ _ _                             # 136-143
     _ _ _ _ _ _ _ _                             # 144-151
@@ -423,11 +433,11 @@ attach variables [ vop3w0_sdst5 flat_saddr ] [
     S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
     S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
     _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 _ EXEC EXEC_HI                  # 120-127
+    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
 ];
 
 # SMEM base register (6-bit, SGPR pair index)
-attach variables [ smem_sbase ] [
+attach variables [ smem_sbase smrd_sbase ] [
     S0   S1   S2   S3   S4   S5   S6   S7
     S8   S9   S10  S11  S12  S13  S14  S15
     S16  S17  S18  S19  S20  S21  S22  S23

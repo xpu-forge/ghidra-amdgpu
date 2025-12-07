@@ -3,16 +3,11 @@
 # Main Sleigh Specification
 #
 # GFX8 (Polaris/Fiji): RX 470/480/570/580, R9 Fury
-# Encoding differences from later generations:
-# - SMEM encoding differs from GFX9+ (0xC0 top byte, different field layout)
-# - Supports DPP and SDWA modifiers (introduced in GFX8)
-# - 102 SGPRs, 256 VGPRs
-# For now, reuse common instruction definitions. VOP/SOP decode correctly;
-# generation-specific instructions will need additional definitions.
+# Uses same encoding as GFX9 for most instructions.
 # ============================================================================
 
 @include "amdgpu_base.sinc"
-@include "amdgpu_sop.sinc"
-@include "amdgpu_vop.sinc"
-@include "amdgpu_memory.sinc"
-@include "amdgpu_control.sinc"
+@include "amdgpu_gfx9_sop.sinc"
+@include "amdgpu_gfx9_vop.sinc"
+@include "amdgpu_gfx9_memory.sinc"
+@include "amdgpu_gfx9_control.sinc"

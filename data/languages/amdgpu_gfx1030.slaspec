@@ -2,15 +2,17 @@
 # AMD GPU Processor Module - gfx1030 (GFX10 / RDNA 1 / RDNA 2)
 # Main Sleigh Specification
 #
-# GFX10 encoding is very close to GFX11. Key differences:
-# - S_CLAUSE opcode: GFX10=0xBFA1, GFX11=0xBF85
-# - S_WAITCNT opcode differs within SOPP
-# - SMEM offset format: GFX10 uses 0xFA00xxxx, GFX11 uses 0xF800xxxx
-# Most VOP/SOP encodings are identical. Reuse GFX11 definitions for now.
+# GFX10 encoding differences from GFX11:
+# - S_CLAUSE opcode: GFX10=0x21, GFX11=0x05
+# - S_WAITCNT: GFX10=0x0C, GFX11=0x09
+# - S_ENDPGM: GFX10=0x01, GFX11=0x30
+# - SMEM prefix same as GFX11 (0xF4) but uses s_load_dword naming
+# - FLAT/GLOBAL opcodes differ (load_dword=0x0C vs 0x14)
+# - SOP2/VOP2/VOPC opcodes differ
 # ============================================================================
 
 @include "amdgpu_base.sinc"
-@include "amdgpu_sop.sinc"
-@include "amdgpu_vop.sinc"
-@include "amdgpu_memory.sinc"
-@include "amdgpu_control.sinc"
+@include "amdgpu_gfx10_sop.sinc"
+@include "amdgpu_gfx10_vop.sinc"
+@include "amdgpu_gfx10_memory.sinc"
+@include "amdgpu_gfx10_control.sinc"
