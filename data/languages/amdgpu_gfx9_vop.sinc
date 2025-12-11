@@ -1210,3 +1210,17 @@
 # Note: VOP3P/WMMA are 64-bit (have ext word), VOPD is 32-bit.
 # Since VOP3P/WMMA patterns above match first (more specific due to opcode constraints),
 # we do NOT add a fallback for top6=0b110011 here to avoid conflicts.
+
+# v_fmac_f32 (CDNA2/3 only, VOP2 op=0x3B)
+:V_FMAC_F32 vop2_vdst, vop_src0, vop2_vsrc1 is vop2_enc=0 & vop2_op=0x3B & vop2_vdst & vop_src0 & vop2_vsrc1 {
+    local src0:4 = vop_src0;
+    vop2_vdst = (src0 f* vop2_vsrc1) f+ vop2_vdst;
+}
+
+# v_lshl_add_u64 (CDNA3, VOP3 op=0x208)
+:V_LSHL_ADD_U64 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2 is vop3w0_enc=0b110100 & vop3w0_op=0x0208 & vop3w0_vdst & vop3w0_sdst5 & vop3w0_clamp ; vop3_src0 & vop3_src1 & vop3_src2 {
+    local s0:4 = vop3_src0;
+    local s1:4 = vop3_src1;
+    local s2:4 = vop3_src2;
+    vop3w0_vdst = (s0 << (s1 & 0x3F)) + s2;
+}
