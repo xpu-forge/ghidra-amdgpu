@@ -24,9 +24,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Large production library code objects (extracted from ROCm, not needed in repo)
-test/code_objects/rocblas_*.co
-test/code_objects/rocblas_*.hsaco
+# Very large production library code objects (>1MB)
+test/code_objects/rocblas_TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx1100.co
 
 # HIP compilation intermediates (raw fatbin bundles and extracted objects)
 test/hip/*_gfx1100.co
