@@ -12,7 +12,6 @@ import re
 import sys
 from collections import defaultdict
 
-
 # Encoding format detection based on high bits of first DWORD
 ENCODING_FORMATS = {
     # 32-bit formats
@@ -158,7 +157,7 @@ def analyze_opcode_bits(encodings):
 
     print("\n=== Detailed Analysis ===\n")
 
-    for mnemonic, instances in sorted(
+    for mnemonic, instances in sorted(by_mnemonic.items(), key=lambda x: -len(x[1])):
         by_mnemonic.items(), key=lambda x: -len(x[1])
     ):
         fmt = instances[0]["format"]
