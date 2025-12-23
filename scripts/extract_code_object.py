@@ -49,9 +49,7 @@ def find_code_objects_in_elf(data):
                     size = shoff + shnum * shentsize if shoff > 0 else 0
                     if size == 0:
                         size = len(data) - idx
-                    results.append(
-                        {"offset": idx, "size": size, "class": "ELF64"}
-                    )
+                    results.append({"offset": idx, "size": size, "class": "ELF64"})
                 elif elf_class == 1 and idx + 52 <= len(data):  # 32-bit
                     shoff = struct.unpack_from("<I", data, idx + 32)[0]
                     shnum = struct.unpack_from("<H", data, idx + 48)[0]
@@ -59,9 +57,7 @@ def find_code_objects_in_elf(data):
                     size = shoff + shnum * shentsize if shoff > 0 else 0
                     if size == 0:
                         size = len(data) - idx
-                    results.append(
-                        {"offset": idx, "size": size, "class": "ELF32"}
-                    )
+                    results.append({"offset": idx, "size": size, "class": "ELF32"})
         start = idx + 1
     return results
 
