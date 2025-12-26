@@ -92,12 +92,20 @@ llvm-objdump -d --mcpu=gfx1100 kernel.co
 
 ## Supported Architectures
 
-| Architecture | GPU Family | Example GPUs | Status |
+37 GPU targets across 6 ISA generations, each with ISA-specific Sleigh specs:
+
+| Sleigh Spec | Generation | GPU Targets | Example GPUs |
 |---|---|---|---|
-| gfx1100 | RDNA 3 | RX 7900 XTX, RX 7900 XT | In progress |
-| gfx1101 | RDNA 3 | RX 7800 XT, RX 7700 XT | Planned |
-| gfx942 | CDNA 3 | MI300X, MI300A | Planned |
-| gfx90a | CDNA 2 | MI250X, MI210 | Planned |
+| gfx700 | GFX7 (GCN 2) | gfx700–705 | Hawaii (R9 290), Bonaire, Kaveri |
+| gfx803 | GFX8 (GCN 3/4) | gfx801–810 | Polaris (RX 470–580), Fiji (R9 Fury) |
+| gfx900 | GFX9 (GCN 5) | gfx900–90c | Vega (RX Vega 56/64), MI50, MI100 |
+| gfx900 | CDNA 2 | gfx90a | MI200, MI250 |
+| gfx942 | CDNA 3 | gfx940–942 | MI300X, MI300A (MFMA matrix ops) |
+| gfx1030 | RDNA 1 | gfx1010–1013 | RX 5700 XT, RX 5600 XT |
+| gfx1030 | RDNA 2 | gfx1030–1036 | RX 6800 XT, RX 6700 XT, Steam Deck |
+| gfx1100 | RDNA 3 | gfx1100–1103 | RX 7900 XTX, RX 7800 XT, RX 7600 |
+
+The loader auto-detects the GPU architecture from the ELF `e_flags` field.
 
 ## GPU Analysis Scripts
 
@@ -158,12 +166,17 @@ Annotates matrix and dot-product instructions. For CDNA targets, marks V_MFMA in
 ```
 data/languages/
 ├── amdgpu_base.sinc         # Registers, tokens, address spaces, EXEC mask
-├── amdgpu_sop.sinc          # Scalar ALU: SOP1, SOP2, SOPK, SOPP, SOPC
-├── amdgpu_vop.sinc          # Vector ALU: VOP1, VOP2, VOP3, VOPC, VOPD
-├── amdgpu_memory.sinc       # Memory: SMEM, FLAT, GLOBAL, LDS, MUBUF, SCRATCH
-├── amdgpu_control.sinc      # Control flow: branches, barriers, S_ENDPGM
-├── amdgpu_gfx1100.slaspec   # Main spec (includes all .sinc files)
-├── amdgpu.ldefs             # Language definition (processor, endian, variant)
+├── amdgpu_base.sinc         # Registers, tokens, address spaces, sub-tables
+├── amdgpu_sop.sinc          # GFX11 Scalar ALU: SOP1, SOP2, SOPK, SOPP, SOPC
+├── amdgpu_vop.sinc          # GFX11 Vector ALU: VOP1, VOP2, VOP3, VOPC, VOPD
+├── amdgpu_memory.sinc       # GFX11 Memory: SMEM, FLAT, GLOBAL, DS, BUFFER
+├── amdgpu_control.sinc      # GFX11 Control flow: branches, barriers, S_ENDPGM
+├── amdgpu_cdna.sinc         # CDNA MFMA matrix instructions
+├── amdgpu_gfx9_*.sinc       # GFX9-specific SOP/VOP/memory/control (4 files)
+├── amdgpu_gfx10_*.sinc      # GFX10-specific overrides (4 files)
+├── amdgpu_gfx7_*.sinc       # GFX7-specific SOP/VOP/memory (3 files)
+├── amdgpu_gfx{700,803,900,942,1030,1100}.slaspec  # Per-generation specs
+├── amdgpu.ldefs             # Language definitions (6 variants)
 ├── amdgpu.cspec             # Compiler spec (calling convention, stack)
 └── amdgpu.pspec             # Processor spec (registers, context)
 
@@ -246,12 +259,11 @@ scripts/ci_test.sh
 
 ## Known Limitations
 
-- **gfx1100 only** — other RDNA and CDNA variants are not yet supported
-- **Decompiler types** — kernel parameters may display with incorrect types; pointer and integer arguments can be confused without metadata
-- **VOPD dual-issue** — partial support; some dual-issue instruction pairs may not decode correctly
-- **Wave32/wave64 context** — the module assumes wave32 (RDNA default); wave64 mode semantics are not yet modeled
-- **Kernel descriptor parsing** — AMD kernel descriptors in `.note` sections are partially parsed; some fields (e.g., workgroup dimensions, register counts) may not propagate into Ghidra's analysis
-- **No fatbin equivalent** — AMD GPU uses standard ELF code objects, but multi-architecture bundles (clang offload bundles) are not yet supported
+- **Decompiler flow** — production library kernels (e.g., rocBLAS GEMM) with complex EXEC mask patterns may have partial decompiler output; disassembly is always complete
+- **Kernel parameters** — shown as `in_S0_64[offset]` register accesses with a plate comment mapping offsets to argument names; not yet promoted to function signature parameters
+- **VOPD dual-issue** — decoded as a single 64-bit no-op; individual X/Y operations not separated
+- **Wave32/wave64** — the module works with both but doesn't distinguish wave width in the decompiler
+- **Offload bundles** — HIP fat binaries (host+device) load as x86 ELF; use `extract_code_object.py` to extract GPU code objects first
 
 ## References
 
