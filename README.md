@@ -267,8 +267,17 @@ scripts/ci_test.sh
 
 ## References
 
-- [AMD RDNA 3 ISA Reference Guide](https://gpuopen.com/rdna3-isa/)
-- [AMD CDNA 3 ISA Reference Guide](https://gpuopen.com/cdna3-isa/)
+### AMD ISA Documentation
+- [AMD RDNA 3 ISA Reference (PDF)](https://www.amd.com/system/files/TechDocs/rdna3-shader-instruction-set-architecture-feb-2023_0.pdf)
+- [AMD RDNA 2 ISA Reference (PDF)](https://www.amd.com/system/files/TechDocs/rdna2-shader-instruction-set-architecture.pdf)
+- [AMD RDNA 1 ISA Reference (PDF)](https://www.amd.com/system/files/TechDocs/rdna-shader-instruction-set-architecture.pdf)
+- [AMD CDNA 3 ISA Reference — MI300 (PDF)](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf)
+- [AMD CDNA 2 ISA Reference — MI200 (PDF)](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/instinct-mi200-cdna2-instruction-set-architecture.pdf)
+- [AMD CDNA 1 ISA Reference — MI100 (PDF)](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/instinct-mi100-cdna1-shader-instruction-set-architecture.pdf)
+- [AMD ISA Documentation Portal](https://gpuopen.com/amd-isa-documentation/)
+- [AMD Machine-Readable ISA (XML specs)](https://gpuopen.com/machine-readable-isa/)
+
+### Tools and Specs
 - [AMD GPU ELF Code Object Format](https://llvm.org/docs/AMDGPUUsage.html)
 - [ROCm Documentation](https://rocm.docs.amd.com/)
 - [Ghidra SLEIGH Documentation](https://ghidra.re/ghidra_docs/languages/html/sleigh.html)
