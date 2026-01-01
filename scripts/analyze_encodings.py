@@ -158,8 +158,6 @@ def analyze_opcode_bits(encodings):
     print("\n=== Detailed Analysis ===\n")
 
     for mnemonic, instances in sorted(by_mnemonic.items(), key=lambda x: -len(x[1])):
-        by_mnemonic.items(), key=lambda x: -len(x[1])
-    ):
         fmt = instances[0]["format"]
         opc = instances[0]["opcode"]
 
