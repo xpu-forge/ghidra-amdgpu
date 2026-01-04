@@ -165,7 +165,6 @@ Annotates matrix and dot-product instructions. For CDNA targets, marks V_MFMA in
 
 ```
 data/languages/
-├── amdgpu_base.sinc         # Registers, tokens, address spaces, EXEC mask
 ├── amdgpu_base.sinc         # Registers, tokens, address spaces, sub-tables
 ├── amdgpu_sop.sinc          # GFX11 Scalar ALU: SOP1, SOP2, SOPK, SOPP, SOPC
 ├── amdgpu_vop.sinc          # GFX11 Vector ALU: VOP1, VOP2, VOP3, VOPC, VOPD
