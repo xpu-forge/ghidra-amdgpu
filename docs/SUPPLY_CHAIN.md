@@ -78,7 +78,7 @@ platform itself.
 
 | Property          | Value                                          |
 | ----------------- | ---------------------------------------------- |
-| Repository        | https://github.com/cwright7101/ghidra-amdgpu   |
+| Repository        | https://github.com/xpu-forge/ghidra-amdgpu   |
 | Git submodules    | None                                           |
 | Vendored code     | None                                           |
 | Generated code    | Sleigh compiler output (generated at build time) |

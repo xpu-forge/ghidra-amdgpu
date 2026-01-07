@@ -15,7 +15,7 @@ vulnerability, please report it responsibly using one of the following methods:
 ### Preferred: GitHub Security Advisories
 
 Open a draft security advisory at:
-https://github.com/cwright7101/ghidra-amdgpu/security/advisories/new
+https://github.com/xpu-forge/ghidra-amdgpu/security/advisories/new
 
 This ensures the report is private and tracked.
 

@@ -29,7 +29,7 @@ Supports **37 GPU targets** across all AMD GPU generations from GFX7 to GFX11:
 
 ### From ZIP
 
-1. Download the latest release ZIP from [Releases](https://github.com/cwright7101/ghidra-amdgpu/releases)
+1. Download the latest release ZIP from [Releases](https://github.com/xpu-forge/ghidra-amdgpu/releases)
 2. Open Ghidra
 3. **File → Install Extensions**
 4. Click the **+** button and select the ZIP file
@@ -283,7 +283,7 @@ scripts/ci_test.sh
 
 ## See Also
 
-- [ghidra-cuda](https://github.com/cwright7101/ghidra-cuda) — sister project for NVIDIA SASS disassembly and decompilation
+- [ghidra-cuda](https://github.com/xpu-forge/ghidra-cuda) — sister project for NVIDIA SASS disassembly and decompilation
 
 ## License
 
