@@ -33,7 +33,19 @@
            slafile="amdgpu_gfx900.sla"
            processorspec="amdgpu.pspec"
            id="AMDGPU:LE:64:gfx900">
-    <description>AMD GFX9 GPU (Vega / CDNA / CDNA2)</description>
+    <description>AMD GFX9 GPU (Vega: RX Vega 56/64, MI25, gfx906 Vega II)</description>
+    <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
+  </language>
+
+  <language processor="AMDGPU"
+           endian="little"
+           size="64"
+           variant="gfx90a"
+           version="1.0"
+           slafile="amdgpu_gfx90a.sla"
+           processorspec="amdgpu.pspec"
+           id="AMDGPU:LE:64:gfx90a">
+    <description>AMD CDNA 2 GPU (gfx90a / MI200 / MI250 / MI250X)</description>
     <compiler name="amdhsa" spec="amdgpu.cspec" id="amdhsa"/>
   </language>
 
