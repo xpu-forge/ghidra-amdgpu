@@ -1,0 +1,51 @@
+# Validation corpus subset for the llvm-objdump diff harness.
+#
+# Format: <sleigh-variant> <llvm-mcpu> <relative-path>
+#
+# Curated to give 2-3 representative kernels per SLEIGH variant declared
+# in data/languages/amdgpu.ldefs. Kept small so the diff oracle stays
+# fast in CI; we are validating disassembler correctness against
+# llvm-objdump, not stress-testing throughput.
+#
+# Notes per gap (see docs/GAP_AUDIT.md sec 2.6, 2.7):
+#  * Homebrew LLVM 22.x dropped disassembler support for very old
+#    subtargets: gfx700/701/704 and the deprecated gfx940/gfx941 emit
+#    "LLVM ERROR: disassembly not yet supported for subtarget" and are
+#    therefore excluded from the diff oracle. The gfx700 SLEIGH variant
+#    is still exercised by tests/test_sleigh_compile.py and the existing
+#    decode-coverage workflow; it just cannot be llvm-objdump-validated
+#    until a newer LLVM bundles the GFX7 disassembler again.
+#  * gfx900 / gfx942 corpus is thin (1-9 ELFs total). We pick the
+#    smallest hand-written kernel (saxpy_<variant>.co) plus, where
+#    available, one rocBLAS GEMM tile to exercise dense VOP3 / MFMA paths.
+#  * gfx1100 has 32 ELFs — we sample 4 covering arithmetic, control
+#    flow, atomics and prefix-scan.
+
+# GFX8 — gfx803 (Polaris/Fiji, surface-only corpus)
+gfx803  gfx803  test/code_objects/saxpy_gfx803.co
+
+# GFX9 — gfx900 (Vega / MI50 / MI100)
+gfx900  gfx900  test/code_objects/saxpy_gfx900.co
+gfx900  gfx906  test/code_objects/saxpy_gfx906.co
+gfx900  gfx908  test/code_objects/saxpy_gfx908.co
+gfx900  gfx908  test/code_objects/rocblas_gfx908_DD.co
+
+# CDNA 2 — gfx90a (MI200/MI250)
+gfx90a  gfx90a  test/code_objects/saxpy_gfx90a.co
+gfx90a  gfx90a  test/code_objects/rocblas_gfx90a_DD.co
+
+# CDNA 3 — gfx942 (MI300); gfx940/gfx941 are deprecated mcpu names
+# unrecognised by LLVM 22, so we only run gfx942.
+gfx942  gfx942  test/code_objects/saxpy_gfx942.co
+gfx942  gfx942  test/code_objects/rocblas_gfx942_DD.co
+
+# RDNA 1/2 — gfx1030
+gfx1030 gfx1010 test/code_objects/saxpy_gfx1010.co
+gfx1030 gfx1030 test/code_objects/saxpy_gfx1030.co
+gfx1030 gfx1030 test/code_objects/rocblas_gfx1030_DD.co
+
+# RDNA 3 — gfx1100
+gfx1100 gfx1100 test/code_objects/saxpy_gfx1100.co
+gfx1100 gfx1100 test/code_objects/atomic_histogram_gfx1100.co
+gfx1100 gfx1100 test/code_objects/branch_heavy_gfx1100.co
+gfx1100 gfx1100 test/code_objects/scan_prefix_gfx1100.co
