@@ -270,6 +270,7 @@ define token instr32(32)
     # --- FLAT/GLOBAL first dword: [31:26]=110111 ---
     flat_enc    = (26,31)
     flat_op     = (18,25)
+    flat_seg    = (16,17)
     flat_offset = (0,12) signed
 
     # --- Generic field aliases ---
