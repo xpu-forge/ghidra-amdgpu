@@ -282,6 +282,13 @@ define token instr32(32)
 
     # Raw field for bits(8,15) - used for SOP2/SOPC inline constants
     raw_src1_8  = (8,15)
+
+    # --- VOPD (gfx11 dual-issue, 64-bit): top6=110010 ---
+    # word0 [25:22]=op_x, [21:17]=op_y, [16:9]=vsrc1_x|src0_x_hi, [8:0]=src0_x
+    vopd_opx    = (22,25)
+    vopd_opy    = (17,21)
+    vopd_src0x  = (0,8)
+    vopd_vsrc1x = (9,15)
 ;
 
 define token instr32ext(32)
@@ -316,6 +323,12 @@ define token instr32ext(32)
     ext_full32  = (0,31)
     ext_imm32   = (0,31) signed
     ext_imm32u  = (0,31)
+
+    # --- VOPD second dword: [31:24]=vdst_x, [23:16]=vdst_y, [15:9]=vsrc1_y, [8]=?, [7:0]=src0_y ---
+    vopd_vdstx  = (24,31)
+    vopd_vdsty  = (16,23)
+    vopd_vsrc1y = (9,15)
+    vopd_src0y  = (0,7)
 ;
 
 # ----------------------------------------------------------------------------
@@ -382,7 +395,7 @@ attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
 ];
 
 # Vector register attach for 8-bit VDST/VSRC fields
-attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst ] [
+attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst vopd_vdstx vopd_vdsty ] [
     V0   V1   V2   V3   V4   V5   V6   V7
     V8   V9   V10  V11  V12  V13  V14  V15
     V16  V17  V18  V19  V20  V21  V22  V23

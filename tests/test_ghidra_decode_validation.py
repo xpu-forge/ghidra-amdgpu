@@ -92,10 +92,11 @@ ALIAS = {
 # Corpus objects whose REAL (un-whitelisted) grammar bugs push them below the
 # 95% gate. Marked xfail so the suite is green AND the bug stays loud. See
 # docs/STRONG_VALIDATION_FINDINGS.md for the byte-level root causes.
-#   rocblas_gfx1100_SS: 80.2% -- ~900 VOPD ops decode to the generic
-#   `v_dual_op` placeholder instead of the specific dual op, plus the
-#   s_and_not1_b32->s_nor_b32 and flat_load_*->global_load_* opcode bugs.
-KNOWN_FAILING = {"rocblas_gfx1100_SS.co"}
+#   (none currently -- rocblas_gfx1100_SS cleared after the VOPD OPX/OPY
+#   expansion, which mapped all ~2103 dual-issue sites to their
+#   real mnemonic pair via the empirical word0[25:22]=op_x / word0[21:17]=op_y
+#   bit layout; the remaining cases hit the s_subb_u32/s_subc_u32 alias.)
+KNOWN_FAILING: set[str] = set()
 
 
 def _corpus() -> list[str]:

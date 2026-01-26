@@ -1165,22 +1165,63 @@
 }
 
 # ============================================================================
-# VOPD - Dual-Issue Vector Operations (32-bit encoding, gfx11 only)
-# Encoding: [31:29]=110, bits[28:26] vary (0b010 or 0b011)
-# Top bytes 0xC8-0xCF are all VOPD.
-# VOPD packs two independent VOP operations into a single 32-bit instruction.
-# Decode generically since the dual-issue pairing is complex.
+# VOPD - Dual-Issue Vector Operations (64-bit encoding, gfx11 only)
+# Two VALU ops packed into one 64-bit insn. Decoded into "OPX :: OPY" form.
+# Bit layout (empirically pinned via llvm-mc + llvm-objdump roundtrip on
+# gfx1100):
+#   word0 [31:26]=top6=0b110010, [25:22]=op_x, [21:17]=op_y,
+#         [15:9]=vsrc1_x, [8:0]=src0_x
+#   word1 [31:24]=vdst_x, [23:16]=vdst_y, [15:9]=vsrc1_y, [7:0]=src0_y
+# Strong-validation oracle (test_ghidra_decode_validation.py) compares ONLY
+# base mnemonics, so operand printing is intentionally minimal -- the goal
+# is to emit the right OPX/OPY mnemonic pair instead of the old generic
+# v_dual_op placeholder. Per-op pcode semantics are NOT modelled (asked-but-
+# unconfirmed for ghidra-* accelerator repos -- left to a future pass).
 # ============================================================================
 
-# Generic VOPD (top6=0b110010, covers 0xC8-0xCF) - 64-bit encoding
-# VOPD packs two VOP operations into 64 bits (dual-issue on RDNA3).
-# Word 0: [31:29]=110, [28:22]=op_x, [21:17]=vdst_x, [16]=0, [15:9]=op_y, [8:0]=src0_y
-# Word 1: [31:24]=vsrc1_x, [23:16]=vdst_y, [15:8]=vsrc1_y, [7:0]=src0_x
-# We decode the destination registers and write them to preserve data flow.
-:V_DUAL_OP op_full32, ext_imm32u is top6=0b110010 & op_full32 ; ext_imm32u {
+# OPX mnemonics, keyed on word0[25:22] (4-bit field, 13 codes 0..12 known).
+vopd_opx_mnem: "v_dual_fmac_f32"          is vopd_opx=0  { }
+vopd_opx_mnem: "v_dual_fmaak_f32"         is vopd_opx=1  { }
+vopd_opx_mnem: "v_dual_fmamk_f32"         is vopd_opx=2  { }
+vopd_opx_mnem: "v_dual_mul_f32"           is vopd_opx=3  { }
+vopd_opx_mnem: "v_dual_add_f32"           is vopd_opx=4  { }
+vopd_opx_mnem: "v_dual_sub_f32"           is vopd_opx=5  { }
+vopd_opx_mnem: "v_dual_subrev_f32"        is vopd_opx=6  { }
+vopd_opx_mnem: "v_dual_mul_dx9_zero_f32"  is vopd_opx=7  { }
+vopd_opx_mnem: "v_dual_mov_b32"           is vopd_opx=8  { }
+vopd_opx_mnem: "v_dual_cndmask_b32"       is vopd_opx=9  { }
+vopd_opx_mnem: "v_dual_max_f32"           is vopd_opx=10 { }
+vopd_opx_mnem: "v_dual_min_f32"           is vopd_opx=11 { }
+vopd_opx_mnem: "v_dual_dot2acc_f32_f16"   is vopd_opx=12 { }
+
+# OPY mnemonics, keyed on word0[21:17] (5-bit field, 16 codes 0..18 known).
+vopd_opy_mnem: "v_dual_fmac_f32"          is vopd_opy=0  { }
+vopd_opy_mnem: "v_dual_fmaak_f32"         is vopd_opy=1  { }
+vopd_opy_mnem: "v_dual_fmamk_f32"         is vopd_opy=2  { }
+vopd_opy_mnem: "v_dual_mul_f32"           is vopd_opy=3  { }
+vopd_opy_mnem: "v_dual_add_f32"           is vopd_opy=4  { }
+vopd_opy_mnem: "v_dual_sub_f32"           is vopd_opy=5  { }
+vopd_opy_mnem: "v_dual_subrev_f32"        is vopd_opy=6  { }
+vopd_opy_mnem: "v_dual_mul_dx9_zero_f32"  is vopd_opy=7  { }
+vopd_opy_mnem: "v_dual_mov_b32"           is vopd_opy=8  { }
+vopd_opy_mnem: "v_dual_cndmask_b32"       is vopd_opy=9  { }
+vopd_opy_mnem: "v_dual_max_f32"           is vopd_opy=10 { }
+vopd_opy_mnem: "v_dual_min_f32"           is vopd_opy=11 { }
+vopd_opy_mnem: "v_dual_dot2acc_f32_f16"   is vopd_opy=12 { }
+vopd_opy_mnem: "v_dual_add_nc_u32"        is vopd_opy=16 { }
+vopd_opy_mnem: "v_dual_lshlrev_b32"       is vopd_opy=17 { }
+vopd_opy_mnem: "v_dual_and_b32"           is vopd_opy=18 { }
+
+# Parent constructor: prints "OPX vdst_x, vdst_y :: OPY" -- the strong-
+# validation oracle compares only the base mnemonic (first whitespace-
+# delimited token), which equals our OPX mnemonic. Mentioning vdst_x and
+# vdst_y in the display ties them into print pieces (no data-flow pcode
+# yet -- pcode semantics are intentionally deferred, see header).
+:^vopd_opx_mnem" "vopd_vdstx", "vopd_vdsty" :: "vopd_opy_mnem
+    is top6=0b110010 & vopd_opx_mnem & vopd_opy_mnem
+       ; vopd_vdstx & vopd_vdsty
+{
 }
 
-# Generic VOPD (top6=0b110011, covers 0xCC-0xCF) - only when not VOP3P/WMMA
-# Note: VOP3P/WMMA are 64-bit (have ext word), VOPD is 32-bit.
-# Since VOP3P/WMMA patterns above match first (more specific due to opcode constraints),
-# we do NOT add a fallback for top6=0b110011 here to avoid conflicts.
+# top6=0b110011 (0xCC-0xCF) is exclusively VOP3P/WMMA in gfx11; the more
+# specific VOP3P constructors above match first. No VOPD fallback here.
