@@ -284,11 +284,14 @@ define token instr32(32)
     raw_src1_8  = (8,15)
 
     # --- VOPD (gfx11 dual-issue, 64-bit): top6=110010 ---
-    # word0 [25:22]=op_x, [21:17]=op_y, [16:9]=vsrc1_x|src0_x_hi, [8:0]=src0_x
+    # word0 [31:26]=0b110010, [25:22]=op_x, [21:17]=op_y, [16:9]=vsrc1_x,
+    # [8:0]=src0_x. src0_x is the same 9-bit VOP src encoding as VOP1/2/C
+    # (re-use src0_regidx/src0_is_vgpr declared above). vsrc1_x is 8-bit
+    # VGPR-only [16:9] (bit 16 doubles as the VGPR-index high bit). Pinned
+    # empirically via llvm-mc gfx1100 roundtrips.
     vopd_opx    = (22,25)
     vopd_opy    = (17,21)
-    vopd_src0x  = (0,8)
-    vopd_vsrc1x = (9,15)
+    vopd_vsrc1x = (9,16)
 ;
 
 define token instr32ext(32)
@@ -324,11 +327,24 @@ define token instr32ext(32)
     ext_imm32   = (0,31) signed
     ext_imm32u  = (0,31)
 
-    # --- VOPD second dword: [31:24]=vdst_x, [23:16]=vdst_y, [15:9]=vsrc1_y, [8]=?, [7:0]=src0_y ---
-    vopd_vdstx  = (24,31)
-    vopd_vdsty  = (16,23)
-    vopd_vsrc1y = (9,15)
-    vopd_src0y  = (0,7)
+    # --- VOPD second dword (gfx11 dual-issue):
+    #   [31:24]=vdst_x (8-bit, direct VGPR# 0..255)
+    #   [24:24]=vdst_x LSB (parity bit used to derive vdst_y's LSB)
+    #   [23:17]=vdst_y_raw (7-bit; actual vdst_y = (raw<<1) | (1 - vdst_x[0])
+    #                       i.e. forced to opposite parity of vdst_x)
+    #   [16:9]=vsrc1_y (8-bit VGPR-only)
+    #   [8:0]=src0_y (9-bit VOP src encoding; src0y_regidx/src0y_is_vgpr
+    #                 mirror the existing src0_regidx/src0_is_vgpr in word0)
+    # Bit 16 is shared between vsrc1_y[7] and the "unused" slot of vdst_y
+    # encoding (vdst_y reads bits[23:17] only). Pinned via llvm-mc roundtrip
+    # on gfx1100 (see also the v51/v52 swap test where
+    # vdst_y depends on vdst_x parity).
+    vopd_vdstx     = (24,31)
+    vopd_vdstx_lsb = (24,24)
+    vopd_vdsty_raw = (17,23)
+    vopd_vsrc1y    = (9,16)
+    src0y_regidx   = (0,7)
+    src0y_is_vgpr  = (8,8)
 ;
 
 # ----------------------------------------------------------------------------
@@ -394,8 +410,13 @@ attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
     _ _ _ _ _ _ _ _                             # 248-255 (255=literal const)
 ];
 
-# Vector register attach for 8-bit VDST/VSRC fields
-attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst vopd_vdstx vopd_vdsty ] [
+# Vector register attach for 8-bit VDST/VSRC fields.
+# vopd_vdstx is a direct 8-bit VGPR# attached here. vopd_vsrc1x / vopd_vsrc1y
+# are 8-bit VGPR-only fields (high bit at word[16] doubles as the VGPR-index
+# high bit, not a "is_vgpr" select -- VOPD vsrc1 is always a VGPR). vopd_vdsty
+# does NOT live here: its LSB is derived from vdst_x's LSB and it needs a
+# dedicated sub-table (see vopd_vdsty_reg below).
+attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst vopd_vdstx vopd_vsrc1x vopd_vsrc1y ] [
     V0   V1   V2   V3   V4   V5   V6   V7
     V8   V9   V10  V11  V12  V13  V14  V15
     V16  V17  V18  V19  V20  V21  V22  V23

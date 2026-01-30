@@ -1170,56 +1170,207 @@
 # Bit layout (empirically pinned via llvm-mc + llvm-objdump roundtrip on
 # gfx1100):
 #   word0 [31:26]=top6=0b110010, [25:22]=op_x, [21:17]=op_y,
-#         [15:9]=vsrc1_x, [8:0]=src0_x
-#   word1 [31:24]=vdst_x, [23:16]=vdst_y, [15:9]=vsrc1_y, [7:0]=src0_y
-# Strong-validation oracle (test_ghidra_decode_validation.py) compares ONLY
-# base mnemonics, so operand printing is intentionally minimal -- the goal
-# is to emit the right OPX/OPY mnemonic pair instead of the old generic
-# v_dual_op placeholder. Per-op pcode semantics are NOT modelled (asked-but-
-# unconfirmed for ghidra-* accelerator repos -- left to a future pass).
+#         [16:9]=vsrc1_x (8-bit VGPR-only), [8:0]=src0_x (9-bit VOP src)
+#   word1 [31:24]=vdst_x, [24:24]=vdst_x_lsb (parity),
+#         [23:17]=vdst_y_raw (vdst_y = (raw<<1) | (1 - vdst_x_lsb)),
+#         [16:9]=vsrc1_y (8-bit VGPR-only),
+#         [8:0]=src0_y (9-bit VOP src, mirrors src0_x layout via
+#         src0y_regidx/src0y_is_vgpr fields in the extension token)
+# The 9-bit src0 field reuses the existing VOP src0 decoding (inline
+# constants 128=0, 129=1, ... 192=64, 193..208=-1..-16; VGPRs when bit
+# 8=1; SGPRs/VCC/EXEC/M0 otherwise) -- vopd_src0_y mirrors vop_src0 since
+# they sit in different tokens. Per-op pcode semantics are NOT modelled
+# (asked-but-unconfirmed for ghidra-* accelerator repos -- deferred).
 # ============================================================================
 
-# OPX mnemonics, keyed on word0[25:22] (4-bit field, 13 codes 0..12 known).
-vopd_opx_mnem: "v_dual_fmac_f32"          is vopd_opx=0  { }
-vopd_opx_mnem: "v_dual_fmaak_f32"         is vopd_opx=1  { }
-vopd_opx_mnem: "v_dual_fmamk_f32"         is vopd_opx=2  { }
-vopd_opx_mnem: "v_dual_mul_f32"           is vopd_opx=3  { }
-vopd_opx_mnem: "v_dual_add_f32"           is vopd_opx=4  { }
-vopd_opx_mnem: "v_dual_sub_f32"           is vopd_opx=5  { }
-vopd_opx_mnem: "v_dual_subrev_f32"        is vopd_opx=6  { }
-vopd_opx_mnem: "v_dual_mul_dx9_zero_f32"  is vopd_opx=7  { }
-vopd_opx_mnem: "v_dual_mov_b32"           is vopd_opx=8  { }
-vopd_opx_mnem: "v_dual_cndmask_b32"       is vopd_opx=9  { }
-vopd_opx_mnem: "v_dual_max_f32"           is vopd_opx=10 { }
-vopd_opx_mnem: "v_dual_min_f32"           is vopd_opx=11 { }
-vopd_opx_mnem: "v_dual_dot2acc_f32_f16"   is vopd_opx=12 { }
+# ----------------------------------------------------------------------------
+# Per-op mnemonic sub-tables, split by source-arity (1 vs 2 sources) so a
+# single-token sub-table can carry both the mnemonic AND the matching srcs
+# constraint. mov_b32 (op=8) is 1-source for both OPX and OPY; everything
+# else is 2-source. The arity split lets the parent constructor pair the
+# right "srcs" sub-table with the right mnem sub-table (2 parent variants
+# each for X and Y). Keyed on word0[25:22] (OPX) / word0[21:17] (OPY).
+# ----------------------------------------------------------------------------
+vopd_opx_mnem_2: "v_dual_fmac_f32"          is vopd_opx=0  { }
+vopd_opx_mnem_2: "v_dual_fmaak_f32"         is vopd_opx=1  { }
+vopd_opx_mnem_2: "v_dual_fmamk_f32"         is vopd_opx=2  { }
+vopd_opx_mnem_2: "v_dual_mul_f32"           is vopd_opx=3  { }
+vopd_opx_mnem_2: "v_dual_add_f32"           is vopd_opx=4  { }
+vopd_opx_mnem_2: "v_dual_sub_f32"           is vopd_opx=5  { }
+vopd_opx_mnem_2: "v_dual_subrev_f32"        is vopd_opx=6  { }
+vopd_opx_mnem_2: "v_dual_mul_dx9_zero_f32"  is vopd_opx=7  { }
+vopd_opx_mnem_2: "v_dual_cndmask_b32"       is vopd_opx=9  { }
+vopd_opx_mnem_2: "v_dual_max_f32"           is vopd_opx=10 { }
+vopd_opx_mnem_2: "v_dual_min_f32"           is vopd_opx=11 { }
+vopd_opx_mnem_2: "v_dual_dot2acc_f32_f16"   is vopd_opx=12 { }
+vopd_opx_mnem_1: "v_dual_mov_b32"           is vopd_opx=8  { }
 
-# OPY mnemonics, keyed on word0[21:17] (5-bit field, 16 codes 0..18 known).
-vopd_opy_mnem: "v_dual_fmac_f32"          is vopd_opy=0  { }
-vopd_opy_mnem: "v_dual_fmaak_f32"         is vopd_opy=1  { }
-vopd_opy_mnem: "v_dual_fmamk_f32"         is vopd_opy=2  { }
-vopd_opy_mnem: "v_dual_mul_f32"           is vopd_opy=3  { }
-vopd_opy_mnem: "v_dual_add_f32"           is vopd_opy=4  { }
-vopd_opy_mnem: "v_dual_sub_f32"           is vopd_opy=5  { }
-vopd_opy_mnem: "v_dual_subrev_f32"        is vopd_opy=6  { }
-vopd_opy_mnem: "v_dual_mul_dx9_zero_f32"  is vopd_opy=7  { }
-vopd_opy_mnem: "v_dual_mov_b32"           is vopd_opy=8  { }
-vopd_opy_mnem: "v_dual_cndmask_b32"       is vopd_opy=9  { }
-vopd_opy_mnem: "v_dual_max_f32"           is vopd_opy=10 { }
-vopd_opy_mnem: "v_dual_min_f32"           is vopd_opy=11 { }
-vopd_opy_mnem: "v_dual_dot2acc_f32_f16"   is vopd_opy=12 { }
-vopd_opy_mnem: "v_dual_add_nc_u32"        is vopd_opy=16 { }
-vopd_opy_mnem: "v_dual_lshlrev_b32"       is vopd_opy=17 { }
-vopd_opy_mnem: "v_dual_and_b32"           is vopd_opy=18 { }
+vopd_opy_mnem_2: "v_dual_fmac_f32"          is vopd_opy=0  { }
+vopd_opy_mnem_2: "v_dual_fmaak_f32"         is vopd_opy=1  { }
+vopd_opy_mnem_2: "v_dual_fmamk_f32"         is vopd_opy=2  { }
+vopd_opy_mnem_2: "v_dual_mul_f32"           is vopd_opy=3  { }
+vopd_opy_mnem_2: "v_dual_add_f32"           is vopd_opy=4  { }
+vopd_opy_mnem_2: "v_dual_sub_f32"           is vopd_opy=5  { }
+vopd_opy_mnem_2: "v_dual_subrev_f32"        is vopd_opy=6  { }
+vopd_opy_mnem_2: "v_dual_mul_dx9_zero_f32"  is vopd_opy=7  { }
+vopd_opy_mnem_2: "v_dual_cndmask_b32"       is vopd_opy=9  { }
+vopd_opy_mnem_2: "v_dual_max_f32"           is vopd_opy=10 { }
+vopd_opy_mnem_2: "v_dual_min_f32"           is vopd_opy=11 { }
+vopd_opy_mnem_2: "v_dual_dot2acc_f32_f16"   is vopd_opy=12 { }
+vopd_opy_mnem_2: "v_dual_add_nc_u32"        is vopd_opy=16 { }
+vopd_opy_mnem_2: "v_dual_lshlrev_b32"       is vopd_opy=17 { }
+vopd_opy_mnem_2: "v_dual_and_b32"           is vopd_opy=18 { }
+vopd_opy_mnem_1: "v_dual_mov_b32"           is vopd_opy=8  { }
 
-# Parent constructor: prints "OPX vdst_x, vdst_y :: OPY" -- the strong-
-# validation oracle compares only the base mnemonic (first whitespace-
-# delimited token), which equals our OPX mnemonic. Mentioning vdst_x and
-# vdst_y in the display ties them into print pieces (no data-flow pcode
-# yet -- pcode semantics are intentionally deferred, see header).
-:^vopd_opx_mnem" "vopd_vdstx", "vopd_vdsty" :: "vopd_opy_mnem
-    is top6=0b110010 & vopd_opx_mnem & vopd_opy_mnem
-       ; vopd_vdstx & vopd_vdsty
+# ----------------------------------------------------------------------------
+# vopd_src0_y: mirrors the existing vop_src0 sub-table for word0's src0
+# field, but keyed on src0y_regidx/src0y_is_vgpr in the extension token.
+# Same 9-bit semantics: VGPR (bit8=1), SGPR/VCC/EXEC/M0 (bit8=0, low<128),
+# inline integer constants 128..208. Defined BEFORE vopd_opy_srcs because
+# SLEIGH only resolves sub-table names forward across @include files.
+# ----------------------------------------------------------------------------
+vopd_src0_y: src0y_regidx is src0y_is_vgpr=1 & src0y_regidx {
+    local regoff:4 = src0y_regidx * 4;
+    export *[register]:4 regoff;
+}
+vopd_src0_y: "VCC"  is src0y_is_vgpr=0 & src0y_regidx=106 { export VCC; }
+vopd_src0_y: "EXEC" is src0y_is_vgpr=0 & src0y_regidx=126 { export EXEC; }
+vopd_src0_y: "M0"   is src0y_is_vgpr=0 & src0y_regidx=124 { export M0; }
+vopd_src0_y: "0"  is src0y_is_vgpr=0 & src0y_regidx=128 { export 0:4; }
+vopd_src0_y: "1"  is src0y_is_vgpr=0 & src0y_regidx=129 { export 1:4; }
+vopd_src0_y: "2"  is src0y_is_vgpr=0 & src0y_regidx=130 { export 2:4; }
+vopd_src0_y: "3"  is src0y_is_vgpr=0 & src0y_regidx=131 { export 3:4; }
+vopd_src0_y: "4"  is src0y_is_vgpr=0 & src0y_regidx=132 { export 4:4; }
+vopd_src0_y: "5"  is src0y_is_vgpr=0 & src0y_regidx=133 { export 5:4; }
+vopd_src0_y: "6"  is src0y_is_vgpr=0 & src0y_regidx=134 { export 6:4; }
+vopd_src0_y: "7"  is src0y_is_vgpr=0 & src0y_regidx=135 { export 7:4; }
+vopd_src0_y: "8"  is src0y_is_vgpr=0 & src0y_regidx=136 { export 8:4; }
+vopd_src0_y: "9"  is src0y_is_vgpr=0 & src0y_regidx=137 { export 9:4; }
+vopd_src0_y: "10" is src0y_is_vgpr=0 & src0y_regidx=138 { export 10:4; }
+vopd_src0_y: "11" is src0y_is_vgpr=0 & src0y_regidx=139 { export 11:4; }
+vopd_src0_y: "12" is src0y_is_vgpr=0 & src0y_regidx=140 { export 12:4; }
+vopd_src0_y: "13" is src0y_is_vgpr=0 & src0y_regidx=141 { export 13:4; }
+vopd_src0_y: "14" is src0y_is_vgpr=0 & src0y_regidx=142 { export 14:4; }
+vopd_src0_y: "15" is src0y_is_vgpr=0 & src0y_regidx=143 { export 15:4; }
+vopd_src0_y: "16" is src0y_is_vgpr=0 & src0y_regidx=144 { export 16:4; }
+vopd_src0_y: "17" is src0y_is_vgpr=0 & src0y_regidx=145 { export 17:4; }
+vopd_src0_y: "18" is src0y_is_vgpr=0 & src0y_regidx=146 { export 18:4; }
+vopd_src0_y: "19" is src0y_is_vgpr=0 & src0y_regidx=147 { export 19:4; }
+vopd_src0_y: "20" is src0y_is_vgpr=0 & src0y_regidx=148 { export 20:4; }
+vopd_src0_y: "21" is src0y_is_vgpr=0 & src0y_regidx=149 { export 21:4; }
+vopd_src0_y: "22" is src0y_is_vgpr=0 & src0y_regidx=150 { export 22:4; }
+vopd_src0_y: "23" is src0y_is_vgpr=0 & src0y_regidx=151 { export 23:4; }
+vopd_src0_y: "24" is src0y_is_vgpr=0 & src0y_regidx=152 { export 24:4; }
+vopd_src0_y: "25" is src0y_is_vgpr=0 & src0y_regidx=153 { export 25:4; }
+vopd_src0_y: "26" is src0y_is_vgpr=0 & src0y_regidx=154 { export 26:4; }
+vopd_src0_y: "27" is src0y_is_vgpr=0 & src0y_regidx=155 { export 27:4; }
+vopd_src0_y: "28" is src0y_is_vgpr=0 & src0y_regidx=156 { export 28:4; }
+vopd_src0_y: "29" is src0y_is_vgpr=0 & src0y_regidx=157 { export 29:4; }
+vopd_src0_y: "30" is src0y_is_vgpr=0 & src0y_regidx=158 { export 30:4; }
+vopd_src0_y: "31" is src0y_is_vgpr=0 & src0y_regidx=159 { export 31:4; }
+vopd_src0_y: "32" is src0y_is_vgpr=0 & src0y_regidx=160 { export 32:4; }
+vopd_src0_y: "33" is src0y_is_vgpr=0 & src0y_regidx=161 { export 33:4; }
+vopd_src0_y: "34" is src0y_is_vgpr=0 & src0y_regidx=162 { export 34:4; }
+vopd_src0_y: "35" is src0y_is_vgpr=0 & src0y_regidx=163 { export 35:4; }
+vopd_src0_y: "36" is src0y_is_vgpr=0 & src0y_regidx=164 { export 36:4; }
+vopd_src0_y: "37" is src0y_is_vgpr=0 & src0y_regidx=165 { export 37:4; }
+vopd_src0_y: "38" is src0y_is_vgpr=0 & src0y_regidx=166 { export 38:4; }
+vopd_src0_y: "39" is src0y_is_vgpr=0 & src0y_regidx=167 { export 39:4; }
+vopd_src0_y: "40" is src0y_is_vgpr=0 & src0y_regidx=168 { export 40:4; }
+vopd_src0_y: "41" is src0y_is_vgpr=0 & src0y_regidx=169 { export 41:4; }
+vopd_src0_y: "42" is src0y_is_vgpr=0 & src0y_regidx=170 { export 42:4; }
+vopd_src0_y: "43" is src0y_is_vgpr=0 & src0y_regidx=171 { export 43:4; }
+vopd_src0_y: "44" is src0y_is_vgpr=0 & src0y_regidx=172 { export 44:4; }
+vopd_src0_y: "45" is src0y_is_vgpr=0 & src0y_regidx=173 { export 45:4; }
+vopd_src0_y: "46" is src0y_is_vgpr=0 & src0y_regidx=174 { export 46:4; }
+vopd_src0_y: "47" is src0y_is_vgpr=0 & src0y_regidx=175 { export 47:4; }
+vopd_src0_y: "48" is src0y_is_vgpr=0 & src0y_regidx=176 { export 48:4; }
+vopd_src0_y: "49" is src0y_is_vgpr=0 & src0y_regidx=177 { export 49:4; }
+vopd_src0_y: "50" is src0y_is_vgpr=0 & src0y_regidx=178 { export 50:4; }
+vopd_src0_y: "51" is src0y_is_vgpr=0 & src0y_regidx=179 { export 51:4; }
+vopd_src0_y: "52" is src0y_is_vgpr=0 & src0y_regidx=180 { export 52:4; }
+vopd_src0_y: "53" is src0y_is_vgpr=0 & src0y_regidx=181 { export 53:4; }
+vopd_src0_y: "54" is src0y_is_vgpr=0 & src0y_regidx=182 { export 54:4; }
+vopd_src0_y: "55" is src0y_is_vgpr=0 & src0y_regidx=183 { export 55:4; }
+vopd_src0_y: "56" is src0y_is_vgpr=0 & src0y_regidx=184 { export 56:4; }
+vopd_src0_y: "57" is src0y_is_vgpr=0 & src0y_regidx=185 { export 57:4; }
+vopd_src0_y: "58" is src0y_is_vgpr=0 & src0y_regidx=186 { export 58:4; }
+vopd_src0_y: "59" is src0y_is_vgpr=0 & src0y_regidx=187 { export 59:4; }
+vopd_src0_y: "60" is src0y_is_vgpr=0 & src0y_regidx=188 { export 60:4; }
+vopd_src0_y: "61" is src0y_is_vgpr=0 & src0y_regidx=189 { export 61:4; }
+vopd_src0_y: "62" is src0y_is_vgpr=0 & src0y_regidx=190 { export 62:4; }
+vopd_src0_y: "63" is src0y_is_vgpr=0 & src0y_regidx=191 { export 63:4; }
+vopd_src0_y: "64" is src0y_is_vgpr=0 & src0y_regidx=192 { export 64:4; }
+vopd_src0_y: "-1"  is src0y_is_vgpr=0 & src0y_regidx=193 { export 0xFFFFFFFF:4; }
+vopd_src0_y: "-2"  is src0y_is_vgpr=0 & src0y_regidx=194 { export 0xFFFFFFFE:4; }
+vopd_src0_y: "-3"  is src0y_is_vgpr=0 & src0y_regidx=195 { export 0xFFFFFFFD:4; }
+vopd_src0_y: "-4"  is src0y_is_vgpr=0 & src0y_regidx=196 { export 0xFFFFFFFC:4; }
+vopd_src0_y: "-5"  is src0y_is_vgpr=0 & src0y_regidx=197 { export 0xFFFFFFFB:4; }
+vopd_src0_y: "-6"  is src0y_is_vgpr=0 & src0y_regidx=198 { export 0xFFFFFFFA:4; }
+vopd_src0_y: "-7"  is src0y_is_vgpr=0 & src0y_regidx=199 { export 0xFFFFFFF9:4; }
+vopd_src0_y: "-8"  is src0y_is_vgpr=0 & src0y_regidx=200 { export 0xFFFFFFF8:4; }
+vopd_src0_y: "-9"  is src0y_is_vgpr=0 & src0y_regidx=201 { export 0xFFFFFFF7:4; }
+vopd_src0_y: "-10" is src0y_is_vgpr=0 & src0y_regidx=202 { export 0xFFFFFFF6:4; }
+vopd_src0_y: "-11" is src0y_is_vgpr=0 & src0y_regidx=203 { export 0xFFFFFFF5:4; }
+vopd_src0_y: "-12" is src0y_is_vgpr=0 & src0y_regidx=204 { export 0xFFFFFFF4:4; }
+vopd_src0_y: "-13" is src0y_is_vgpr=0 & src0y_regidx=205 { export 0xFFFFFFF3:4; }
+vopd_src0_y: "-14" is src0y_is_vgpr=0 & src0y_regidx=206 { export 0xFFFFFFF2:4; }
+vopd_src0_y: "-15" is src0y_is_vgpr=0 & src0y_regidx=207 { export 0xFFFFFFF1:4; }
+vopd_src0_y: "-16" is src0y_is_vgpr=0 & src0y_regidx=208 { export 0xFFFFFFF0:4; }
+vopd_src0_y: src0y_regidx is src0y_is_vgpr=0 & src0y_regidx {
+    local regoff:4 = 0x400 + src0y_regidx * 4;
+    export *[register]:4 regoff;
+}
+
+# vopd_opy_srcs is no longer a separate sub-table -- the parent
+# constructor below references vopd_src0_y / vopd_vsrc1y directly and is
+# split into 1-src vs 2-src variants via vopd_opy_mnem_1 / vopd_opy_mnem_2.
+
+# ----------------------------------------------------------------------------
+# vopd_vdsty_reg: resolve vdst_y VGPR# from word1 fields. vdst_y has the
+# opposite parity from vdst_x (HW constraint: one even, one odd). Encoded as
+# 7-bit vdst_y_raw at [23:17], with the LSB filled in from vdst_x's LSB:
+#   vdst_y = (vdst_y_raw << 1) | (1 - vdst_x_lsb)
+# 128 raw values x 2 parity values = 256 constructors. (Generated.)
+# ----------------------------------------------------------------------------
+@include "amdgpu_vopd_vdsty.sinc"
+
+# ----------------------------------------------------------------------------
+# Parent VOPD constructor -- 4 variants covering the 2x2 product of OPX vs
+# OPY source arity (1 or 2). mov_b32 is the only 1-source dual op; every
+# other VOPD op is 2-source. Display matches llvm-objdump:
+#   "OPX_MNEM vdst_x, src0_x[, vsrc1_x] :: OPY_MNEM vdst_y, src0_y[, vsrc1_y]"
+# vop_src0 / vopd_vsrc1x are word0 (left of `;`); vopd_src0_y / vopd_vsrc1y
+# / vopd_vdstx / vopd_vdsty_reg are word1 (right of `;`). Per-op pcode
+# semantics are NOT modelled (asked-but-unconfirmed for ghidra-* accelerator
+# repos -- deferred to a future pass).
+# ----------------------------------------------------------------------------
+
+# X 1-src, Y 1-src
+:^vopd_opx_mnem_1" "vopd_vdstx", "vop_src0" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mnem_1 & vop_src0 & vopd_opy_mnem_1
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y
+{
+}
+
+# X 1-src, Y 2-src
+:^vopd_opx_mnem_1" "vopd_vdstx", "vop_src0" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mnem_1 & vop_src0 & vopd_opy_mnem_2
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y
+{
+}
+
+# X 2-src, Y 1-src
+:^vopd_opx_mnem_2" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mnem_2 & vop_src0 & vopd_vsrc1x & vopd_opy_mnem_1
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y
+{
+}
+
+# X 2-src, Y 2-src
+:^vopd_opx_mnem_2" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mnem_2 & vop_src0 & vopd_vsrc1x & vopd_opy_mnem_2
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y
 {
 }
 
