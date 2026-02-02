@@ -347,6 +347,13 @@ define token instr32ext(32)
     src0y_is_vgpr  = (8,8)
 ;
 
+# Third 32-bit word, used only by VOPD-with-literal: when VOPD src0_x is the
+# marker value 0xFF (src0_is_vgpr=0 & src0_regidx=0xFF), the instruction
+# spans 96 bits and the third dword carries the 32-bit inline literal.
+define token instr32ext2(32)
+    vopd_litx_imm32  = (0,31)
+;
+
 # ----------------------------------------------------------------------------
 # Register Attach Variables
 # ----------------------------------------------------------------------------

@@ -1374,5 +1374,42 @@ vopd_src0_y: src0y_regidx is src0y_is_vgpr=0 & src0y_regidx {
 {
 }
 
+# --- VOPD with 32-bit inline literal in OPX src0 (96-bit form) ---
+# When word0 [8:0] == 0x0FF (src0_x marker), a 3rd 32-bit word carries the
+# literal; src0_x prints as the literal value instead of the marker. These
+# four constructors mirror the four above, but constrain src0_x to the marker,
+# replace the vop_src0 subtable in OPX src0 position with vopd_litx_imm32, and
+# chain the instr32ext2 token. They are strictly more specific (9 src0 bits
+# pinned vs the catch-all in vop_src0), so SLEIGH selects them when the
+# marker is present.
+
+# X 1-src, Y 1-src (literal)
+:^vopd_opx_mnem_1" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mnem_1 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_opy_mnem_1
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+{
+}
+
+# X 1-src, Y 2-src (literal)
+:^vopd_opx_mnem_1" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mnem_1 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_opy_mnem_2
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+
+# X 2-src, Y 1-src (literal)
+:^vopd_opx_mnem_2" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mnem_2 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_vsrc1x & vopd_opy_mnem_1
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+{
+}
+
+# X 2-src, Y 2-src (literal)
+:^vopd_opx_mnem_2" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mnem_2 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_vsrc1x & vopd_opy_mnem_2
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+
 # top6=0b110011 (0xCC-0xCF) is exclusively VOP3P/WMMA in gfx11; the more
 # specific VOP3P constructors above match first. No VOPD fallback here.
