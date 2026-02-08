@@ -97,12 +97,14 @@ jobs:
         run: python3 scripts/generate_sbom.py -o dist/sbom.cdx.json
 
       - name: Upload Extension ZIP
+        continue-on-error: true   # storage quota must not fail a good build
         uses: actions/upload-artifact@v4
         with:
           name: ghidra-amdgpu-extension
           path: dist/*.zip
 
       - name: Upload SBOM
+        continue-on-error: true   # storage quota must not fail a good build
         uses: actions/upload-artifact@v4
         with:
           name: sbom
@@ -127,9 +129,15 @@ jobs:
 
       - name: Download latest Ghidra
         run: |
-          GHIDRA_URL=$(curl -s https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest \
-            | grep "browser_download_url.*zip" | head -1 | cut -d'"' -f4)
-          curl -sL "$GHIDRA_URL" -o /tmp/ghidra.zip
+          GHIDRA_VER=12.1.3
+          GHIDRA_BUILD=20260817
+          # Pinned rather than resolved through the releases/latest API: that call
+          # is unauthenticated, gets rate-limited on shared runner IPs, and yields
+          # an empty URL -- the download then produces a non-zip and every later
+          # step fails with a misleading error.
+          curl -sSLf --retry 3 --retry-delay 5 \
+            "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${GHIDRA_VER}_build/ghidra_${GHIDRA_VER}_PUBLIC_${GHIDRA_BUILD}.zip" \
+            -o /tmp/ghidra.zip
           unzip -q /tmp/ghidra.zip -d /opt
           mv /opt/ghidra_*_PUBLIC /opt/ghidra
 
