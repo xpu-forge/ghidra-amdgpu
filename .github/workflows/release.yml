@@ -49,6 +49,7 @@ jobs:
           cat SHA256SUMS
 
       - name: Generate build provenance attestation
+        continue-on-error: true   # needs a plan feature xpu-forge lacks; free once public
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: dist/*.zip
