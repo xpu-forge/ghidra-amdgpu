@@ -142,11 +142,15 @@ jobs:
           unzip -q /tmp/ghidra.zip -d /opt
           mv /opt/ghidra_*_PUBLIC /opt/ghidra
 
-      - name: Download Extension
-        uses: actions/download-artifact@v4
-        with:
-          name: ghidra-amdgpu-extension
-          path: dist/
+      # Built inline rather than pulled from the build job's artifact: artifact
+      # upload is best-effort (org storage quota), so a missing artifact must
+      # not fail a job that can just build what it needs.
+      - name: Build extension
+        run: |
+          $GHIDRA_INSTALL_DIR/support/sleigh -a data/languages
+          gradle buildExtension
+        env:
+          GHIDRA_INSTALL_DIR: /opt/ghidra
 
       - name: Install Extension
         run: |
