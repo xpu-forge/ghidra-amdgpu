@@ -25,19 +25,19 @@ define space register  type=ram_space      size=4;
 
 # Vector GPRs: V0-V255 (32-bit each, per-lane)
 define register offset=0x0000 size=4 [
-    V0   V1   V2   V3   V4   V5   V6   V7
-    V8   V9   V10  V11  V12  V13  V14  V15
-    V16  V17  V18  V19  V20  V21  V22  V23
-    V24  V25  V26  V27  V28  V29  V30  V31
-    V32  V33  V34  V35  V36  V37  V38  V39
-    V40  V41  V42  V43  V44  V45  V46  V47
-    V48  V49  V50  V51  V52  V53  V54  V55
-    V56  V57  V58  V59  V60  V61  V62  V63
-    V64  V65  V66  V67  V68  V69  V70  V71
-    V72  V73  V74  V75  V76  V77  V78  V79
-    V80  V81  V82  V83  V84  V85  V86  V87
-    V88  V89  V90  V91  V92  V93  V94  V95
-    V96  V97  V98  V99  V100 V101 V102 V103
+    V0 V1 V2 V3 V4 V5 V6 V7
+    V8 V9 V10 V11 V12 V13 V14 V15
+    V16 V17 V18 V19 V20 V21 V22 V23
+    V24 V25 V26 V27 V28 V29 V30 V31
+    V32 V33 V34 V35 V36 V37 V38 V39
+    V40 V41 V42 V43 V44 V45 V46 V47
+    V48 V49 V50 V51 V52 V53 V54 V55
+    V56 V57 V58 V59 V60 V61 V62 V63
+    V64 V65 V66 V67 V68 V69 V70 V71
+    V72 V73 V74 V75 V76 V77 V78 V79
+    V80 V81 V82 V83 V84 V85 V86 V87
+    V88 V89 V90 V91 V92 V93 V94 V95
+    V96 V97 V98 V99 V100 V101 V102 V103
     V104 V105 V106 V107 V108 V109 V110 V111
     V112 V113 V114 V115 V116 V117 V118 V119
     V120 V121 V122 V123 V124 V125 V126 V127
@@ -59,100 +59,111 @@ define register offset=0x0000 size=4 [
     V248 V249 V250 V251 V252 V253 V254 V255
 ];
 
-# 64-bit Vector Register Pairs (overlapping)
+# 64-bit vector register pairs.  Both alignments are modelled: the vector
+# source encoding permits an odd start (llvm renders src 257 as v[1:2]),
+# unlike the scalar encoding, which forces the aligned pair.
 define register offset=0x0000 size=8 [
-    V0_64  _v1_64  V2_64  _v3_64  V4_64  _v5_64  V6_64  _v7_64
-    V8_64  _v9_64  V10_64 _v11_64 V12_64 _v13_64 V14_64 _v15_64
-    V16_64 _v17_64 V18_64 _v19_64 V20_64 _v21_64 V22_64 _v23_64
-    V24_64 _v25_64 V26_64 _v27_64 V28_64 _v29_64 V30_64 _v31_64
-    V32_64 _v33_64 V34_64 _v35_64 V36_64 _v37_64 V38_64 _v39_64
-    V40_64 _v41_64 V42_64 _v43_64 V44_64 _v45_64 V46_64 _v47_64
-    V48_64 _v49_64 V50_64 _v51_64 V52_64 _v53_64 V54_64 _v55_64
-    V56_64 _v57_64 V58_64 _v59_64 V60_64 _v61_64 V62_64 _v63_64
-    V64_64 _v65_64 V66_64 _v67_64 V68_64 _v69_64 V70_64 _v71_64
-    V72_64 _v73_64 V74_64 _v75_64 V76_64 _v77_64 V78_64 _v79_64
-    V80_64 _v81_64 V82_64 _v83_64 V84_64 _v85_64 V86_64 _v87_64
-    V88_64 _v89_64 V90_64 _v91_64 V92_64 _v93_64 V94_64 _v95_64
-    V96_64 _v97_64 V98_64 _v99_64 V100_64 _v101_64 V102_64 _v103_64
-    V104_64 _v105_64 V106_64 _v107_64 V108_64 _v109_64 V110_64 _v111_64
-    V112_64 _v113_64 V114_64 _v115_64 V116_64 _v117_64 V118_64 _v119_64
-    V120_64 _v121_64 V122_64 _v123_64 V124_64 _v125_64 V126_64 _v127_64
+    V0_64 V2_64 V4_64 V6_64 V8_64 V10_64 V12_64 V14_64
+    V16_64 V18_64 V20_64 V22_64 V24_64 V26_64 V28_64 V30_64
+    V32_64 V34_64 V36_64 V38_64 V40_64 V42_64 V44_64 V46_64
+    V48_64 V50_64 V52_64 V54_64 V56_64 V58_64 V60_64 V62_64
+    V64_64 V66_64 V68_64 V70_64 V72_64 V74_64 V76_64 V78_64
+    V80_64 V82_64 V84_64 V86_64 V88_64 V90_64 V92_64 V94_64
+    V96_64 V98_64 V100_64 V102_64 V104_64 V106_64 V108_64 V110_64
+    V112_64 V114_64 V116_64 V118_64 V120_64 V122_64 V124_64 V126_64
+    V128_64 V130_64 V132_64 V134_64 V136_64 V138_64 V140_64 V142_64
+    V144_64 V146_64 V148_64 V150_64 V152_64 V154_64 V156_64 V158_64
+    V160_64 V162_64 V164_64 V166_64 V168_64 V170_64 V172_64 V174_64
+    V176_64 V178_64 V180_64 V182_64 V184_64 V186_64 V188_64 V190_64
+    V192_64 V194_64 V196_64 V198_64 V200_64 V202_64 V204_64 V206_64
+    V208_64 V210_64 V212_64 V214_64 V216_64 V218_64 V220_64 V222_64
+    V224_64 V226_64 V228_64 V230_64 V232_64 V234_64 V236_64 V238_64
+    V240_64 V242_64 V244_64 V246_64 V248_64 V250_64 V252_64 V254_64
+];
+define register offset=0x0004 size=8 [
+    V1_64 V3_64 V5_64 V7_64 V9_64 V11_64 V13_64 V15_64
+    V17_64 V19_64 V21_64 V23_64 V25_64 V27_64 V29_64 V31_64
+    V33_64 V35_64 V37_64 V39_64 V41_64 V43_64 V45_64 V47_64
+    V49_64 V51_64 V53_64 V55_64 V57_64 V59_64 V61_64 V63_64
+    V65_64 V67_64 V69_64 V71_64 V73_64 V75_64 V77_64 V79_64
+    V81_64 V83_64 V85_64 V87_64 V89_64 V91_64 V93_64 V95_64
+    V97_64 V99_64 V101_64 V103_64 V105_64 V107_64 V109_64 V111_64
+    V113_64 V115_64 V117_64 V119_64 V121_64 V123_64 V125_64 V127_64
+    V129_64 V131_64 V133_64 V135_64 V137_64 V139_64 V141_64 V143_64
+    V145_64 V147_64 V149_64 V151_64 V153_64 V155_64 V157_64 V159_64
+    V161_64 V163_64 V165_64 V167_64 V169_64 V171_64 V173_64 V175_64
+    V177_64 V179_64 V181_64 V183_64 V185_64 V187_64 V189_64 V191_64
+    V193_64 V195_64 V197_64 V199_64 V201_64 V203_64 V205_64 V207_64
+    V209_64 V211_64 V213_64 V215_64 V217_64 V219_64 V221_64 V223_64
+    V225_64 V227_64 V229_64 V231_64 V233_64 V235_64 V237_64 V239_64
+    V241_64 V243_64 V245_64 V247_64 V249_64 V251_64 V253_64
 ];
 
-# Scalar GPRs: S0-S105 (32-bit each, uniform across wavefront)
+# Scalar GPRs: S0-S105.  GFX10 and later expose s102-s105; on GFX8/GFX9
+# those four encodings name flat_scratch and xnack_mask instead.
 define register offset=0x0400 size=4 [
-    S0   S1   S2   S3   S4   S5   S6   S7
-    S8   S9   S10  S11  S12  S13  S14  S15
-    S16  S17  S18  S19  S20  S21  S22  S23
-    S24  S25  S26  S27  S28  S29  S30  S31
-    S32  S33  S34  S35  S36  S37  S38  S39
-    S40  S41  S42  S43  S44  S45  S46  S47
-    S48  S49  S50  S51  S52  S53  S54  S55
-    S56  S57  S58  S59  S60  S61  S62  S63
-    S64  S65  S66  S67  S68  S69  S70  S71
-    S72  S73  S74  S75  S76  S77  S78  S79
-    S80  S81  S82  S83  S84  S85  S86  S87
-    S88  S89  S90  S91  S92  S93  S94  S95
-    S96  S97  S98  S99  S100 S101 S102 S103
+    S0 S1 S2 S3 S4 S5 S6 S7
+    S8 S9 S10 S11 S12 S13 S14 S15
+    S16 S17 S18 S19 S20 S21 S22 S23
+    S24 S25 S26 S27 S28 S29 S30 S31
+    S32 S33 S34 S35 S36 S37 S38 S39
+    S40 S41 S42 S43 S44 S45 S46 S47
+    S48 S49 S50 S51 S52 S53 S54 S55
+    S56 S57 S58 S59 S60 S61 S62 S63
+    S64 S65 S66 S67 S68 S69 S70 S71
+    S72 S73 S74 S75 S76 S77 S78 S79
+    S80 S81 S82 S83 S84 S85 S86 S87
+    S88 S89 S90 S91 S92 S93 S94 S95
+    S96 S97 S98 S99 S100 S101 S102 S103
     S104 S105
 ];
 
-# 64-bit Scalar Register Pairs (overlapping)
+# 64-bit scalar register pairs (both alignments, as above).
 define register offset=0x0400 size=8 [
-    S0_64  _s1_64  S2_64  _s3_64  S4_64  _s5_64  S6_64  _s7_64
-    S8_64  _s9_64  S10_64 _s11_64 S12_64 _s13_64 S14_64 _s15_64
-    S16_64 _s17_64 S18_64 _s19_64 S20_64 _s21_64 S22_64 _s23_64
-    S24_64 _s25_64 S26_64 _s27_64 S28_64 _s29_64 S30_64 _s31_64
-    S32_64 _s33_64 S34_64 _s35_64 S36_64 _s37_64 S38_64 _s39_64
-    S40_64 _s41_64 S42_64 _s43_64 S44_64 _s45_64 S46_64 _s47_64
-    S48_64 _s49_64 S50_64 _s51_64 S52_64 _s53_64
+    S0_64 S2_64 S4_64 S6_64 S8_64 S10_64 S12_64 S14_64
+    S16_64 S18_64 S20_64 S22_64 S24_64 S26_64 S28_64 S30_64
+    S32_64 S34_64 S36_64 S38_64 S40_64 S42_64 S44_64 S46_64
+    S48_64 S50_64 S52_64 S54_64 S56_64 S58_64 S60_64 S62_64
+    S64_64 S66_64 S68_64 S70_64 S72_64 S74_64 S76_64 S78_64
+    S80_64 S82_64 S84_64 S86_64 S88_64 S90_64 S92_64 S94_64
+    S96_64 S98_64 S100_64 S102_64 S104_64
+];
+define register offset=0x0404 size=8 [
+    S1_64 S3_64 S5_64 S7_64 S9_64 S11_64 S13_64 S15_64
+    S17_64 S19_64 S21_64 S23_64 S25_64 S27_64 S29_64 S31_64
+    S33_64 S35_64 S37_64 S39_64 S41_64 S43_64 S45_64 S47_64
+    S49_64 S51_64 S53_64 S55_64 S57_64 S59_64 S61_64 S63_64
+    S65_64 S67_64 S69_64 S71_64 S73_64 S75_64 S77_64 S79_64
+    S81_64 S83_64 S85_64 S87_64 S89_64 S91_64 S93_64 S95_64
+    S97_64 S99_64 S101_64 S103_64
 ];
 
-# Special registers
+# Special scalar operands.  The 32-bit halves and their 64-bit views are
+# laid out so that the pair overlays the two halves exactly, and are
+# named as llvm-objdump names them (vcc_lo / vcc, exec_lo / exec).
 define register offset=0x0600 size=4 [
-    VCC         # Vector condition code (lo 32 bits)
-    VCC_HI      # Vector condition code (hi 32 bits)
-    EXEC        # Execution mask (lo 32 bits)
-    EXEC_HI     # Execution mask (hi 32 bits)
-    SCC         # Scalar condition code (1 bit, stored as 4 bytes)
-    M0          # Misc register
-    FLAT_SCRATCH_LO
-    FLAT_SCRATCH_HI
-    SGPR_NULL       # Null register (SGPR_NULL, index 125 in GFX10+)
+    VCC_LO VCC_HI EXEC_LO EXEC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI
+    TBA_LO TBA_HI TMA_LO TMA_HI M0 SCC SGPR_NULL SGPR_NULL_HI
+];
+define register offset=0x0600 size=8 [
+    VCC EXEC FLAT_SCRATCH XNACK_MASK TBA TMA _ SGPR_NULL_64
 ];
 
-# 64-bit overlapping views of VCC, EXEC, FLAT_SCRATCH
-define register offset=0x0600 size=8 [
-    VCC_64
-    EXEC_64
-    SCC_pad
-    FLAT_SCRATCH_64
+# Trap temporaries.  GFX9 and later place ttmp0 at source encoding 108;
+# GFX8 places tba/tma there and starts ttmp0 at 112.
+define register offset=0x0700 size=4 [
+    TTMP0 TTMP1 TTMP2 TTMP3 TTMP4 TTMP5 TTMP6 TTMP7
+    TTMP8 TTMP9 TTMP10 TTMP11 TTMP12 TTMP13 TTMP14 TTMP15
+];
+define register offset=0x0700 size=8 [
+    TTMP0_64 TTMP2_64 TTMP4_64 TTMP6_64 TTMP8_64 TTMP10_64 TTMP12_64 TTMP14_64
 ];
 
 # Hardware special registers
-define register offset=0x0700 size=4 [
-    threadIdx_x
-    threadIdx_y
-    threadIdx_z
-    blockIdx_x
-    blockIdx_y
-    blockIdx_z
-    HW_REG_HW_ID
-    HW_REG_GPR_ALLOC
-    HW_REG_LDS_ALLOC
-    HW_REG_IB_STS
-    HW_REG_PC_LO
-    HW_REG_PC_HI
-    HW_REG_INST_DW0
-    HW_REG_INST_DW1
-    HW_REG_IB_DBG0
-    HW_REG_IB_DBG1
-    HW_REG_FLUSH_IB
-    HW_REG_SH_MEM_BASES
-    HW_REG_SQ_SHADER_TBA_LO
-    HW_REG_SQ_SHADER_TBA_HI
-    HW_REG_SQ_SHADER_TMA_LO
-    HW_REG_SQ_SHADER_TMA_HI
+define register offset=0x0780 size=4 [
+    threadIdx_x threadIdx_y threadIdx_z blockIdx_x blockIdx_y blockIdx_z HW_REG_HW_ID HW_REG_GPR_ALLOC
+    HW_REG_LDS_ALLOC HW_REG_IB_STS HW_REG_PC_LO HW_REG_PC_HI HW_REG_INST_DW0 HW_REG_INST_DW1 HW_REG_IB_DBG0 HW_REG_IB_DBG1
+    HW_REG_FLUSH_IB HW_REG_SH_MEM_BASES HW_REG_SQ_SHADER_TBA_LO HW_REG_SQ_SHADER_TBA_HI HW_REG_SQ_SHADER_TMA_LO HW_REG_SQ_SHADER_TMA_HI
 ];
 
 # Program counter
@@ -270,7 +281,9 @@ define token instr32(32)
     # --- FLAT/GLOBAL first dword: [31:26]=110111 ---
     flat_enc    = (26,31)
     flat_op     = (18,25)
-    flat_seg    = (16,17)
+    flat_seg    = (16,17)     # GFX11 segment select
+    flat_seg9   = (14,15)     # GFX7/8/9/10 segment select
+    ds_op9      = (17,24)     # GFX7/8/9 DS opcode (GFX10+ uses flat_op)
     flat_offset = (0,12) signed
 
     # --- Generic field aliases ---
@@ -292,6 +305,55 @@ define token instr32(32)
     vopd_opx    = (22,25)
     vopd_opy    = (17,21)
     vopd_vsrc1x = (9,16)
+
+    # --- Operand-resolution helper fields ---------------------------------
+    # The same bits are declared more than once so that one field can carry
+    # the VGPR attach list and another the SGPR attach list; SLEIGH binds an
+    # attach list to a field, not to a use site.
+    src0_vgpr   = (0,7)      # 9-bit VALU src, bit8=1: vector register file
+    src0_sgpr   = (0,7)      # 9-bit VALU src, bit8=0 and index<=101: scalar file
+    sop_ssrc0   = (0,7)      # 8-bit SALU source 0 (SOP1/SOP2/SOPC)
+    sop_ssrc0_r = (0,7)
+    sop_ssrc1   = (8,15)     # 8-bit SALU source 1 (SOP2/SOPC)
+    sop_ssrc1_r = (8,15)
+    sop1_sdst_raw = (16,22)
+    vop1_vdst_raw = (17,24)
+    vop3w0_sdst_raw = (8,14)
+    vop2_vdst_raw = (17,24)
+    vop2_vsrc1_raw = (9,16)
+    vopc_vsrc1_raw = (9,16)
+    smem_sdata_raw = (6,12)
+
+    # --- s_waitcnt counter fields (see tools/gen_operands.py for provenance) --
+    wc_vmlo     = (0,3)
+    wc_exp      = (4,6)
+    wc_lgkm4    = (8,11)
+    wc_lgkm6    = (8,13)
+    wc_vmhi     = (14,15)
+    wc11_exp    = (0,2)
+    wc11_lgkm   = (4,9)
+    wc11_vm     = (10,15)
+    da_id0      = (0,3)
+    da_skip     = (4,6)
+    da_id1      = (7,10)
+
+    # --- memory offset fields -------------------------------------------
+    # llvm-objdump renders these as `offset:N` in decimal and omits them
+    # entirely when zero; the grammar printed them as a bare hex operand.
+    ds_offset16 = (0,15) dec
+    ds_offset0  = (0,7) dec
+    ds_offset1  = (8,15) dec
+    flat_offset_d = (0,12) signed dec
+    # Constraint-only aliases. These deliberately do NOT cover the same bit
+    # range as the field they gate: a second declaration of an identical range
+    # overrides the `dec` format and the offset comes out in hex.
+    ds_offlo    = (0,7)
+    ds_offhi    = (8,15)
+    flat_offlo  = (0,6)
+    flat_offhi  = (7,12)
+    ds_offset0c = (0,7)
+    ds_offset1c = (8,15)
+    sopp_simm16d = (0,15) dec
 ;
 
 define token instr32ext(32)
@@ -345,6 +407,18 @@ define token instr32ext(32)
     vopd_vsrc1y    = (9,16)
     src0y_regidx   = (0,7)
     src0y_is_vgpr  = (8,8)
+
+    # Attach-carrying aliases of the VOP3 source fields (see above).
+    vop3_s0_vgpr  = (0,7)
+    vop3_s0_sgpr  = (0,7)
+    vop3_s1_vgpr  = (9,16)
+    vop3_s1_sgpr  = (9,16)
+    vop3_s2_vgpr  = (18,25)
+    vop3_s2_sgpr  = (18,25)
+    flat_vaddr_raw = (0,7)
+    flat_vdata_raw = (8,15)
+    flat_vdst_raw  = (24,31)
+    flat_saddr_raw = (16,22)
 ;
 
 # Third 32-bit word, used only by VOPD-with-literal: when VOPD src0_x is the
@@ -355,552 +429,39 @@ define token instr32ext2(32)
 ;
 
 # ----------------------------------------------------------------------------
-# Register Attach Variables
+# Operand sub-tables
 # ----------------------------------------------------------------------------
-
-# 7-bit scalar dest fields (128 entries)
-# GFX11 register encoding:
-# 0-105=SGPR, 106=VCC_LO, 107=VCC_HI, 108-123=TTMP/reserved,
-# 124=M0, 125=NULL, 126=EXEC_LO, 127=EXEC_HI
-attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata smrd_sdst ] [
-    S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
-    S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
-    S16  S17  S18  S19  S20  S21  S22  S23      # 16-23
-    S24  S25  S26  S27  S28  S29  S30  S31      # 24-31
-    S32  S33  S34  S35  S36  S37  S38  S39      # 32-39
-    S40  S41  S42  S43  S44  S45  S46  S47      # 40-47
-    S48  S49  S50  S51  S52  S53  S54  S55      # 48-55
-    S56  S57  S58  S59  S60  S61  S62  S63      # 56-63
-    S64  S65  S66  S67  S68  S69  S70  S71      # 64-71
-    S72  S73  S74  S75  S76  S77  S78  S79      # 72-79
-    S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
-    S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
-    S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI _ _ _ _               # 104-111
-    _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
-];
-
-# 8-bit scalar source fields (256 entries)
-attach variables [ sop2_ssrc0 sop2_ssrc1 sop1_ssrc0 sopc_ssrc0 sopc_ssrc1 ] [
-    S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
-    S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
-    S16  S17  S18  S19  S20  S21  S22  S23      # 16-23
-    S24  S25  S26  S27  S28  S29  S30  S31      # 24-31
-    S32  S33  S34  S35  S36  S37  S38  S39      # 32-39
-    S40  S41  S42  S43  S44  S45  S46  S47      # 40-47
-    S48  S49  S50  S51  S52  S53  S54  S55      # 48-55
-    S56  S57  S58  S59  S60  S61  S62  S63      # 56-63
-    S64  S65  S66  S67  S68  S69  S70  S71      # 64-71
-    S72  S73  S74  S75  S76  S77  S78  S79      # 72-79
-    S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
-    S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
-    S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
-    _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
-    _ _ _ _ _ _ _ _                             # 128-135 (inline int constants)
-    _ _ _ _ _ _ _ _                             # 136-143
-    _ _ _ _ _ _ _ _                             # 144-151
-    _ _ _ _ _ _ _ _                             # 152-159
-    _ _ _ _ _ _ _ _                             # 160-167
-    _ _ _ _ _ _ _ _                             # 168-175
-    _ _ _ _ _ _ _ _                             # 176-183
-    _ _ _ _ _ _ _ _                             # 184-191
-    _ _ _ _ _ _ _ _                             # 192-199
-    _ _ _ _ _ _ _ _                             # 200-207
-    _ _ _ _ _ _ _ _                             # 208-215
-    _ _ _ _ _ _ _ _                             # 216-223
-    _ _ _ _ _ _ _ _                             # 224-231
-    _ _ _ _ _ _ _ _                             # 232-239
-    _ _ _ _ _ _ _ _                             # 240-247
-    _ _ _ _ _ _ _ _                             # 248-255 (255=literal const)
-];
-
-# Vector register attach for 8-bit VDST/VSRC fields.
-# vopd_vdstx is a direct 8-bit VGPR# attached here. vopd_vsrc1x / vopd_vsrc1y
-# are 8-bit VGPR-only fields (high bit at word[16] doubles as the VGPR-index
-# high bit, not a "is_vgpr" select -- VOPD vsrc1 is always a VGPR). vopd_vdsty
-# does NOT live here: its LSB is derived from vdst_x's LSB and it needs a
-# dedicated sub-table (see vopd_vdsty_reg below).
-attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1 flat_vaddr flat_vdata flat_vdst vopd_vdstx vopd_vsrc1x vopd_vsrc1y ] [
-    V0   V1   V2   V3   V4   V5   V6   V7
-    V8   V9   V10  V11  V12  V13  V14  V15
-    V16  V17  V18  V19  V20  V21  V22  V23
-    V24  V25  V26  V27  V28  V29  V30  V31
-    V32  V33  V34  V35  V36  V37  V38  V39
-    V40  V41  V42  V43  V44  V45  V46  V47
-    V48  V49  V50  V51  V52  V53  V54  V55
-    V56  V57  V58  V59  V60  V61  V62  V63
-    V64  V65  V66  V67  V68  V69  V70  V71
-    V72  V73  V74  V75  V76  V77  V78  V79
-    V80  V81  V82  V83  V84  V85  V86  V87
-    V88  V89  V90  V91  V92  V93  V94  V95
-    V96  V97  V98  V99  V100 V101 V102 V103
-    V104 V105 V106 V107 V108 V109 V110 V111
-    V112 V113 V114 V115 V116 V117 V118 V119
-    V120 V121 V122 V123 V124 V125 V126 V127
-    V128 V129 V130 V131 V132 V133 V134 V135
-    V136 V137 V138 V139 V140 V141 V142 V143
-    V144 V145 V146 V147 V148 V149 V150 V151
-    V152 V153 V154 V155 V156 V157 V158 V159
-    V160 V161 V162 V163 V164 V165 V166 V167
-    V168 V169 V170 V171 V172 V173 V174 V175
-    V176 V177 V178 V179 V180 V181 V182 V183
-    V184 V185 V186 V187 V188 V189 V190 V191
-    V192 V193 V194 V195 V196 V197 V198 V199
-    V200 V201 V202 V203 V204 V205 V206 V207
-    V208 V209 V210 V211 V212 V213 V214 V215
-    V216 V217 V218 V219 V220 V221 V222 V223
-    V224 V225 V226 V227 V228 V229 V230 V231
-    V232 V233 V234 V235 V236 V237 V238 V239
-    V240 V241 V242 V243 V244 V245 V246 V247
-    V248 V249 V250 V251 V252 V253 V254 V255
-];
-
-# VOP3 sdst (7-bit, bits[14:8] of first dword) - same mapping as scalar 7-bit
-attach variables [ vop3w0_sdst5 flat_saddr ] [
-    S0   S1   S2   S3   S4   S5   S6   S7       # 0-7
-    S8   S9   S10  S11  S12  S13  S14  S15      # 8-15
-    S16  S17  S18  S19  S20  S21  S22  S23      # 16-23
-    S24  S25  S26  S27  S28  S29  S30  S31      # 24-31
-    S32  S33  S34  S35  S36  S37  S38  S39      # 32-39
-    S40  S41  S42  S43  S44  S45  S46  S47      # 40-47
-    S48  S49  S50  S51  S52  S53  S54  S55      # 48-55
-    S56  S57  S58  S59  S60  S61  S62  S63      # 56-63
-    S64  S65  S66  S67  S68  S69  S70  S71      # 64-71
-    S72  S73  S74  S75  S76  S77  S78  S79      # 72-79
-    S80  S81  S82  S83  S84  S85  S86  S87      # 80-87
-    S88  S89  S90  S91  S92  S93  S94  S95      # 88-95
-    S96  S97  S98  S99  S100 S101 S102 S103     # 96-103
-    S104 S105 VCC  VCC_HI _ _ _ _                # 104-111
-    _ _ _ _ _ _ _ _                             # 112-119
-    _ _ _ _ M0 SGPR_NULL EXEC EXEC_HI            # 120-127
-];
-
-# SMEM base register (6-bit, SGPR pair index)
-attach variables [ smem_sbase smrd_sbase ] [
-    S0   S1   S2   S3   S4   S5   S6   S7
-    S8   S9   S10  S11  S12  S13  S14  S15
-    S16  S17  S18  S19  S20  S21  S22  S23
-    S24  S25  S26  S27  S28  S29  S30  S31
-    S32  S33  S34  S35  S36  S37  S38  S39
-    S40  S41  S42  S43  S44  S45  S46  S47
-    S48  S49  S50  S51  S52  S53  S54  S55
-    S56  S57  S58  S59  S60  S61  S62  S63
-];
-
-# ----------------------------------------------------------------------------
-# VOP src0 Sub-Table (9-bit source operand resolution)
-# ----------------------------------------------------------------------------
-# 9-bit src0: 0-105=SGPR, 106=VCC, 112=EXEC, 124=M0, 128-192=inline const,
-#             255=literal, 256-511=VGPR (index & 0xFF)
 #
-# When src0_is_vgpr=1 (bit8=1), read from VGPR[src0_regidx]
-# When src0_is_vgpr=0 and src0_regidx < 106, read from SGPR[src0_regidx]
-# Otherwise use the raw value (constants, special regs)
+# The attach lists and the VALU/SALU source sub-tables live in the generated
+# per-generation file amdgpu_operands_<gen>.sinc, which each .slaspec includes
+# after this one.  They have to be per-generation: source encodings 102-105,
+# 108-111 and 124-125 name different registers on GFX8, GFX9, GFX10 and GFX11,
+# and a single shared table silently mislabelled three of those four.
 
-# VGPR source (bit 8 = 1): reads from the vector register file
-vop_src0: src0_regidx is src0_is_vgpr=1 & src0_regidx {
-    local regoff:4 = src0_regidx * 4;
-    export *[register]:4 regoff;
-}
+# Direct 8-bit VGPR index fields.  Generation-independent: every value
+# 0..255 names v0..v255 on every target.
+attach variables [ vop2_vdst vop1_vdst vop3w0_vdst vop2_vsrc1 vopc_vsrc1
+                   flat_vaddr flat_vdata flat_vdst vopd_vdstx vopd_vsrc1x
+                   vopd_vsrc1y ] [
+    V0 V1 V2 V3 V4 V5 V6 V7 V8 V9 V10 V11 V12 V13 V14 V15 V16 V17 V18 V19 V20 V21 V22 V23 V24 V25 V26 V27 V28 V29 V30 V31 V32 V33 V34 V35 V36 V37 V38 V39 V40 V41 V42 V43 V44 V45 V46 V47 V48 V49 V50 V51 V52 V53 V54 V55 V56 V57 V58 V59 V60 V61 V62 V63 V64 V65 V66 V67 V68 V69 V70 V71 V72 V73 V74 V75 V76 V77 V78 V79 V80 V81 V82 V83 V84 V85 V86 V87 V88 V89 V90 V91 V92 V93 V94 V95 V96 V97 V98 V99 V100 V101 V102 V103 V104 V105 V106 V107 V108 V109 V110 V111 V112 V113 V114 V115 V116 V117 V118 V119 V120 V121 V122 V123 V124 V125 V126 V127 V128 V129 V130 V131 V132 V133 V134 V135 V136 V137 V138 V139 V140 V141 V142 V143 V144 V145 V146 V147 V148 V149 V150 V151 V152 V153 V154 V155 V156 V157 V158 V159 V160 V161 V162 V163 V164 V165 V166 V167 V168 V169 V170 V171 V172 V173 V174 V175 V176 V177 V178 V179 V180 V181 V182 V183 V184 V185 V186 V187 V188 V189 V190 V191 V192 V193 V194 V195 V196 V197 V198 V199 V200 V201 V202 V203 V204 V205 V206 V207 V208 V209 V210 V211 V212 V213 V214 V215 V216 V217 V218 V219 V220 V221 V222 V223 V224 V225 V226 V227 V228 V229 V230 V231 V232 V233 V234 V235 V236 V237 V238 V239 V240 V241 V242 V243 V244 V245 V246 V247 V248 V249 V250 V251 V252 V253 V254 V255
+];
 
-# Special register source: VCC (106)
-vop_src0: "VCC" is src0_is_vgpr=0 & src0_regidx=106 {
-    export VCC;
-}
+# ----------------------------------------------------------------------------
+# Memory offset display
+# ----------------------------------------------------------------------------
+# Rendered as a suffix rather than a comma-separated operand, and dropped when
+# zero, which is what llvm-objdump does.  Two constructors each rather than one
+# per value: the immediate itself is a `dec` token field.
 
-# Special register source: EXEC (126)
-vop_src0: "EXEC" is src0_is_vgpr=0 & src0_regidx=126 {
-    export EXEC;
-}
+ds_off:                          is ds_offlo=0 & ds_offhi=0 { }
+ds_off: " offset:"^ds_offset16 is ds_offhi!=0 & ds_offset16 { }
+ds_off: " offset:"^ds_offset16 is ds_offhi=0 & ds_offlo!=0 & ds_offset16 { }
 
-# Special register source: M0 (124)
-vop_src0: "M0" is src0_is_vgpr=0 & src0_regidx=124 {
-    export M0;
-}
+ds_off2: " offset0:"^ds_offset0^" offset1:"^ds_offset1 is ds_offset0 & ds_offset1 { }
 
-# Inline integer constants (128=0, 129=1, ..., 192=64)
-vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:4; }
-vop_src0: "1" is src0_is_vgpr=0 & src0_regidx=129 { export 1:4; }
-vop_src0: "2" is src0_is_vgpr=0 & src0_regidx=130 { export 2:4; }
-vop_src0: "3" is src0_is_vgpr=0 & src0_regidx=131 { export 3:4; }
-vop_src0: "4" is src0_is_vgpr=0 & src0_regidx=132 { export 4:4; }
-vop_src0: "5" is src0_is_vgpr=0 & src0_regidx=133 { export 5:4; }
-vop_src0: "6" is src0_is_vgpr=0 & src0_regidx=134 { export 6:4; }
-vop_src0: "7" is src0_is_vgpr=0 & src0_regidx=135 { export 7:4; }
-vop_src0: "8" is src0_is_vgpr=0 & src0_regidx=136 { export 8:4; }
-vop_src0: "9" is src0_is_vgpr=0 & src0_regidx=137 { export 9:4; }
-vop_src0: "10" is src0_is_vgpr=0 & src0_regidx=138 { export 10:4; }
-vop_src0: "11" is src0_is_vgpr=0 & src0_regidx=139 { export 11:4; }
-vop_src0: "12" is src0_is_vgpr=0 & src0_regidx=140 { export 12:4; }
-vop_src0: "13" is src0_is_vgpr=0 & src0_regidx=141 { export 13:4; }
-vop_src0: "14" is src0_is_vgpr=0 & src0_regidx=142 { export 14:4; }
-vop_src0: "15" is src0_is_vgpr=0 & src0_regidx=143 { export 15:4; }
-vop_src0: "16" is src0_is_vgpr=0 & src0_regidx=144 { export 16:4; }
-vop_src0: "17" is src0_is_vgpr=0 & src0_regidx=145 { export 17:4; }
-vop_src0: "18" is src0_is_vgpr=0 & src0_regidx=146 { export 18:4; }
-vop_src0: "19" is src0_is_vgpr=0 & src0_regidx=147 { export 19:4; }
-vop_src0: "20" is src0_is_vgpr=0 & src0_regidx=148 { export 20:4; }
-vop_src0: "21" is src0_is_vgpr=0 & src0_regidx=149 { export 21:4; }
-vop_src0: "22" is src0_is_vgpr=0 & src0_regidx=150 { export 22:4; }
-vop_src0: "23" is src0_is_vgpr=0 & src0_regidx=151 { export 23:4; }
-vop_src0: "24" is src0_is_vgpr=0 & src0_regidx=152 { export 24:4; }
-vop_src0: "25" is src0_is_vgpr=0 & src0_regidx=153 { export 25:4; }
-vop_src0: "26" is src0_is_vgpr=0 & src0_regidx=154 { export 26:4; }
-vop_src0: "27" is src0_is_vgpr=0 & src0_regidx=155 { export 27:4; }
-vop_src0: "28" is src0_is_vgpr=0 & src0_regidx=156 { export 28:4; }
-vop_src0: "29" is src0_is_vgpr=0 & src0_regidx=157 { export 29:4; }
-vop_src0: "30" is src0_is_vgpr=0 & src0_regidx=158 { export 30:4; }
-vop_src0: "31" is src0_is_vgpr=0 & src0_regidx=159 { export 31:4; }
-vop_src0: "32" is src0_is_vgpr=0 & src0_regidx=160 { export 32:4; }
-vop_src0: "33" is src0_is_vgpr=0 & src0_regidx=161 { export 33:4; }
-vop_src0: "34" is src0_is_vgpr=0 & src0_regidx=162 { export 34:4; }
-vop_src0: "35" is src0_is_vgpr=0 & src0_regidx=163 { export 35:4; }
-vop_src0: "36" is src0_is_vgpr=0 & src0_regidx=164 { export 36:4; }
-vop_src0: "37" is src0_is_vgpr=0 & src0_regidx=165 { export 37:4; }
-vop_src0: "38" is src0_is_vgpr=0 & src0_regidx=166 { export 38:4; }
-vop_src0: "39" is src0_is_vgpr=0 & src0_regidx=167 { export 39:4; }
-vop_src0: "40" is src0_is_vgpr=0 & src0_regidx=168 { export 40:4; }
-vop_src0: "41" is src0_is_vgpr=0 & src0_regidx=169 { export 41:4; }
-vop_src0: "42" is src0_is_vgpr=0 & src0_regidx=170 { export 42:4; }
-vop_src0: "43" is src0_is_vgpr=0 & src0_regidx=171 { export 43:4; }
-vop_src0: "44" is src0_is_vgpr=0 & src0_regidx=172 { export 44:4; }
-vop_src0: "45" is src0_is_vgpr=0 & src0_regidx=173 { export 45:4; }
-vop_src0: "46" is src0_is_vgpr=0 & src0_regidx=174 { export 46:4; }
-vop_src0: "47" is src0_is_vgpr=0 & src0_regidx=175 { export 47:4; }
-vop_src0: "48" is src0_is_vgpr=0 & src0_regidx=176 { export 48:4; }
-vop_src0: "49" is src0_is_vgpr=0 & src0_regidx=177 { export 49:4; }
-vop_src0: "50" is src0_is_vgpr=0 & src0_regidx=178 { export 50:4; }
-vop_src0: "51" is src0_is_vgpr=0 & src0_regidx=179 { export 51:4; }
-vop_src0: "52" is src0_is_vgpr=0 & src0_regidx=180 { export 52:4; }
-vop_src0: "53" is src0_is_vgpr=0 & src0_regidx=181 { export 53:4; }
-vop_src0: "54" is src0_is_vgpr=0 & src0_regidx=182 { export 54:4; }
-vop_src0: "55" is src0_is_vgpr=0 & src0_regidx=183 { export 55:4; }
-vop_src0: "56" is src0_is_vgpr=0 & src0_regidx=184 { export 56:4; }
-vop_src0: "57" is src0_is_vgpr=0 & src0_regidx=185 { export 57:4; }
-vop_src0: "58" is src0_is_vgpr=0 & src0_regidx=186 { export 58:4; }
-vop_src0: "59" is src0_is_vgpr=0 & src0_regidx=187 { export 59:4; }
-vop_src0: "60" is src0_is_vgpr=0 & src0_regidx=188 { export 60:4; }
-vop_src0: "61" is src0_is_vgpr=0 & src0_regidx=189 { export 61:4; }
-vop_src0: "62" is src0_is_vgpr=0 & src0_regidx=190 { export 62:4; }
-vop_src0: "63" is src0_is_vgpr=0 & src0_regidx=191 { export 63:4; }
-vop_src0: "64" is src0_is_vgpr=0 & src0_regidx=192 { export 64:4; }
-# Inline negative constants (193=-1, ..., 208=-16)
-vop_src0: "-1" is src0_is_vgpr=0 & src0_regidx=193 { export 0xFFFFFFFF:4; }
-vop_src0: "-2" is src0_is_vgpr=0 & src0_regidx=194 { export 0xFFFFFFFE:4; }
-vop_src0: "-3" is src0_is_vgpr=0 & src0_regidx=195 { export 0xFFFFFFFD:4; }
-vop_src0: "-4" is src0_is_vgpr=0 & src0_regidx=196 { export 0xFFFFFFFC:4; }
-vop_src0: "-5" is src0_is_vgpr=0 & src0_regidx=197 { export 0xFFFFFFFB:4; }
-vop_src0: "-6" is src0_is_vgpr=0 & src0_regidx=198 { export 0xFFFFFFFA:4; }
-vop_src0: "-7" is src0_is_vgpr=0 & src0_regidx=199 { export 0xFFFFFFF9:4; }
-vop_src0: "-8" is src0_is_vgpr=0 & src0_regidx=200 { export 0xFFFFFFF8:4; }
-vop_src0: "-9" is src0_is_vgpr=0 & src0_regidx=201 { export 0xFFFFFFF7:4; }
-vop_src0: "-10" is src0_is_vgpr=0 & src0_regidx=202 { export 0xFFFFFFF6:4; }
-vop_src0: "-11" is src0_is_vgpr=0 & src0_regidx=203 { export 0xFFFFFFF5:4; }
-vop_src0: "-12" is src0_is_vgpr=0 & src0_regidx=204 { export 0xFFFFFFF4:4; }
-vop_src0: "-13" is src0_is_vgpr=0 & src0_regidx=205 { export 0xFFFFFFF3:4; }
-vop_src0: "-14" is src0_is_vgpr=0 & src0_regidx=206 { export 0xFFFFFFF2:4; }
-vop_src0: "-15" is src0_is_vgpr=0 & src0_regidx=207 { export 0xFFFFFFF1:4; }
-vop_src0: "-16" is src0_is_vgpr=0 & src0_regidx=208 { export 0xFFFFFFF0:4; }
-
-# SGPR source (bit 8 = 0, general): reads from the scalar register file
-vop_src0: src0_regidx is src0_is_vgpr=0 & src0_regidx {
-    local regoff:4 = 0x400 + src0_regidx * 4;
-    export *[register]:4 regoff;
-}
-
-# VOP3 source sub-tables (in extension token)
-# 9-bit src encoding: 0-105=SGPR, 106=VCC, 124=M0, 126=EXEC,
-# 128=const_0, 129-192=int_const(1..64), 193-208=int_const(-1..-16),
-# 240-247=float_const, 255=literal, 256-511=VGPR
-
-# src0 in VOP3 second dword (bits 8:0)
-vop3_src0: vop3_s0_idx is vop3_s0_hi=1 & vop3_s0_idx {
-    local regoff:4 = vop3_s0_idx * 4;
-    export *[register]:4 regoff;
-}
-# Inline integer constants (128=0, 129=1, ..., 192=64)
-vop3_src0: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:4; }
-vop3_src0: "1" is vop3_s0_hi=0 & vop3_s0_idx=129 { export 1:4; }
-vop3_src0: "2" is vop3_s0_hi=0 & vop3_s0_idx=130 { export 2:4; }
-vop3_src0: "3" is vop3_s0_hi=0 & vop3_s0_idx=131 { export 3:4; }
-vop3_src0: "4" is vop3_s0_hi=0 & vop3_s0_idx=132 { export 4:4; }
-vop3_src0: "5" is vop3_s0_hi=0 & vop3_s0_idx=133 { export 5:4; }
-vop3_src0: "6" is vop3_s0_hi=0 & vop3_s0_idx=134 { export 6:4; }
-vop3_src0: "7" is vop3_s0_hi=0 & vop3_s0_idx=135 { export 7:4; }
-vop3_src0: "8" is vop3_s0_hi=0 & vop3_s0_idx=136 { export 8:4; }
-vop3_src0: "9" is vop3_s0_hi=0 & vop3_s0_idx=137 { export 9:4; }
-vop3_src0: "10" is vop3_s0_hi=0 & vop3_s0_idx=138 { export 10:4; }
-vop3_src0: "11" is vop3_s0_hi=0 & vop3_s0_idx=139 { export 11:4; }
-vop3_src0: "12" is vop3_s0_hi=0 & vop3_s0_idx=140 { export 12:4; }
-vop3_src0: "13" is vop3_s0_hi=0 & vop3_s0_idx=141 { export 13:4; }
-vop3_src0: "14" is vop3_s0_hi=0 & vop3_s0_idx=142 { export 14:4; }
-vop3_src0: "15" is vop3_s0_hi=0 & vop3_s0_idx=143 { export 15:4; }
-vop3_src0: "16" is vop3_s0_hi=0 & vop3_s0_idx=144 { export 16:4; }
-vop3_src0: "17" is vop3_s0_hi=0 & vop3_s0_idx=145 { export 17:4; }
-vop3_src0: "18" is vop3_s0_hi=0 & vop3_s0_idx=146 { export 18:4; }
-vop3_src0: "19" is vop3_s0_hi=0 & vop3_s0_idx=147 { export 19:4; }
-vop3_src0: "20" is vop3_s0_hi=0 & vop3_s0_idx=148 { export 20:4; }
-vop3_src0: "21" is vop3_s0_hi=0 & vop3_s0_idx=149 { export 21:4; }
-vop3_src0: "22" is vop3_s0_hi=0 & vop3_s0_idx=150 { export 22:4; }
-vop3_src0: "23" is vop3_s0_hi=0 & vop3_s0_idx=151 { export 23:4; }
-vop3_src0: "24" is vop3_s0_hi=0 & vop3_s0_idx=152 { export 24:4; }
-vop3_src0: "25" is vop3_s0_hi=0 & vop3_s0_idx=153 { export 25:4; }
-vop3_src0: "26" is vop3_s0_hi=0 & vop3_s0_idx=154 { export 26:4; }
-vop3_src0: "27" is vop3_s0_hi=0 & vop3_s0_idx=155 { export 27:4; }
-vop3_src0: "28" is vop3_s0_hi=0 & vop3_s0_idx=156 { export 28:4; }
-vop3_src0: "29" is vop3_s0_hi=0 & vop3_s0_idx=157 { export 29:4; }
-vop3_src0: "30" is vop3_s0_hi=0 & vop3_s0_idx=158 { export 30:4; }
-vop3_src0: "31" is vop3_s0_hi=0 & vop3_s0_idx=159 { export 31:4; }
-vop3_src0: "32" is vop3_s0_hi=0 & vop3_s0_idx=160 { export 32:4; }
-vop3_src0: "33" is vop3_s0_hi=0 & vop3_s0_idx=161 { export 33:4; }
-vop3_src0: "34" is vop3_s0_hi=0 & vop3_s0_idx=162 { export 34:4; }
-vop3_src0: "35" is vop3_s0_hi=0 & vop3_s0_idx=163 { export 35:4; }
-vop3_src0: "36" is vop3_s0_hi=0 & vop3_s0_idx=164 { export 36:4; }
-vop3_src0: "37" is vop3_s0_hi=0 & vop3_s0_idx=165 { export 37:4; }
-vop3_src0: "38" is vop3_s0_hi=0 & vop3_s0_idx=166 { export 38:4; }
-vop3_src0: "39" is vop3_s0_hi=0 & vop3_s0_idx=167 { export 39:4; }
-vop3_src0: "40" is vop3_s0_hi=0 & vop3_s0_idx=168 { export 40:4; }
-vop3_src0: "41" is vop3_s0_hi=0 & vop3_s0_idx=169 { export 41:4; }
-vop3_src0: "42" is vop3_s0_hi=0 & vop3_s0_idx=170 { export 42:4; }
-vop3_src0: "43" is vop3_s0_hi=0 & vop3_s0_idx=171 { export 43:4; }
-vop3_src0: "44" is vop3_s0_hi=0 & vop3_s0_idx=172 { export 44:4; }
-vop3_src0: "45" is vop3_s0_hi=0 & vop3_s0_idx=173 { export 45:4; }
-vop3_src0: "46" is vop3_s0_hi=0 & vop3_s0_idx=174 { export 46:4; }
-vop3_src0: "47" is vop3_s0_hi=0 & vop3_s0_idx=175 { export 47:4; }
-vop3_src0: "48" is vop3_s0_hi=0 & vop3_s0_idx=176 { export 48:4; }
-vop3_src0: "49" is vop3_s0_hi=0 & vop3_s0_idx=177 { export 49:4; }
-vop3_src0: "50" is vop3_s0_hi=0 & vop3_s0_idx=178 { export 50:4; }
-vop3_src0: "51" is vop3_s0_hi=0 & vop3_s0_idx=179 { export 51:4; }
-vop3_src0: "52" is vop3_s0_hi=0 & vop3_s0_idx=180 { export 52:4; }
-vop3_src0: "53" is vop3_s0_hi=0 & vop3_s0_idx=181 { export 53:4; }
-vop3_src0: "54" is vop3_s0_hi=0 & vop3_s0_idx=182 { export 54:4; }
-vop3_src0: "55" is vop3_s0_hi=0 & vop3_s0_idx=183 { export 55:4; }
-vop3_src0: "56" is vop3_s0_hi=0 & vop3_s0_idx=184 { export 56:4; }
-vop3_src0: "57" is vop3_s0_hi=0 & vop3_s0_idx=185 { export 57:4; }
-vop3_src0: "58" is vop3_s0_hi=0 & vop3_s0_idx=186 { export 58:4; }
-vop3_src0: "59" is vop3_s0_hi=0 & vop3_s0_idx=187 { export 59:4; }
-vop3_src0: "60" is vop3_s0_hi=0 & vop3_s0_idx=188 { export 60:4; }
-vop3_src0: "61" is vop3_s0_hi=0 & vop3_s0_idx=189 { export 61:4; }
-vop3_src0: "62" is vop3_s0_hi=0 & vop3_s0_idx=190 { export 62:4; }
-vop3_src0: "63" is vop3_s0_hi=0 & vop3_s0_idx=191 { export 63:4; }
-vop3_src0: "64" is vop3_s0_hi=0 & vop3_s0_idx=192 { export 64:4; }
-# Inline negative constants (193=-1, 194=-2, ..., 208=-16)
-vop3_src0: "-1" is vop3_s0_hi=0 & vop3_s0_idx=193 { export 0xFFFFFFFF:4; }
-vop3_src0: "-2" is vop3_s0_hi=0 & vop3_s0_idx=194 { export 0xFFFFFFFE:4; }
-vop3_src0: "-3" is vop3_s0_hi=0 & vop3_s0_idx=195 { export 0xFFFFFFFD:4; }
-vop3_src0: "-4" is vop3_s0_hi=0 & vop3_s0_idx=196 { export 0xFFFFFFFC:4; }
-vop3_src0: "-5" is vop3_s0_hi=0 & vop3_s0_idx=197 { export 0xFFFFFFFB:4; }
-vop3_src0: "-6" is vop3_s0_hi=0 & vop3_s0_idx=198 { export 0xFFFFFFFA:4; }
-vop3_src0: "-7" is vop3_s0_hi=0 & vop3_s0_idx=199 { export 0xFFFFFFF9:4; }
-vop3_src0: "-8" is vop3_s0_hi=0 & vop3_s0_idx=200 { export 0xFFFFFFF8:4; }
-vop3_src0: "-9" is vop3_s0_hi=0 & vop3_s0_idx=201 { export 0xFFFFFFF7:4; }
-vop3_src0: "-10" is vop3_s0_hi=0 & vop3_s0_idx=202 { export 0xFFFFFFF6:4; }
-vop3_src0: "-11" is vop3_s0_hi=0 & vop3_s0_idx=203 { export 0xFFFFFFF5:4; }
-vop3_src0: "-12" is vop3_s0_hi=0 & vop3_s0_idx=204 { export 0xFFFFFFF4:4; }
-vop3_src0: "-13" is vop3_s0_hi=0 & vop3_s0_idx=205 { export 0xFFFFFFF3:4; }
-vop3_src0: "-14" is vop3_s0_hi=0 & vop3_s0_idx=206 { export 0xFFFFFFF2:4; }
-vop3_src0: "-15" is vop3_s0_hi=0 & vop3_s0_idx=207 { export 0xFFFFFFF1:4; }
-vop3_src0: "-16" is vop3_s0_hi=0 & vop3_s0_idx=208 { export 0xFFFFFFF0:4; }
-# Special registers
-vop3_src0: "VCC" is vop3_s0_hi=0 & vop3_s0_idx=106 { export VCC; }
-vop3_src0: "EXEC" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC; }
-vop3_src0: "M0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export M0; }
-# SGPR source (default, must be last)
-vop3_src0: vop3_s0_idx is vop3_s0_hi=0 & vop3_s0_idx {
-    local regoff:4 = 0x400 + vop3_s0_idx * 4;
-    export *[register]:4 regoff;
-}
-
-# src1 in VOP3 second dword (bits 17:9)
-vop3_src1: vop3_s1_idx is vop3_s1_hi=1 & vop3_s1_idx {
-    local regoff:4 = vop3_s1_idx * 4;
-    export *[register]:4 regoff;
-}
-vop3_src1: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:4; }
-vop3_src1: "1" is vop3_s1_hi=0 & vop3_s1_idx=129 { export 1:4; }
-vop3_src1: "2" is vop3_s1_hi=0 & vop3_s1_idx=130 { export 2:4; }
-vop3_src1: "3" is vop3_s1_hi=0 & vop3_s1_idx=131 { export 3:4; }
-vop3_src1: "4" is vop3_s1_hi=0 & vop3_s1_idx=132 { export 4:4; }
-vop3_src1: "5" is vop3_s1_hi=0 & vop3_s1_idx=133 { export 5:4; }
-vop3_src1: "6" is vop3_s1_hi=0 & vop3_s1_idx=134 { export 6:4; }
-vop3_src1: "7" is vop3_s1_hi=0 & vop3_s1_idx=135 { export 7:4; }
-vop3_src1: "8" is vop3_s1_hi=0 & vop3_s1_idx=136 { export 8:4; }
-vop3_src1: "9" is vop3_s1_hi=0 & vop3_s1_idx=137 { export 9:4; }
-vop3_src1: "10" is vop3_s1_hi=0 & vop3_s1_idx=138 { export 10:4; }
-vop3_src1: "11" is vop3_s1_hi=0 & vop3_s1_idx=139 { export 11:4; }
-vop3_src1: "12" is vop3_s1_hi=0 & vop3_s1_idx=140 { export 12:4; }
-vop3_src1: "13" is vop3_s1_hi=0 & vop3_s1_idx=141 { export 13:4; }
-vop3_src1: "14" is vop3_s1_hi=0 & vop3_s1_idx=142 { export 14:4; }
-vop3_src1: "15" is vop3_s1_hi=0 & vop3_s1_idx=143 { export 15:4; }
-vop3_src1: "16" is vop3_s1_hi=0 & vop3_s1_idx=144 { export 16:4; }
-vop3_src1: "17" is vop3_s1_hi=0 & vop3_s1_idx=145 { export 17:4; }
-vop3_src1: "18" is vop3_s1_hi=0 & vop3_s1_idx=146 { export 18:4; }
-vop3_src1: "19" is vop3_s1_hi=0 & vop3_s1_idx=147 { export 19:4; }
-vop3_src1: "20" is vop3_s1_hi=0 & vop3_s1_idx=148 { export 20:4; }
-vop3_src1: "21" is vop3_s1_hi=0 & vop3_s1_idx=149 { export 21:4; }
-vop3_src1: "22" is vop3_s1_hi=0 & vop3_s1_idx=150 { export 22:4; }
-vop3_src1: "23" is vop3_s1_hi=0 & vop3_s1_idx=151 { export 23:4; }
-vop3_src1: "24" is vop3_s1_hi=0 & vop3_s1_idx=152 { export 24:4; }
-vop3_src1: "25" is vop3_s1_hi=0 & vop3_s1_idx=153 { export 25:4; }
-vop3_src1: "26" is vop3_s1_hi=0 & vop3_s1_idx=154 { export 26:4; }
-vop3_src1: "27" is vop3_s1_hi=0 & vop3_s1_idx=155 { export 27:4; }
-vop3_src1: "28" is vop3_s1_hi=0 & vop3_s1_idx=156 { export 28:4; }
-vop3_src1: "29" is vop3_s1_hi=0 & vop3_s1_idx=157 { export 29:4; }
-vop3_src1: "30" is vop3_s1_hi=0 & vop3_s1_idx=158 { export 30:4; }
-vop3_src1: "31" is vop3_s1_hi=0 & vop3_s1_idx=159 { export 31:4; }
-vop3_src1: "32" is vop3_s1_hi=0 & vop3_s1_idx=160 { export 32:4; }
-vop3_src1: "33" is vop3_s1_hi=0 & vop3_s1_idx=161 { export 33:4; }
-vop3_src1: "34" is vop3_s1_hi=0 & vop3_s1_idx=162 { export 34:4; }
-vop3_src1: "35" is vop3_s1_hi=0 & vop3_s1_idx=163 { export 35:4; }
-vop3_src1: "36" is vop3_s1_hi=0 & vop3_s1_idx=164 { export 36:4; }
-vop3_src1: "37" is vop3_s1_hi=0 & vop3_s1_idx=165 { export 37:4; }
-vop3_src1: "38" is vop3_s1_hi=0 & vop3_s1_idx=166 { export 38:4; }
-vop3_src1: "39" is vop3_s1_hi=0 & vop3_s1_idx=167 { export 39:4; }
-vop3_src1: "40" is vop3_s1_hi=0 & vop3_s1_idx=168 { export 40:4; }
-vop3_src1: "41" is vop3_s1_hi=0 & vop3_s1_idx=169 { export 41:4; }
-vop3_src1: "42" is vop3_s1_hi=0 & vop3_s1_idx=170 { export 42:4; }
-vop3_src1: "43" is vop3_s1_hi=0 & vop3_s1_idx=171 { export 43:4; }
-vop3_src1: "44" is vop3_s1_hi=0 & vop3_s1_idx=172 { export 44:4; }
-vop3_src1: "45" is vop3_s1_hi=0 & vop3_s1_idx=173 { export 45:4; }
-vop3_src1: "46" is vop3_s1_hi=0 & vop3_s1_idx=174 { export 46:4; }
-vop3_src1: "47" is vop3_s1_hi=0 & vop3_s1_idx=175 { export 47:4; }
-vop3_src1: "48" is vop3_s1_hi=0 & vop3_s1_idx=176 { export 48:4; }
-vop3_src1: "49" is vop3_s1_hi=0 & vop3_s1_idx=177 { export 49:4; }
-vop3_src1: "50" is vop3_s1_hi=0 & vop3_s1_idx=178 { export 50:4; }
-vop3_src1: "51" is vop3_s1_hi=0 & vop3_s1_idx=179 { export 51:4; }
-vop3_src1: "52" is vop3_s1_hi=0 & vop3_s1_idx=180 { export 52:4; }
-vop3_src1: "53" is vop3_s1_hi=0 & vop3_s1_idx=181 { export 53:4; }
-vop3_src1: "54" is vop3_s1_hi=0 & vop3_s1_idx=182 { export 54:4; }
-vop3_src1: "55" is vop3_s1_hi=0 & vop3_s1_idx=183 { export 55:4; }
-vop3_src1: "56" is vop3_s1_hi=0 & vop3_s1_idx=184 { export 56:4; }
-vop3_src1: "57" is vop3_s1_hi=0 & vop3_s1_idx=185 { export 57:4; }
-vop3_src1: "58" is vop3_s1_hi=0 & vop3_s1_idx=186 { export 58:4; }
-vop3_src1: "59" is vop3_s1_hi=0 & vop3_s1_idx=187 { export 59:4; }
-vop3_src1: "60" is vop3_s1_hi=0 & vop3_s1_idx=188 { export 60:4; }
-vop3_src1: "61" is vop3_s1_hi=0 & vop3_s1_idx=189 { export 61:4; }
-vop3_src1: "62" is vop3_s1_hi=0 & vop3_s1_idx=190 { export 62:4; }
-vop3_src1: "63" is vop3_s1_hi=0 & vop3_s1_idx=191 { export 63:4; }
-vop3_src1: "64" is vop3_s1_hi=0 & vop3_s1_idx=192 { export 64:4; }
-vop3_src1: "-1" is vop3_s1_hi=0 & vop3_s1_idx=193 { export 0xFFFFFFFF:4; }
-vop3_src1: "-2" is vop3_s1_hi=0 & vop3_s1_idx=194 { export 0xFFFFFFFE:4; }
-vop3_src1: "-3" is vop3_s1_hi=0 & vop3_s1_idx=195 { export 0xFFFFFFFD:4; }
-vop3_src1: "-4" is vop3_s1_hi=0 & vop3_s1_idx=196 { export 0xFFFFFFFC:4; }
-vop3_src1: "-5" is vop3_s1_hi=0 & vop3_s1_idx=197 { export 0xFFFFFFFB:4; }
-vop3_src1: "-6" is vop3_s1_hi=0 & vop3_s1_idx=198 { export 0xFFFFFFFA:4; }
-vop3_src1: "-7" is vop3_s1_hi=0 & vop3_s1_idx=199 { export 0xFFFFFFF9:4; }
-vop3_src1: "-8" is vop3_s1_hi=0 & vop3_s1_idx=200 { export 0xFFFFFFF8:4; }
-vop3_src1: "-9" is vop3_s1_hi=0 & vop3_s1_idx=201 { export 0xFFFFFFF7:4; }
-vop3_src1: "-10" is vop3_s1_hi=0 & vop3_s1_idx=202 { export 0xFFFFFFF6:4; }
-vop3_src1: "-11" is vop3_s1_hi=0 & vop3_s1_idx=203 { export 0xFFFFFFF5:4; }
-vop3_src1: "-12" is vop3_s1_hi=0 & vop3_s1_idx=204 { export 0xFFFFFFF4:4; }
-vop3_src1: "-13" is vop3_s1_hi=0 & vop3_s1_idx=205 { export 0xFFFFFFF3:4; }
-vop3_src1: "-14" is vop3_s1_hi=0 & vop3_s1_idx=206 { export 0xFFFFFFF2:4; }
-vop3_src1: "-15" is vop3_s1_hi=0 & vop3_s1_idx=207 { export 0xFFFFFFF1:4; }
-vop3_src1: "-16" is vop3_s1_hi=0 & vop3_s1_idx=208 { export 0xFFFFFFF0:4; }
-vop3_src1: "VCC" is vop3_s1_hi=0 & vop3_s1_idx=106 { export VCC; }
-vop3_src1: "EXEC" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC; }
-vop3_src1: "M0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export M0; }
-vop3_src1: vop3_s1_idx is vop3_s1_hi=0 & vop3_s1_idx {
-    local regoff:4 = 0x400 + vop3_s1_idx * 4;
-    export *[register]:4 regoff;
-}
-
-# src2 in VOP3 second dword (bits 26:18)
-vop3_src2: vop3_s2_idx is vop3_s2_hi=1 & vop3_s2_idx {
-    local regoff:4 = vop3_s2_idx * 4;
-    export *[register]:4 regoff;
-}
-vop3_src2: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:4; }
-vop3_src2: "1" is vop3_s2_hi=0 & vop3_s2_idx=129 { export 1:4; }
-vop3_src2: "2" is vop3_s2_hi=0 & vop3_s2_idx=130 { export 2:4; }
-vop3_src2: "3" is vop3_s2_hi=0 & vop3_s2_idx=131 { export 3:4; }
-vop3_src2: "4" is vop3_s2_hi=0 & vop3_s2_idx=132 { export 4:4; }
-vop3_src2: "5" is vop3_s2_hi=0 & vop3_s2_idx=133 { export 5:4; }
-vop3_src2: "6" is vop3_s2_hi=0 & vop3_s2_idx=134 { export 6:4; }
-vop3_src2: "7" is vop3_s2_hi=0 & vop3_s2_idx=135 { export 7:4; }
-vop3_src2: "8" is vop3_s2_hi=0 & vop3_s2_idx=136 { export 8:4; }
-vop3_src2: "9" is vop3_s2_hi=0 & vop3_s2_idx=137 { export 9:4; }
-vop3_src2: "10" is vop3_s2_hi=0 & vop3_s2_idx=138 { export 10:4; }
-vop3_src2: "11" is vop3_s2_hi=0 & vop3_s2_idx=139 { export 11:4; }
-vop3_src2: "12" is vop3_s2_hi=0 & vop3_s2_idx=140 { export 12:4; }
-vop3_src2: "13" is vop3_s2_hi=0 & vop3_s2_idx=141 { export 13:4; }
-vop3_src2: "14" is vop3_s2_hi=0 & vop3_s2_idx=142 { export 14:4; }
-vop3_src2: "15" is vop3_s2_hi=0 & vop3_s2_idx=143 { export 15:4; }
-vop3_src2: "16" is vop3_s2_hi=0 & vop3_s2_idx=144 { export 16:4; }
-vop3_src2: "17" is vop3_s2_hi=0 & vop3_s2_idx=145 { export 17:4; }
-vop3_src2: "18" is vop3_s2_hi=0 & vop3_s2_idx=146 { export 18:4; }
-vop3_src2: "19" is vop3_s2_hi=0 & vop3_s2_idx=147 { export 19:4; }
-vop3_src2: "20" is vop3_s2_hi=0 & vop3_s2_idx=148 { export 20:4; }
-vop3_src2: "21" is vop3_s2_hi=0 & vop3_s2_idx=149 { export 21:4; }
-vop3_src2: "22" is vop3_s2_hi=0 & vop3_s2_idx=150 { export 22:4; }
-vop3_src2: "23" is vop3_s2_hi=0 & vop3_s2_idx=151 { export 23:4; }
-vop3_src2: "24" is vop3_s2_hi=0 & vop3_s2_idx=152 { export 24:4; }
-vop3_src2: "25" is vop3_s2_hi=0 & vop3_s2_idx=153 { export 25:4; }
-vop3_src2: "26" is vop3_s2_hi=0 & vop3_s2_idx=154 { export 26:4; }
-vop3_src2: "27" is vop3_s2_hi=0 & vop3_s2_idx=155 { export 27:4; }
-vop3_src2: "28" is vop3_s2_hi=0 & vop3_s2_idx=156 { export 28:4; }
-vop3_src2: "29" is vop3_s2_hi=0 & vop3_s2_idx=157 { export 29:4; }
-vop3_src2: "30" is vop3_s2_hi=0 & vop3_s2_idx=158 { export 30:4; }
-vop3_src2: "31" is vop3_s2_hi=0 & vop3_s2_idx=159 { export 31:4; }
-vop3_src2: "32" is vop3_s2_hi=0 & vop3_s2_idx=160 { export 32:4; }
-vop3_src2: "33" is vop3_s2_hi=0 & vop3_s2_idx=161 { export 33:4; }
-vop3_src2: "34" is vop3_s2_hi=0 & vop3_s2_idx=162 { export 34:4; }
-vop3_src2: "35" is vop3_s2_hi=0 & vop3_s2_idx=163 { export 35:4; }
-vop3_src2: "36" is vop3_s2_hi=0 & vop3_s2_idx=164 { export 36:4; }
-vop3_src2: "37" is vop3_s2_hi=0 & vop3_s2_idx=165 { export 37:4; }
-vop3_src2: "38" is vop3_s2_hi=0 & vop3_s2_idx=166 { export 38:4; }
-vop3_src2: "39" is vop3_s2_hi=0 & vop3_s2_idx=167 { export 39:4; }
-vop3_src2: "40" is vop3_s2_hi=0 & vop3_s2_idx=168 { export 40:4; }
-vop3_src2: "41" is vop3_s2_hi=0 & vop3_s2_idx=169 { export 41:4; }
-vop3_src2: "42" is vop3_s2_hi=0 & vop3_s2_idx=170 { export 42:4; }
-vop3_src2: "43" is vop3_s2_hi=0 & vop3_s2_idx=171 { export 43:4; }
-vop3_src2: "44" is vop3_s2_hi=0 & vop3_s2_idx=172 { export 44:4; }
-vop3_src2: "45" is vop3_s2_hi=0 & vop3_s2_idx=173 { export 45:4; }
-vop3_src2: "46" is vop3_s2_hi=0 & vop3_s2_idx=174 { export 46:4; }
-vop3_src2: "47" is vop3_s2_hi=0 & vop3_s2_idx=175 { export 47:4; }
-vop3_src2: "48" is vop3_s2_hi=0 & vop3_s2_idx=176 { export 48:4; }
-vop3_src2: "49" is vop3_s2_hi=0 & vop3_s2_idx=177 { export 49:4; }
-vop3_src2: "50" is vop3_s2_hi=0 & vop3_s2_idx=178 { export 50:4; }
-vop3_src2: "51" is vop3_s2_hi=0 & vop3_s2_idx=179 { export 51:4; }
-vop3_src2: "52" is vop3_s2_hi=0 & vop3_s2_idx=180 { export 52:4; }
-vop3_src2: "53" is vop3_s2_hi=0 & vop3_s2_idx=181 { export 53:4; }
-vop3_src2: "54" is vop3_s2_hi=0 & vop3_s2_idx=182 { export 54:4; }
-vop3_src2: "55" is vop3_s2_hi=0 & vop3_s2_idx=183 { export 55:4; }
-vop3_src2: "56" is vop3_s2_hi=0 & vop3_s2_idx=184 { export 56:4; }
-vop3_src2: "57" is vop3_s2_hi=0 & vop3_s2_idx=185 { export 57:4; }
-vop3_src2: "58" is vop3_s2_hi=0 & vop3_s2_idx=186 { export 58:4; }
-vop3_src2: "59" is vop3_s2_hi=0 & vop3_s2_idx=187 { export 59:4; }
-vop3_src2: "60" is vop3_s2_hi=0 & vop3_s2_idx=188 { export 60:4; }
-vop3_src2: "61" is vop3_s2_hi=0 & vop3_s2_idx=189 { export 61:4; }
-vop3_src2: "62" is vop3_s2_hi=0 & vop3_s2_idx=190 { export 62:4; }
-vop3_src2: "63" is vop3_s2_hi=0 & vop3_s2_idx=191 { export 63:4; }
-vop3_src2: "64" is vop3_s2_hi=0 & vop3_s2_idx=192 { export 64:4; }
-vop3_src2: "-1" is vop3_s2_hi=0 & vop3_s2_idx=193 { export 0xFFFFFFFF:4; }
-vop3_src2: "-2" is vop3_s2_hi=0 & vop3_s2_idx=194 { export 0xFFFFFFFE:4; }
-vop3_src2: "-3" is vop3_s2_hi=0 & vop3_s2_idx=195 { export 0xFFFFFFFD:4; }
-vop3_src2: "-4" is vop3_s2_hi=0 & vop3_s2_idx=196 { export 0xFFFFFFFC:4; }
-vop3_src2: "-5" is vop3_s2_hi=0 & vop3_s2_idx=197 { export 0xFFFFFFFB:4; }
-vop3_src2: "-6" is vop3_s2_hi=0 & vop3_s2_idx=198 { export 0xFFFFFFFA:4; }
-vop3_src2: "-7" is vop3_s2_hi=0 & vop3_s2_idx=199 { export 0xFFFFFFF9:4; }
-vop3_src2: "-8" is vop3_s2_hi=0 & vop3_s2_idx=200 { export 0xFFFFFFF8:4; }
-vop3_src2: "-9" is vop3_s2_hi=0 & vop3_s2_idx=201 { export 0xFFFFFFF7:4; }
-vop3_src2: "-10" is vop3_s2_hi=0 & vop3_s2_idx=202 { export 0xFFFFFFF6:4; }
-vop3_src2: "-11" is vop3_s2_hi=0 & vop3_s2_idx=203 { export 0xFFFFFFF5:4; }
-vop3_src2: "-12" is vop3_s2_hi=0 & vop3_s2_idx=204 { export 0xFFFFFFF4:4; }
-vop3_src2: "-13" is vop3_s2_hi=0 & vop3_s2_idx=205 { export 0xFFFFFFF3:4; }
-vop3_src2: "-14" is vop3_s2_hi=0 & vop3_s2_idx=206 { export 0xFFFFFFF2:4; }
-vop3_src2: "-15" is vop3_s2_hi=0 & vop3_s2_idx=207 { export 0xFFFFFFF1:4; }
-vop3_src2: "-16" is vop3_s2_hi=0 & vop3_s2_idx=208 { export 0xFFFFFFF0:4; }
-vop3_src2: "VCC" is vop3_s2_hi=0 & vop3_s2_idx=106 { export VCC; }
-vop3_src2: "EXEC" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC; }
-vop3_src2: "M0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export M0; }
-vop3_src2: vop3_s2_idx is vop3_s2_hi=0 & vop3_s2_idx {
-    local regoff:4 = 0x400 + vop3_s2_idx * 4;
-    export *[register]:4 regoff;
-}
+flat_off:                          is flat_offlo=0 & flat_offhi=0 { }
+flat_off: " offset:"^flat_offset_d is flat_offhi!=0 & flat_offset_d { }
+flat_off: " offset:"^flat_offset_d is flat_offhi=0 & flat_offlo!=0 & flat_offset_d { }
 
 # ----------------------------------------------------------------------------
 # User-defined P-code Operations
@@ -939,3 +500,6 @@ define pcodeop Rfe;
 define pcodeop DelayAlu;
 define pcodeop CodeEnd;
 define pcodeop Clause;
+define pcodeop AccVgprRead;
+define pcodeop AccVgprWrite;
+define pcodeop PackedMath;

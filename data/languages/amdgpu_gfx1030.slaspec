@@ -12,6 +12,8 @@
 # ============================================================================
 
 @include "amdgpu_base.sinc"
+@include "amdgpu_operands_gfx10.sinc"
+@include "amdgpu_names.sinc"
 @include "amdgpu_gfx10_sop.sinc"
 @include "amdgpu_gfx10_vop.sinc"
 @include "amdgpu_gfx10_memory.sinc"

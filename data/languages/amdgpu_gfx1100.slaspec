@@ -4,6 +4,8 @@
 # ============================================================================
 
 @include "amdgpu_base.sinc"
+@include "amdgpu_operands_gfx11.sinc"
+@include "amdgpu_names.sinc"
 @include "amdgpu_sop.sinc"
 @include "amdgpu_vop.sinc"
 @include "amdgpu_memory.sinc"

@@ -13,6 +13,8 @@
 # ============================================================================
 
 @include "amdgpu_base.sinc"
+@include "amdgpu_operands_gfx7.sinc"
+@include "amdgpu_names.sinc"
 @include "amdgpu_gfx7_sop.sinc"
 @include "amdgpu_gfx7_vop.sinc"
 @include "amdgpu_gfx7_memory.sinc"

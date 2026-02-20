@@ -6,9 +6,9 @@
   <context_data>
     <tracked_set space="global">
       <set name="contextreg" val="0"/>
-      <set name="EXEC" val="0xFFFFFFFF"/>
+      <set name="EXEC_LO" val="0xFFFFFFFF"/>
       <set name="EXEC_HI" val="0xFFFFFFFF"/>
-      <set name="VCC" val="0"/>
+      <set name="VCC_LO" val="0"/>
     </tracked_set>
   </context_data>
 
@@ -19,9 +19,9 @@
     <register name="blockIdx_x" group="Special"/>
     <register name="blockIdx_y" group="Special"/>
     <register name="blockIdx_z" group="Special"/>
-    <register name="EXEC" group="Special"/>
+    <register name="EXEC_LO" group="Special"/>
     <register name="EXEC_HI" group="Special"/>
-    <register name="VCC" group="Special"/>
+    <register name="VCC_LO" group="Special"/>
     <register name="VCC_HI" group="Special"/>
     <register name="SCC" group="Special"/>
   </register_data>
