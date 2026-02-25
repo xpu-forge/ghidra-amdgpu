@@ -21,16 +21,23 @@
 #   0x3D = s_barrier (61)
 # ============================================================================
 
-:S_NOP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x00 & sopp_simm16 & sopp_simm16u {
+:S_NOP sopp_simm16d is sopp_enc=0b101111111 & sopp_op=0x00 & sopp_simm16d {
 }
 
 :S_CLAUSE sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x05 & sopp_simm16 & sopp_simm16u {
 }
 
-:S_DELAY_ALU sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x07 & sopp_simm16 & sopp_simm16u {
+:S_DELAY_ALU delay_alu is sopp_enc=0b101111111 & sopp_op=0x07 & delay_alu {
 }
 
-:S_WAITCNT sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x09 & sopp_simm16 & sopp_simm16u {
+# s_waitcnt: llvm renders the three counters symbolically and omits any
+# counter already at its maximum, except when all three are, which it
+# spells out in full.  Both forms below; the all-maximum pattern is a
+# strict subset of the general one, so the two stay distinguishable.
+:S_WAITCNT "vmcnt(63) expcnt(7) lgkmcnt(63)" is sopp_enc=0b101111111 & sopp_op=0x09 & wc11_vm=63 & wc11_exp=7 & wc11_lgkm=63 {
+}
+
+:S_WAITCNT waitcnt_vm^waitcnt_exp^waitcnt_lgkm is sopp_enc=0b101111111 & sopp_op=0x09 & waitcnt_vm & waitcnt_exp & waitcnt_lgkm {
 }
 
 :S_CODE_END is sopp_enc=0b101111111 & sopp_op=0x1F & sopp_simm16 {
@@ -54,11 +61,11 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
 }
 
 :S_CBRANCH_VCCZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x23 & sopp_branch_target {
-    if (VCC == 0) goto sopp_branch_target;
+    if (VCC_LO == 0) goto sopp_branch_target;
 }
 
 :S_CBRANCH_VCCNZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x24 & sopp_branch_target {
-    if (VCC != 0) goto sopp_branch_target;
+    if (VCC_LO != 0) goto sopp_branch_target;
 }
 
 :S_CBRANCH_EXECZ sopp_branch_target is sopp_enc=0b101111111 & sopp_op=0x25 & sopp_branch_target {
@@ -80,19 +87,19 @@ sopp_branch_target: reloc is sopp_simm16 [ reloc = inst_start + 4 + sopp_simm16 
     BarrierSync();
 }
 
-:S_SLEEP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x0E & sopp_simm16 & sopp_simm16u {
+:S_SLEEP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x3 & sopp_simm16 & sopp_simm16u {
     Sleep();
 }
 
-:S_SETPRIO sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x0F & sopp_simm16 & sopp_simm16u {
+:S_SETPRIO sopp_simm16d is sopp_enc=0b101111111 & sopp_op=0x35 & sopp_simm16d {
     SetPrio();
 }
 
-:S_TRAP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x12 & sopp_simm16 & sopp_simm16u {
+:S_TRAP sopp_simm16u is sopp_enc=0b101111111 & sopp_op=0x10 & sopp_simm16 & sopp_simm16u {
     TrapHandler(sopp_simm16u:2);
 }
 
-:S_ICACHE_INV is sopp_enc=0b101111111 & sopp_op=0x13 & sopp_simm16 {
+:S_ICACHE_INV is sopp_enc=0b101111111 & sopp_op=0x3C & sopp_simm16 {
     MemBar();
 }
 
