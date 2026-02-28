@@ -25,7 +25,7 @@
 # Note: offset is in dwords when IMM=1 (addr = SGPR[sbase*2:sbase*2+1] + offset*4)
 # ============================================================================
 
-:S_LOAD_DWORD smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x00 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_LOAD_DWORD smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x00 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -33,7 +33,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX2 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x01 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_LOAD_DWORDX2 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x01 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -41,7 +41,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX4 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x02 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_LOAD_DWORDX4 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x02 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -49,7 +49,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX8 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x03 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_LOAD_DWORDX8 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x03 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -57,7 +57,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX16 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x04 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_LOAD_DWORDX16 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x04 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -66,7 +66,7 @@
 }
 
 # SMRD with SGPR offset (IMM=0): offset field is SGPR index
-:S_LOAD_DWORD smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x00 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
+:S_LOAD_DWORD smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x00 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local soff_regoff:4 = 0x400 + smrd_offset * 4;
@@ -75,7 +75,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX2 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x01 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
+:S_LOAD_DWORDX2 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x01 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local soff_regoff:4 = 0x400 + smrd_offset * 4;
@@ -84,7 +84,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_LOAD_DWORDX4 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x02 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
+:S_LOAD_DWORDX4 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x02 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=0 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local soff_regoff:4 = 0x400 + smrd_offset * 4;
@@ -94,7 +94,7 @@
 }
 
 # S_BUFFER_LOAD variants (same encoding, op 8-12)
-:S_BUFFER_LOAD_DWORD smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x08 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_BUFFER_LOAD_DWORD smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x08 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -102,7 +102,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_BUFFER_LOAD_DWORDX2 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x09 & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_BUFFER_LOAD_DWORDX2 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x09 & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -110,7 +110,7 @@
     smrd_sdst = *:4 addr;
 }
 
-:S_BUFFER_LOAD_DWORDX4 smrd_sdst, smrd_sbase, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x0A & smrd_sdst & smrd_sbase & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
+:S_BUFFER_LOAD_DWORDX4 smrd_sdst, smrd_sbase_p, smrd_offset is smrd_enc5=0b11000 & smrd_op=0x0A & smrd_sdst & smrd_sbase_p & smrd_sbase_raw & smrd_imm=1 & smrd_offset {
     local pair_off:4 = 0x400 + smrd_sbase_raw * 8;
     local base:8 = *[register]:8 pair_off;
     local off:4 = smrd_offset * 4;
@@ -130,77 +130,278 @@
 #   store_dword=0x1C, store_dwordx2=0x1D, store_dwordx4=0x1F
 # ============================================================================
 
-:FLAT_LOAD_U16 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x0A & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_LOAD_U16 flat_vdst, flat_vaddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0A & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:2 addr);
+}
+:GLOBAL_LOAD_U16 flat_vdst, flat_vaddr_64, "off" flat_off is flat_enc=0b110111 & flat_op=0x0A & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:2 addr);
+}
+:GLOBAL_LOAD_U16 flat_vdst, flat_vaddr, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0A & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:2 addr);
+}
+:SCRATCH_LOAD_U16 flat_vdst, flat_vaddr, "off" flat_off is flat_enc=0b110111 & flat_op=0x0A & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     flat_vdst = zext(*:2 addr);
 }
 
-:FLAT_LOAD_U8 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x08 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_LOAD_U8 flat_vdst, flat_vaddr_64 flat_off is flat_enc=0b110111 & flat_op=0x08 & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:1 addr);
+}
+:GLOBAL_LOAD_U8 flat_vdst, flat_vaddr_64, "off" flat_off is flat_enc=0b110111 & flat_op=0x08 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:1 addr);
+}
+:GLOBAL_LOAD_U8 flat_vdst, flat_vaddr, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x08 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = zext(*:1 addr);
+}
+:SCRATCH_LOAD_U8 flat_vdst, flat_vaddr, "off" flat_off is flat_enc=0b110111 & flat_op=0x08 & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     flat_vdst = zext(*:1 addr);
 }
 
-:FLAT_LOAD_DWORD flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x0C & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_LOAD_DWORD flat_vdst, flat_vaddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0C & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORD flat_vdst, flat_vaddr_64, "off" flat_off is flat_enc=0b110111 & flat_op=0x0C & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORD flat_vdst, flat_vaddr, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0C & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:SCRATCH_LOAD_DWORD flat_vdst, flat_vaddr, "off" flat_off is flat_enc=0b110111 & flat_op=0x0C & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
-:FLAT_LOAD_DWORDX2 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x0D & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_LOAD_DWORDX2 flat_vdst, flat_vaddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0D & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORDX2 flat_vdst, flat_vaddr_64, "off" flat_off is flat_enc=0b110111 & flat_op=0x0D & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORDX2 flat_vdst, flat_vaddr, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0D & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:SCRATCH_LOAD_DWORDX2 flat_vdst, flat_vaddr, "off" flat_off is flat_enc=0b110111 & flat_op=0x0D & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
-:FLAT_LOAD_DWORDX4 flat_vdst, flat_vaddr, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x0F & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_LOAD_DWORDX4 flat_vdst, flat_vaddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0F & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORDX4 flat_vdst, flat_vaddr_64, "off" flat_off is flat_enc=0b110111 & flat_op=0x0F & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:GLOBAL_LOAD_DWORDX4 flat_vdst, flat_vaddr, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x0F & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    flat_vdst = *:4 addr;
+}
+:SCRATCH_LOAD_DWORDX4 flat_vdst, flat_vaddr, "off" flat_off is flat_enc=0b110111 & flat_op=0x0F & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     flat_vdst = *:4 addr;
 }
 
-:FLAT_STORE_DWORD flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1C & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_STORE_DWORD flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x1C & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORD flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1C & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORD flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x1C & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:SCRATCH_STORE_DWORD flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1C & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
-:FLAT_STORE_BYTE flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x18 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_STORE_BYTE flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x18 & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:1 addr = flat_vdata:1;
+}
+:GLOBAL_STORE_BYTE flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x18 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:1 addr = flat_vdata:1;
+}
+:GLOBAL_STORE_BYTE flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x18 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:1 addr = flat_vdata:1;
+}
+:SCRATCH_STORE_BYTE flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x18 & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     *:1 addr = flat_vdata:1;
 }
 
-:FLAT_STORE_SHORT flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1A & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_STORE_SHORT flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x1A & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:2 addr = flat_vdata:2;
+}
+:GLOBAL_STORE_SHORT flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1A & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:2 addr = flat_vdata:2;
+}
+:GLOBAL_STORE_SHORT flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x1A & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:2 addr = flat_vdata:2;
+}
+:SCRATCH_STORE_SHORT flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1A & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     *:2 addr = flat_vdata:2;
 }
 
-:FLAT_STORE_DWORDX2 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1D & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_STORE_DWORDX2 flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x1D & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORDX2 flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1D & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORDX2 flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x1D & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:SCRATCH_STORE_DWORDX2 flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1D & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
-:FLAT_STORE_DWORDX4 flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x1F & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_STORE_DWORDX4 flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x1F & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORDX4 flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1F & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:GLOBAL_STORE_DWORDX4 flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x1F & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    *:4 addr = flat_vdata;
+}
+:SCRATCH_STORE_DWORDX4 flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x1F & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
     *:4 addr = flat_vdata;
 }
 
-:FLAT_ATOMIC_SWAP flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x30 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_ATOMIC_SWAP flat_vdst, flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x30 & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:GLOBAL_ATOMIC_SWAP flat_vdst, flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x30 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:GLOBAL_ATOMIC_SWAP flat_vdst, flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x30 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:SCRATCH_ATOMIC_SWAP flat_vdst, flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x30 & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
@@ -208,7 +409,28 @@
     flat_vdst = AtomicCAS(addr, data);
 }
 
-:FLAT_ATOMIC_ADD flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x32 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_ATOMIC_ADD flat_vdst, flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x32 & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicAdd(addr, data);
+}
+:GLOBAL_ATOMIC_ADD flat_vdst, flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x32 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicAdd(addr, data);
+}
+:GLOBAL_ATOMIC_ADD flat_vdst, flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x32 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicAdd(addr, data);
+}
+:SCRATCH_ATOMIC_ADD flat_vdst, flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x32 & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
@@ -216,7 +438,28 @@
     flat_vdst = AtomicAdd(addr, data);
 }
 
-:FLAT_ATOMIC_CMPSWAP flat_vdst, flat_vaddr, flat_vdata, flat_saddr, flat_offset is flat_enc=0b110111 & flat_op=0x31 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:FLAT_ATOMIC_CMPSWAP flat_vdst, flat_vaddr_64, flat_vdata flat_off is flat_enc=0b110111 & flat_op=0x31 & flat_seg9=0 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:GLOBAL_ATOMIC_CMPSWAP flat_vdst, flat_vaddr_64, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x31 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr_64 & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
+    local va:8 = flat_vaddr_64;
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:GLOBAL_ATOMIC_CMPSWAP flat_vdst, flat_vaddr, flat_vdata, flat_saddr_64 flat_off is flat_enc=0b110111 & flat_op=0x31 & flat_seg9=2 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw!=127 & flat_saddr_64 {
+    local va:8 = zext(flat_vaddr);
+    local off:4 = flat_offset;
+    local addr:8 = va + sext(off);
+    local data:4 = flat_vdata;
+    flat_vdst = AtomicCAS(addr, data);
+}
+:SCRATCH_ATOMIC_CMPSWAP flat_vdst, flat_vaddr, flat_vdata, "off" flat_off is flat_enc=0b110111 & flat_op=0x31 & flat_seg9=1 & flat_off & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst & flat_saddr_raw=127 {
     local va:8 = zext(flat_vaddr);
     local off:4 = flat_offset;
     local addr:8 = va + sext(off);
@@ -229,64 +472,64 @@
 # DS opcodes are the same across GFX7/GFX8/GFX9/GFX10/GFX11
 # ============================================================================
 
-:DS_STORE_B32 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x0D & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_STORE_B32 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x0D & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     *[lds]:4 a = flat_vdata;
 }
 
-:DS_LOAD_B32 flat_vdst, flat_vaddr, flat_offset is flat_enc=0b110110 & flat_op=0x36 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_LOAD_B32 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0x36 & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     flat_vdst = *[lds]:4 a;
 }
 
-:DS_STORE_B16 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x1F & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_STORE_B16 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x1F & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     *[lds]:2 a = flat_vdata:2;
 }
 
-:DS_LOAD_2ADDR_B32 flat_vdst, flat_vaddr, flat_offset is flat_enc=0b110110 & flat_op=0x37 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_LOAD_2ADDR_B32 flat_vdst, flat_vaddr^ds_off2 is flat_enc=0b110110 & ds_op9=0x37 & ds_off2 ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     flat_vdst = *[lds]:4 a;
 }
 
-:DS_LOAD_U16 flat_vdst, flat_vaddr, flat_offset is flat_enc=0b110110 & flat_op=0x3C & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_LOAD_U16 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0x3C & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     flat_vdst = zext(*[lds]:2 a);
 }
 
-:DS_STORE_B64 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x4D & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_STORE_B64 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x4D & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     *[lds]:4 a = flat_vdata;
 }
 
-:DS_LOAD_B64 flat_vdst, flat_vaddr, flat_offset is flat_enc=0b110110 & flat_op=0x76 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_LOAD_B64 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0x76 & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     flat_vdst = *[lds]:4 a;
 }
 
-:DS_STORE_B128 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0xDF & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_STORE_B128 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0xDF & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     *[lds]:4 a = flat_vdata;
 }
 
-:DS_LOAD_B128 flat_vdst, flat_vaddr, flat_offset is flat_enc=0b110110 & flat_op=0xFF & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_LOAD_B128 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0xFF & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     flat_vdst = *[lds]:4 a;
 }
 
-:DS_BPERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x33 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_BPERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x3F & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local lane:4 = flat_vaddr;
     local src:4 = flat_vdata;
     flat_vdst = DsBpermute(lane, src);
 }
 
-:DS_PERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x32 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_PERMUTE_B32 flat_vdst, flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x3E & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local lane:4 = flat_vaddr;
     local src:4 = flat_vdata;
     flat_vdst = DsPermute(lane, src);
 }
 
-:DS_ADD_U32 flat_vaddr, flat_vdata, flat_offset is flat_enc=0b110110 & flat_op=0x00 & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+:DS_ADD_U32 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x00 & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     local a:4 = flat_vaddr;
     local val:4 = *[lds]:4 a;
     *[lds]:4 a = val + flat_vdata;
@@ -328,4 +571,43 @@
 
 :BUFFER_GL1_INV is flat_enc=0b111000 & flat_op=0x2C & flat_offset ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
     MemBar();
+}
+
+
+# ============================================================================
+# LDS instructions the corpus proved were being decoded as nothing at all.
+#
+# The opcode of each was read out of the corpus itself. GFX7/GFX9 place the DS
+# opcode at word0[24:17] (ds_op9) and GFX10/GFX11 at word0[25:18] (flat_op);
+# using the GFX10 position for GFX9 is why the whole family silently failed
+# there.
+# ============================================================================
+:DS_READ_I8 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0x39 & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    flat_vdst = sext(*[lds]:1 a);
+}
+
+:DS_READ_U8 flat_vdst, flat_vaddr^ds_off is flat_enc=0b110110 & ds_op9=0x3A & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    flat_vdst = zext(*[lds]:1 a);
+}
+
+:DS_WRITE_B8 flat_vaddr, flat_vdata^ds_off is flat_enc=0b110110 & ds_op9=0x1E & ds_off ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    *[lds]:1 a = flat_vdata:1;
+}
+
+:DS_READ2_B64 flat_vdst, flat_vaddr^ds_off2 is flat_enc=0b110110 & ds_op9=0x77 & ds_off2 ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    flat_vdst = *[lds]:4 a;
+}
+
+:DS_WRITE2_B32 flat_vaddr, flat_vdata, flat_vdst^ds_off2 is flat_enc=0b110110 & ds_op9=0x0E & ds_off2 ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    *[lds]:4 a = flat_vdata;
+}
+
+:DS_WRITE2ST64_B32 flat_vaddr, flat_vdata, flat_vdst^ds_off2 is flat_enc=0b110110 & ds_op9=0x0F & ds_off2 ; flat_vaddr & flat_vdata & flat_saddr & flat_vdst {
+    local a:4 = flat_vaddr;
+    *[lds]:4 a = flat_vdata;
 }
