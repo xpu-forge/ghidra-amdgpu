@@ -38,11 +38,45 @@ OPCODES_CSV = REPO_ROOT / "data" / "amdgpu_opcodes_gfx1100.csv"
 
 
 def _find_llvm_objdump() -> Optional[Path]:
+    """Locate an llvm-objdump that actually has the AMDGCN target.
+
+    Distributions ship llvm-objdump under a versioned name and often only
+    under the versioned name, so an unversioned `which` finds nothing on a
+    perfectly capable machine and the whole validation silently skips.
+    Anything without amdgcn registered is useless here, so check for it
+    rather than trusting the name.
+    """
+    candidates = []
     if LLVM_BIN.exists():
-        return LLVM_BIN
+        candidates.append(LLVM_BIN)
     found = shutil.which("llvm-objdump")
     if found:
-        return Path(found)
+        candidates.append(Path(found))
+    for ver in range(20, 13, -1):
+        v = shutil.which(f"llvm-objdump-{ver}")
+        if v:
+            candidates.append(Path(v))
+    # Having amdgcn registered is not enough: LLVM 14 lists the target but
+    # cannot disassemble RDNA 3, so it would fail the corpus rather than skip
+    # it. Probe functionally against a real corpus object instead.
+    probe = sorted(CORPUS_DIR.glob("*_gfx1100.co")) if CORPUS_DIR.is_dir() else []
+    for c in candidates:
+        try:
+            out = subprocess.run([str(c), "--version"], capture_output=True,
+                                 text=True, timeout=30).stdout
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if "amdgcn" not in out:
+            continue
+        if not probe:
+            return c
+        try:
+            d = subprocess.run([str(c), "-d", str(probe[0])], capture_output=True,
+                               text=True, timeout=120).stdout
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if "Disassembly of section" in d:
+            return c
     return None
 
 
