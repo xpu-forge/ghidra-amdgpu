@@ -1,3 +1,18 @@
+<!-- Copyright 2026 Christopher Wright; SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+> **Scope note added after the operand-level audit (see docs/ACCURACY.md).**
+>
+> The "100.0000%" figure below is agreement on the **base mnemonic only**, at
+> the **addresses Ghidra's flow-following disassembler reached**, on **gfx1100
+> only**. It is accurate within those bounds and it is not an accuracy claim
+> for the disassembler as a whole. Measured at operand level, over a linear
+> sweep of every executable byte, across every variant with an oracle, the
+> grammar agreed with llvm-objdump on 18% of instructions at the time this
+> document was written. Comparing mnemonics does not test operands, and
+> restricting the denominator to reached addresses removes every instruction
+> the grammar failed to decode. `docs/ACCURACY.md` supersedes this file as the
+> accuracy statement; the individual bug findings below remain valid.
+
 # Strong-validation findings (Ghidra SLEIGH vs llvm-objdump)
 
 `tests/test_ghidra_decode_validation.py` force-disassembles every gfx1100

@@ -26,6 +26,25 @@ Supports **37 GPU targets** across all AMD GPU generations from GFX7 to GFX11:
 - **Cross-lane operations** — DS_PERMUTE, DS_BPERMUTE, DPP modifiers, and V_READLANE/V_WRITELANE annotated with lane semantics
 - **GPU analysis scripts** — five post-analysis scripts for divergence, cross-lane ops, memory patterns, and tensor operations
 
+## Disassembly accuracy
+
+Measured against `llvm-objdump` 18 over 118 AMD GPU code objects — 897,636
+instructions, mostly production rocBLAS/Tensile library kernels — this module
+renders **76.9% of instructions exactly as the vendor disassembler does**,
+operand for operand, comparing a linear sweep of every executable byte rather
+than only the addresses Ghidra's flow analysis reaches. Per SLEIGH variant the
+figure ranges from 59.7% (gfx942) to 83.8% (gfx1100); by family it is 98.2%
+for scalar ALU, 82.3% for vector ALU and 5.0% for LDS, where a hex-versus-
+decimal offset rendering still fails most comparisons. 4.5% of instructions do
+not decode at all, and 0.8% decode to the wrong mnemonic. Two pure rendering
+conventions are normalised before counting — llvm's `_e32`/`_e64`
+encoding-size suffix and branch-target spelling — and nothing else; a right
+mnemonic with a wrong register counts as a defect. GFX7 (`gfx700`) is
+**unmeasured**: LLVM has no AMDGPU disassembler for pre-GCN3 subtargets, so no
+oracle exists for it. Full method, per-family breakdown and the list of known
+remaining defects are in [docs/ACCURACY.md](docs/ACCURACY.md); the harness is
+in `tools/measure/`.
+
 ## Installation
 
 ### From ZIP
@@ -259,11 +278,14 @@ scripts/ci_test.sh
 
 ## Known Limitations
 
-- **Decompiler flow** — production library kernels (e.g., rocBLAS GEMM) with complex EXEC mask patterns may have partial decompiler output; disassembly is always complete
+- **Decompiler flow** — production library kernels (e.g., rocBLAS GEMM) with complex EXEC mask patterns may have partial decompiler output
 - **Kernel parameters** — shown as `in_S0_64[offset]` register accesses with a plate comment mapping offsets to argument names; not yet promoted to function signature parameters
-- **VOPD dual-issue** — decoded as a single 64-bit no-op; individual X/Y operations not separated
 - **Wave32/wave64** — the module works with both but doesn't distinguish wave width in the decompiler
 - **Offload bundles** — HIP fat binaries (host+device) load as x86 ELF; use `extract_code_object.py` to extract GPU code objects first
+- **GFX7 is unvalidated** — LLVM ships no AMDGPU disassembler for pre-GCN3 subtargets, so there is no oracle for the `gfx700` variant and no accuracy figure for it. Its operand table is inherited from GFX8
+- **CDNA shares the GFX9 grammar** — gfx90a and gfx942 use `amdgpu_gfx9_*.sinc`, but 23 VOP3 opcodes differ between gfx900, gfx90a and gfx942. MFMA, `v_accvgpr_*` and the packed-FP32 ops are consequently incomplete, and CDNA accumulator registers (`a0`–`a255`) are not modelled
+- **Operand modifiers** — `op_sel`, `op_sel_hi`, source negation, SDWA and DPP are decoded but not rendered
+- **Accuracy** — see [docs/ACCURACY.md](docs/ACCURACY.md) for the measured exact-match rate and the list of known remaining defects with corpus counts
 
 ## References
 
