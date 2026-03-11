@@ -21,4 +21,9 @@ for f in *.sla; do
 done
 rm -f "$EXT"/data/languages/*
 cp *.sla *.slaspec *.sinc *.ldefs *.pspec *.cspec "$EXT/data/languages/"
+# Make the .sla newer than the sources it was built from.  Otherwise Ghidra
+# decides it is stale and recompiles it -- and a dozen parallel headless
+# processes recompile it into the same file at once, leaving a truncated
+# archive ("ZipException: invalid stored block lengths") on some of them.
+touch "$EXT"/data/languages/*.sla
 echo "installed $(ls "$EXT"/data/languages/*.sla | wc -l) sla files into $EXT"
