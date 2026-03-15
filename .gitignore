@@ -31,3 +31,7 @@ test/code_objects/rocblas_TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cij
 test/hip/*_gfx1100.co
 test/hip/*_gfx1100_extracted.co
 test/hip/rocblas_*
+
+.measure/
+tools/vop_sweep.json
+tools/vop_tables.json

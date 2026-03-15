@@ -49,32 +49,36 @@ is character-for-character identical after the two normalisations described
 below; anything else is a defect, including a right mnemonic with a wrong
 register.
 
-| | before | after |
-|---|---:|---:|
-| **overall** | **17.96%** | **76.92%** |
-
-| SLEIGH variant | n | before | after |
+| | before | pass 1 | pass 2 (memory) |
 |---|---:|---:|---:|
-| gfx900 | 323,932 | 14.4% | 73.7% |
-| gfx1030 | 252,537 | 19.8% | 80.0% |
-| gfx1100 | 167,206 | 24.4% | 83.8% |
-| gfx90a | 81,852 | 17.2% | 81.4% |
-| gfx942 | 71,984 | 13.7% | 59.7% |
-| gfx803 | 125 | 20.0% | 60.8% |
+| **overall** | **17.96%** | **76.93%** | **87.55%** |
 
-| instruction family | n | before | after |
-|---|---:|---:|---:|
-| VALU (VOP1/2/3) | 456,106 | 10.9% | 82.3% |
-| SOPP / control | 155,905 | 39.7% | 96.2% |
-| SALU (SOP1/2/K) | 139,401 | 32.8% | 98.2% |
-| DS / LDS | 72,610 | 0.0% | 5.0% |
-| FLAT / GLOBAL / SCRATCH | 21,785 | 0.0% | 34.0% |
-| VOPC | 17,331 | 0.1% | 12.7% |
-| SOPC | 12,329 | 19.4% | 99.5% |
-| MUBUF / MTBUF | 11,175 | 3.4% | 3.4% |
-| MFMA | 4,180 | 0.0% | 0.0% |
-| SMEM | 3,930 | 0.0% | 20.3% |
-| VOPD | 2,884 | 45.2% | 47.1% |
+| SLEIGH variant | n | before | pass 1 | pass 2 (memory) |
+|---|---:|---:|---:|---:|
+| gfx900 | 323,932 | 14.4% | 73.7% | 86.0% |
+| gfx1030 | 252,537 | 19.8% | 80.0% | 91.3% |
+| gfx1100 | 167,654 | 24.4% | 83.8% | 92.2% |
+| gfx90a | 81,852 | 17.2% | 81.4% | 91.2% |
+| gfx942 | 71,984 | 13.7% | 59.7% | 66.7% |
+| gfx803 | 125 | 20.0% | 60.8% | 68.8% |
+
+| instruction family | n | before | pass 1 | pass 2 (memory) |
+|---|---:|---:|---:|---:|
+| VALU (VOP1/2/3) | 456,155 | 10.9% | 82.3% | 82.3% |
+| SOPP / control | 156,245 | 39.7% | 96.2% | 96.2% |
+| SALU (SOP1/2/K) | 139,425 | 32.8% | 98.2% | 98.2% |
+| **DS / LDS** | 72,610 | 0.0% | 5.0% | **100.0%** |
+| **FLAT / GLOBAL / SCRATCH** | 21,796 | 0.0% | 34.0% | **99.9%** |
+| VOPC | 17,339 | 0.1% | 12.8% | 12.8% |
+| SOPC | 12,329 | 19.4% | 99.5% | 99.5% |
+| **MUBUF / MTBUF** | 11,175 | 3.4% | 3.4% | **83.6%** |
+| MFMA | 4,180 | 0.0% | 0.0% | 0.0% |
+| **SMEM** | 3,946 | 0.0% | 20.5% | **100.0%** |
+| VOPD | 2,884 | 45.2% | 47.1% | 47.1% |
+
+The pass-2 column is the memory pass measured on its own, over the same 120
+code objects and 898,084 instructions; the families it did not touch are
+unchanged by construction.
 
 Instructions the disassembler failed to decode at all fell from 180,904
 (20.2%) to 40,099 (4.5%); instructions given the wrong mnemonic fell from
@@ -129,16 +133,114 @@ Ordered by how many instructions each defect miscoloured.
 
 ## What is still wrong
 
-Measured, with corpus counts, on the same 897,636 instructions:
+Measured, with corpus counts. The first three rows are from the pass-1 run
+over 897,636 instructions; the last is from the memory pass, over 898,084.
 
 | remaining defect | instructions | why |
 |---|---:|---|
-| LDS `offset:` renders in hex (`offset:0x1` for `offset:1`) | ~40,000 | SLEIGH's `dec` token attribute is not honoured in Ghidra's operand rendering, and an `attach names` display string is ignored when the field reaches the listing through a sub-table operand rather than directly. Inlining the field into each DS constructor fixes the rendering but produced a `.sla` Ghidra 12.1.3 refuses to load; that is unresolved. |
 | `op_sel` / `op_sel_hi` / source-negation modifiers not rendered | ~30,000 | VOP3P and VOP3 modifier bits are decoded but not displayed. |
 | CDNA-only instructions absent (`v_mfma_*`, `v_accvgpr_*`, `v_fmac_f32`, `v_pk_*`) | ~25,000 | gfx90a and gfx942 share the GFX9 grammar file. 23 VOP3 opcodes differ between gfx900, gfx90a and gfx942; one shared file cannot be right for all three. CDNA AGPRs (`a0`-`a255`) are not modelled at all, so `v_accvgpr_read_b32 v8, a0` prints `v0` for the accumulator. |
-| multi-dword LDS / MUBUF destinations render as one register | ~18,000 | `ds_read_b128 v[0:3]` prints `v0`. |
-| MUBUF operand form (`v1, off, s[4:7], 0 offen`) | 11,175 | not modelled. |
 | SDWA / DPP operand modifiers | ~1,000 | not modelled; the base instruction decodes, the modifier is dropped. |
+| CDNA 3 cache-bit spelling in memory instructions | 1,847 | gfx803, gfx900, gfx90a and gfx942 share one memory grammar file, and the same bits are spelled differently on each: GLC/SLC on gfx900, GLC/SLC/SCC on gfx90a, SC0/NT/SC1 on gfx942. The file spells them the GFX9 way, so `buffer_store_dwordx2 ... sc0 sc1` on gfx942 renders `... glc`. These 1,847 instructions are the only memory-family defect left in the corpus. |
+
+## Second pass: the memory families
+
+The four memory families were re-derived. Their share of the
+corpus is 109,527 instructions — 12% of it, and the largest block the first
+pass left behind.
+
+| family | n | before | after |
+|---|---:|---:|---:|
+| DS / LDS | 72,610 | 5.0% | **100.0%** |
+| FLAT / GLOBAL / SCRATCH | 21,796 | 34.0% | **99.9%** |
+| MUBUF / MTBUF | 11,175 | 3.4% | **83.6%** |
+| SMEM | 3,946 | 20.5% | **100.0%** |
+
+Every remaining defect in all four families is one thing: 1,847 gfx942
+instructions whose cache bits llvm spells `sc0`/`sc1` and the shared GFX9
+grammar spells `glc` (see the table above). There is no second cause.
+
+### How the encodings were established
+
+`tools/derive_memory_tables.py` reads them out of llvm-18 exhaustively: for each encoding class and subtarget it
+synthesises one instruction per opcode value, with distinctive operand fields,
+and asks `llvm-mc -disassemble` what it is. Two traps had to be handled for
+the answers to mean anything:
+
+* llvm rejects an encoding whose *unused* operand fields are non-zero, so one
+  probe word cannot reach every opcode; each sweep is repeated with fewer
+  fields populated.
+* when an 8-byte decode fails, `llvm-mc` retries at the second dword and
+  prints whatever that decodes to. Batched, every *rejected* DS encoding came
+  back as `v_mul_f16_e32` — the retry decode of the probe word. Each
+  candidate is now run alone and counts only if llvm raised no warning.
+
+`tools/gen_memory.py` turns the resulting tables into the four `.sinc` files;
+`tools/memtables/*.json` is the oracle's answer, checked in, so the grammar can
+be regenerated and re-checked without re-running the sweeps.
+
+### What was wrong
+
+1. **The DS opcode field is in three different places and the grammar knew of
+   one.** GFX8/GFX9 put it at word0[24:17] with GDS at [16]; GFX7, GFX10 and
+   GFX11 put it at word0[25:18] with GDS at [17]. GFX7 had the GFX9 layout,
+   so the entire LDS family decoded as the wrong instruction there.
+2. **`offset:` rendered in hex** (`offset:0x240` for `offset:576`), on roughly
+   40,000 instructions. The previous pass recorded this as unfixable. It is
+   two separate facts: Ghidra genuinely does not honour SLEIGH's `dec` token
+   attribute — a field declared `dec` still prints hex, confirmed by probe —
+   but `attach names` does work, and only fails when the constructor is parsed
+   *before* the `attach` statement. The sub-tables in `amdgpu_base.sinc` are
+   parsed before `amdgpu_names.sinc`; the identical sub-tables in the memory
+   files, which are included after it, print decimal.
+3. **`offset0:`/`offset1:` were printed even when zero**, and the second
+   source of `ds_write2_b32` was read from word1[31:24] (VDST) instead of
+   word1[23:16] (DATA1), so it named the wrong register.
+4. **Multi-dword operands rendered as one register** throughout: `ds_read_b128
+   v[0:3]` printed `v0`, `s_load_dwordx16 s[12:27]` printed `s12`.
+5. **GFX9 `flat_*` did not decode at all.**  On GFX9 a FLAT (segment 0)
+   instruction requires SADDR==0, not the "no scalar base" marker the other
+   segments use; a sweep over the marker alone finds no flat_* instructions
+   there, and the grammar had none.
+6. **A FLAT/GLOBAL atomic with GLC=1 returns the old value** and gains a
+   leading destination operand. Only the non-returning form was modelled.
+7. **The FLAT offset is not one field.** GFX7 has none at all (llvm rejects
+   `offset:` on gfx700); GFX9 and GFX11 use 13 bits; GFX10 uses 12, with
+   word0[12] carrying DLC. Within GFX10 and GFX11 it is *unsigned* for FLAT
+   and *signed* for GLOBAL and SCRATCH. All four widths were measured.
+8. **MUBUF was not modelled at all** (11,175 instructions at 3.4%): the
+   OFFEN/IDXEN address forms, the SRSRC register quad, and SOFFSET — which is
+   a full 8-bit scalar source, so the `0` that every buffer instruction in the
+   corpus carries is the inline constant, encoding 128.
+9. **SMEM printed the destination as one register** and did not model the
+   third operand, which differs by generation: GFX9 selects between an
+   immediate and an SGPR with word0[17], while GFX10/GFX11 select with
+   word1[31:25] and print `null` when that says null and the offset is zero.
+
+### The `.sla` size limit
+
+Ghidra's `.sla` decoder reads the file through a buffer capped at **16 MiB of
+uncompressed stream**. Past it the language fails to load with a decode error
+whose text varies with where the stream ran out (`Attribute line is not
+present`, `Expecting element close`, ...). Nothing warns you: `sleigh -l -e`
+exits 0, and the file on disk is ~1.2 MiB because it is deflate-compressed.
+This is what defeated the previous pass's attempt at the LDS offset.
+
+Two SLEIGH constructs are wildly expensive, and both were hit here:
+
+* naming two large `attach names` fields in **one** constructor, which makes
+  the compiler enumerate their cross product. `offset0:N offset1:M` written as
+  one constructor over two 256-entry lists cost **2.7 MiB**; the SMEM third
+  operand written as three constructors over a 128-entry list cost **17 MiB**.
+  Splitting each into separate sub-tables that are then concatenated costs
+  almost nothing and renders identically.
+* referencing a decimal `attach names` list at all — the 65,536-entry list
+  behind the DS `offset:` operand is not free. That one is unavoidable, since
+  `dec` does not work.
+
+`tools/check_sla_size.py` reports the uncompressed size of every built `.sla`
+against the limit and exits non-zero if one would fail to load. A clean
+`sleigh -l -e` is not evidence that a grammar loads; run this too.
 
 ## Deliberately left undecoded
 
@@ -151,8 +253,23 @@ Renaming them would have kept the old p-code under a new name, which is the
 confident-but-wrong outcome this audit exists to remove; an honest gap is
 better. They are listed here so the gap is visible.
 
+The memory pass added to that list. `ds_swizzle_b32` is left undecoded on
+every target because its offset field renders as a swizzle pattern
+(`offset:swizzle(BITMASK_PERM,"11p0i")`), not as a number. `s_atc_probe` and
+`s_atc_probe_buffer` are left undecoded because their first operand is the raw
+SDATA field printed as a bare decimal, which is not a register. GFX11's
+`buffer_*` family beyond the two operand-less cache-invalidate opcodes is left
+undecoded because GFX11 moves OFFEN and IDXEN out of word0[13:12] — those bits
+are SLC and DLC there — and the replacement addressing form was not established
+from the oracle; decoding it into the GFX10 shape would have printed a
+confident wrong answer. GFX9's `lds` FLAT form and the CDNA accumulator (`acc`)
+bit are decoded as constraints but not rendered, because both change the
+operand list in ways that were not established.
+
 `tools/check_opcodes.py` re-runs the opcode cross-check and will report any
 constructor that drifts from what llvm-objdump says its encoding means.
+`tools/check_sla_size.py` reports whether the built `.sla` files are small
+enough for Ghidra to load at all.
 
 
 
@@ -169,9 +286,19 @@ away are the `_e32`/`_e64` encoding-size suffix and branch-target spelling.
 * **GFX7 (the `gfx700` variant).** LLVM has no AMDGPU disassembler for
   pre-GCN3 subtargets — `--mcpu=gfx700` fails with "Disassembly not yet
   supported for subtarget" on every LLVM release tested (14 through 18). There
-  is therefore no oracle for GFX7 and no accuracy figure for it. The GFX7
-  operand table in `tools/gen_operands.py` is inherited from GFX8 and is
-  explicitly unverified.
+  is therefore no accuracy figure for GFX7, and it must be read as unmeasured
+  rather than as measured-and-passing.
+
+  LLVM does ship a gfx700 *assembler*, and the memory pass used it: the GFX8
+  renderings were assembled for gfx700 and the encodings read back, which is
+  the same LLVM tables approached from the other side. That established three
+  field positions the previous grammar had wrong — the DS opcode and GDS bit
+  sit where GFX10 puts them, not where GFX9 does; FLAT has no offset field;
+  MUBUF SLC is word1[22]. 231 of the 232 GFX7 memory renderings now round-trip
+  through the assembler (the exception is `ds_swizzle_b32`, deliberately
+  undecoded). A round-trip is weaker evidence than a decode comparison over
+  real binaries, and no GFX7 accuracy figure follows from it. The GFX7 VALU and
+  SALU operand tables remain inherited from GFX8 and unverified.
 * **The gfx803 variant** shares GFX9's opcode tables. GFX8 and GFX9 differ in
   several VOP2 opcodes and in the SOP1 special-register map; the corpus holds
   only a handful of GFX8 instructions, too few to measure the variant
@@ -179,3 +306,4 @@ away are the `_e32`/`_e64` encoding-size suffix and branch-target spelling.
 * **P-code semantics.** This measurement compares rendered text. It says
   nothing about whether the p-code a constructor emits models the instruction
   correctly, which is what the decompiler consumes.
+
