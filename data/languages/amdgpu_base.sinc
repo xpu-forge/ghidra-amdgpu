@@ -436,6 +436,38 @@ define token instr32(32)
     # GFX7 SMRD SDST, for the multi-register destinations (s_load_dwordx2 and up).
     p2m_smrdsd  = (15,21)
     # --- end pass2-mem ---
+    # --- pass3-scalar ---
+    # Fields the scalar grammar needs that had no declaration.  Bit positions
+    # read off llvm-objdump one value at a time; tools/gen_salu.py carries the
+    # provenance.  Each range is declared once.
+    #   hwreg(id, offset, size): the s_getreg_b32 / s_setreg_b32 simm16.
+    p3s_hw_id     = (0,5)
+    p3s_hw_off    = (6,10)
+    p3s_hw_szm1   = (11,15)
+    #   sendmsg(): llvm's spelling depends on the whole simm16 in a way that
+    #   does not decompose, so the grammar enumerates a low sub-range and
+    #   requires the rest to be zero.
+    p3s_msg8      = (0,7)
+    p3s_msg_hi8   = (8,15)
+    p3s_msg10     = (0,9)
+    p3s_msg_hi10  = (10,15)
+    #   s_waitcnt_depctr simm16, in the order llvm prints the fields.
+    p3s_dep_sasdst = (0,0)
+    p3s_dep_vavcc  = (1,1)
+    p3s_dep_vmvsrc = (2,4)
+    p3s_dep_rsvd   = (5,6)
+    p3s_dep_hold   = (7,7)
+    p3s_dep_vassrc = (8,8)
+    p3s_dep_vasdst = (9,11)
+    p3s_dep_vavdst = (12,15)
+    #   gpr_idx(): a four-bit mask, in simm16[3:0] for the SOPP form and in
+    #   ssrc1[3:0] for the SOPC one, with a hex fallback above the mask.
+    p3s_gpr_mask   = (0,3)
+    p3s_gpr_hi     = (4,15)
+    p3s_gprc_mask  = (8,11)
+    p3s_gprc_hi    = (12,15)
+    # --- end pass3-scalar ---
+
 ;
 
 define token instr32ext(32)
