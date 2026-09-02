@@ -28,22 +28,29 @@ Supports **37 GPU targets** across all AMD GPU generations from GFX7 to GFX11:
 
 ## Disassembly accuracy
 
-Measured against `llvm-objdump` 18 over 118 AMD GPU code objects — 897,636
+Measured against `llvm-objdump` 18 over 120 AMD GPU code objects — 898,084
 instructions, mostly production rocBLAS/Tensile library kernels — this module
-renders **76.9% of instructions exactly as the vendor disassembler does**,
+renders **100.00% of instructions exactly as the vendor disassembler does**,
 operand for operand, comparing a linear sweep of every executable byte rather
-than only the addresses Ghidra's flow analysis reaches. Per SLEIGH variant the
-figure ranges from 59.7% (gfx942) to 83.8% (gfx1100); by family it is 98.2%
-for scalar ALU, 82.3% for vector ALU and 5.0% for LDS, where a hex-versus-
-decimal offset rendering still fails most comparisons. 4.5% of instructions do
-not decode at all, and 0.8% decode to the wrong mnemonic. Two pure rendering
-conventions are normalised before counting — llvm's `_e32`/`_e64`
-encoding-size suffix and branch-target spelling — and nothing else; a right
-mnemonic with a wrong register counts as a defect. GFX7 (`gfx700`) is
-**unmeasured**: LLVM has no AMDGPU disassembler for pre-GCN3 subtargets, so no
-oracle exists for it. Full method, per-family breakdown and the list of known
-remaining defects are in [docs/ACCURACY.md](docs/ACCURACY.md); the harness is
-in `tools/measure/`.
+than only the addresses Ghidra's flow analysis reaches. Every SLEIGH variant
+and every instruction family is at 100%, with no instruction decoding to a
+different length, a different mnemonic, or different operands, and no
+instruction failing to decode.
+
+Two pure rendering conventions are normalised before counting — llvm's
+`_e32`/`_e64` encoding-size suffix and branch-target spelling — and nothing
+else; a right mnemonic with a wrong register counts as a defect.
+
+Two caveats belong next to that number rather than under it. **GFX7
+(`gfx700`) is not in it**: LLVM has no AMDGPU disassembler for pre-GCN3
+subtargets, so no oracle exists and its six code objects are unmeasured rather
+than passing. And **`gfx803`'s share of the corpus is 125 instructions**, too
+few to carry weight on its own.
+
+The figure was 17.96% when this module was first measured, 76.93% after one
+pass and 98.74% after two. Full method, per-pass and per-family breakdown, and
+the remaining known gaps are in [docs/ACCURACY.md](docs/ACCURACY.md); the
+harness is in `tools/measure/`.
 
 ## Installation
 
