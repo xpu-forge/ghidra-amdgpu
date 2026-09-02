@@ -70,9 +70,15 @@ constant or memory location is normalised.
 
 ## Running it
 
+`$AMDREV_WORK` must NOT contain a path element starting with a dot.  The
+headless analyzer builds its project directory under it and Ghidra 12.1.3
+rejects such a path outright -- "Path element starting with '.' is not
+permitted" -- so every decode fails with no output and the aggregate reports
+0 objects compared.
+
 ```bash
 export AMDGPU_REPO=$PWD
-export AMDREV_WORK=$PWD/.measure
+export AMDREV_WORK=$HOME/amdrev-measure       # NOT a dotted path: see above
 export AMDGPU_GHIDRA=$HOME/ghidra-amd        # a copy that is YOURS
 mkdir -p "$AMDREV_WORK"
 

@@ -34,8 +34,9 @@ Run after `sleigh -e`; exits non-zero if any .sla would fail to load.
 import glob, os, sys, zlib
 
 LIMIT = 16 * 1024 * 1024
-LANG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                     '..', 'data', 'languages'))
+# $AMDGPU_LANG points the gate at a build tree other than the checkout's own.
+LANG = os.environ.get('AMDGPU_LANG') or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'languages'))
 
 def uncompressed(path):
     # .sla is "sla" + a version byte, then a raw zlib stream
