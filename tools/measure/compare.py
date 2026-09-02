@@ -8,7 +8,8 @@ applies, and every pair is then re-checked on raw bytes: a pair whose bytes
 differ means the grammar assigned the instruction a different LENGTH, which
 desynchronises everything after it and is reported in its own class.
 """
-import re, collections
+import collections
+import re
 
 # ---------------------------------------------------------------- normalising
 #
@@ -27,62 +28,76 @@ import re, collections
 # Nothing else is touched.  Register widths, inline constants, address-space
 # modifiers, waitcnt fields and operand order are all compared literally.
 
-BRANCH = re.compile(r'^s_(branch|cbranch_\w+|call_b\d+|getpc_b64|setpc_b64|swappc_b64)$')
+BRANCH = re.compile(
+    r"^s_(branch|cbranch_\w+|call_b\d+|getpc_b64|setpc_b64|swappc_b64)$"
+)
+
 
 def norm(t, mnemonic=None):
-    t = t.strip().rstrip(';').strip()
-    t = re.sub(r'\s+', ' ', t)
-    t = re.sub(r'\s*,\s*', ', ', t)
+    t = t.strip().rstrip(";").strip()
+    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\s*,\s*", ", ", t)
     t = t.lower()
-    t = re.sub(r'^([a-z0-9_]+?)_e(32|64)\b', r'\1', t)
-    parts = t.split(' ', 1)
+    t = re.sub(r"^([a-z0-9_]+?)_e(32|64)\b", r"\1", t)
+    parts = t.split(" ", 1)
     if parts and BRANCH.match(parts[0]):
-        t = parts[0] + (' <target>' if len(parts) > 1 else '')
+        t = parts[0] + (" <target>" if len(parts) > 1 else "")
     return t.strip()
 
+
 def mnem(t):
-    t = t.strip().lower().split(' ')[0]
-    return re.sub(r'_e(32|64)$', '', t)
+    t = t.strip().lower().split(" ")[0]
+    return re.sub(r"_e(32|64)$", "", t)
+
 
 FAMILY = [
-    (r'^s_(load|store|buffer_load|buffer_store|dcache|memtime|memrealtime|atc|gl1)', 'SMEM'),
-    (r'^s_(branch|cbranch|setpc|getpc|swappc|call|endpgm|barrier|waitcnt|nop|sleep|'
-     r'setprio|sendmsg|trap|icache|ttrace|delay_alu|clause|waitcnt_\w+|inst_prefetch|'
-     r'code_end|round_mode|denorm_mode|singleuse|set_gpr|setreg|getreg|incperflevel|'
-     r'decperflevel|wakeup|rfe|sethalt|version|set_inst_prefetch)', 'SOPP/control'),
-    (r'^s_cmp', 'SOPC'),
-    (r'^s_', 'SALU'),
-    (r'^v_(mfma|smfmac)', 'MFMA'),
-    (r'^v_(wmma|dot|swmmac)', 'dot/WMMA'),
-    (r'^v_cmp', 'VOPC'),
-    (r'^v_dual', 'VOPD'),
-    (r'^v_', 'VALU'),
-    (r'^(global|flat|scratch)_', 'FLAT/GLOBAL'),
-    (r'^(buffer|tbuffer)_', 'MUBUF/MTBUF'),
-    (r'^ds_', 'DS/LDS'),
-    (r'^image_', 'MIMG'),
-    (r'^exp', 'EXPORT'),
+    (
+        r"^s_(load|store|buffer_load|buffer_store|dcache|memtime|memrealtime|atc|gl1)",
+        "SMEM",
+    ),
+    (
+        r"^s_(branch|cbranch|setpc|getpc|swappc|call|endpgm|barrier|waitcnt|nop|sleep|"
+        r"setprio|sendmsg|trap|icache|ttrace|delay_alu|clause|waitcnt_\w+|inst_prefetch|"
+        r"code_end|round_mode|denorm_mode|singleuse|set_gpr|setreg|getreg|incperflevel|"
+        r"decperflevel|wakeup|rfe|sethalt|version|set_inst_prefetch)",
+        "SOPP/control",
+    ),
+    (r"^s_cmp", "SOPC"),
+    (r"^s_", "SALU"),
+    (r"^v_(mfma|smfmac)", "MFMA"),
+    (r"^v_(wmma|dot|swmmac)", "dot/WMMA"),
+    (r"^v_cmp", "VOPC"),
+    (r"^v_dual", "VOPD"),
+    (r"^v_", "VALU"),
+    (r"^(global|flat|scratch)_", "FLAT/GLOBAL"),
+    (r"^(buffer|tbuffer)_", "MUBUF/MTBUF"),
+    (r"^ds_", "DS/LDS"),
+    (r"^image_", "MIMG"),
+    (r"^exp", "EXPORT"),
 ]
+
 
 def family(m):
     for pat, f in FAMILY:
         if re.match(pat, m):
             return f
-    return 'other'
+    return "other"
+
 
 # ---------------------------------------------------------------- loading
 def load_ghidra(path):
     rows = {}
-    for ln in open(path, errors='replace'):
-        p = ln.rstrip('\n').split('\t')
+    for ln in open(path, errors="replace"):
+        p = ln.rstrip("\n").split("\t")
         if len(p) < 3:
             continue
         try:
-            a = int(p[0].split(':')[-1], 16)
+            a = int(p[0].split(":")[-1], 16)
         except ValueError:
             continue
         rows[a] = (p[1].lower(), p[2].strip())
     return rows
+
 
 def find_offset(truth, grows):
     """Recover Ghidra's constant image-base shift, scored on address hits."""
@@ -100,6 +115,7 @@ def find_offset(truth, grows):
             best, bestn = off, n
     return best
 
+
 # ---------------------------------------------------------------- comparing
 def compare(key, truth, gpath):
     grows = load_ghidra(gpath)
@@ -114,28 +130,35 @@ def compare(key, truth, gpath):
         fam = family(mnem(t))
         g = grows.get(addr + off)
         if g is None:
-            v = 'MISSING'
-            gt = ''
-        elif 'BADDECODE' in g[1]:
-            v = 'BADDECODE'
-            gt = ''
+            v = "MISSING"
+            gt = ""
+        elif "BADDECODE" in g[1]:
+            v = "BADDECODE"
+            gt = ""
         elif g[0] != w:
-            v = 'LENGTH'
+            v = "LENGTH"
             gt = g[1]
         else:
             gt, tt = norm(g[1]), norm(t)
             if gt == tt:
-                v = 'EXACT'
+                v = "EXACT"
             elif mnem(gt) == mnem(tt):
-                v = 'OPERANDS'
+                v = "OPERANDS"
             else:
-                v = 'MNEMONIC'
+                v = "MNEMONIC"
         st[v] += 1
         perfam[fam][v] += 1
-        if v not in ('EXACT',):
+        if v not in ("EXACT",):
             shp = (mnem(t), mnem(gt) if gt else v, v)
             shapes[shp] += 1
             if shp not in ex:
                 ex[shp] = (w, norm(t), norm(gt) if gt else v, key)
-    return dict(key=key, off=off, stats=st, perfam=perfam, shapes=shapes, examples=ex,
-                total=sum(st.values()))
+    return dict(
+        key=key,
+        off=off,
+        stats=st,
+        perfam=perfam,
+        shapes=shapes,
+        examples=ex,
+        total=sum(st.values()),
+    )

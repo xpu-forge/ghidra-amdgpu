@@ -31,32 +31,48 @@ both were hit while writing the memory grammar:
 
 Run after `sleigh -e`; exits non-zero if any .sla would fail to load.
 """
-import glob, os, sys, zlib
+import glob
+import os
+import sys
+import zlib
 
 LIMIT = 16 * 1024 * 1024
 # $AMDGPU_LANG points the gate at a build tree other than the checkout's own.
-LANG = os.environ.get('AMDGPU_LANG') or os.path.normpath(
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'languages'))
+LANG = os.environ.get("AMDGPU_LANG") or os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "languages")
+)
+
 
 def uncompressed(path):
     # .sla is "sla" + a version byte, then a raw zlib stream
-    return len(zlib.decompressobj().decompress(open(path, 'rb').read()[4:]))
+    return len(zlib.decompressobj().decompress(open(path, "rb").read()[4:]))
+
 
 def main():
-    files = sorted(glob.glob(os.path.join(LANG, '*.sla')))
+    files = sorted(glob.glob(os.path.join(LANG, "*.sla")))
     if not files:
-        print('no .sla files in %s -- run sleigh -e first' % LANG, file=sys.stderr)
+        print("no .sla files in %s -- run sleigh -e first" % LANG, file=sys.stderr)
         return 2
     bad = 0
     for f in files:
         u = uncompressed(f)
         over = u > LIMIT
         bad |= over
-        print('%-24s %10d bytes uncompressed  %6.2f MiB  %s'
-              % (os.path.basename(f), u, u / 1048576.0,
-                 'OVER the 16 MiB limit by %d' % (u - LIMIT) if over
-                 else 'ok (%.0f%% of budget)' % (100.0 * u / LIMIT)))
+        print(
+            "%-24s %10d bytes uncompressed  %6.2f MiB  %s"
+            % (
+                os.path.basename(f),
+                u,
+                u / 1048576.0,
+                (
+                    "OVER the 16 MiB limit by %d" % (u - LIMIT)
+                    if over
+                    else "ok (%.0f%% of budget)" % (100.0 * u / LIMIT)
+                ),
+            )
+        )
     return 1 if bad else 0
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     sys.exit(main())

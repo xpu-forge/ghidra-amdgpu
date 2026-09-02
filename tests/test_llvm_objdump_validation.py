@@ -62,8 +62,9 @@ def _find_llvm_objdump() -> Optional[Path]:
     probe = sorted(CORPUS_DIR.glob("*_gfx1100.co")) if CORPUS_DIR.is_dir() else []
     for c in candidates:
         try:
-            out = subprocess.run([str(c), "--version"], capture_output=True,
-                                 text=True, timeout=30).stdout
+            out = subprocess.run(
+                [str(c), "--version"], capture_output=True, text=True, timeout=30
+            ).stdout
         except (OSError, subprocess.SubprocessError):
             continue
         if "amdgcn" not in out:
@@ -71,8 +72,12 @@ def _find_llvm_objdump() -> Optional[Path]:
         if not probe:
             return c
         try:
-            d = subprocess.run([str(c), "-d", str(probe[0])], capture_output=True,
-                               text=True, timeout=120).stdout
+            d = subprocess.run(
+                [str(c), "-d", str(probe[0])],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            ).stdout
         except (OSError, subprocess.SubprocessError):
             continue
         if "Disassembly of section" in d:
