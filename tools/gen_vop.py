@@ -10,10 +10,16 @@ that reason.
 
 Files written
 -------------
-  amdgpu_vop.sinc        GFX11   (gfx1100)
-  amdgpu_gfx10_vop.sinc  GFX10   (gfx1030)
-  amdgpu_gfx9_vop.sinc   GFX9    (gfx803, gfx900, gfx90a, gfx942)
-  amdgpu_cdna.sinc       CDNA-only opcodes layered on GFX9 (gfx90a, gfx942)
+  amdgpu_vop.sinc         GFX11    (gfx1100)
+  amdgpu_gfx10_vop.sinc   GFX10    (gfx1030)
+  amdgpu_gfx8_vop.sinc    GFX8     (gfx803)
+  amdgpu_gfx9_vop.sinc    GFX9     (gfx900, and CDNA 1 / gfx908)
+  amdgpu_gfx90a_vop.sinc  CDNA 2   (gfx90a)
+  amdgpu_gfx942_vop.sinc  CDNA 3   (gfx940, gfx941, gfx942)
+
+One file per SLEIGH variant, because the variants do not agree: CDNA 3 renamed
+the MFMA family and moved it to a different register file, and a single shared
+file can only carry one spelling.
 
 amdgpu_gfx7_vop.sinc is deliberately NOT generated: LLVM ships no AMDGPU
 disassembler for pre-GCN3 subtargets, so there is no oracle for GFX7 and
@@ -512,12 +518,25 @@ def enc_pattern(gen, cls, op):
         return f'vop3w0_enc={V3ENC[gen]} & vop3w0_op={op:#x}'
     return f'vop3w0_enc={V3PENC[gen]} & vop3w0_op={V3POFF[gen] + op:#x}'
 
-def constructor(gen, cls, op, tpl, need, extra_w0=(), acc_slots=(), lit=None):
+# "This VOP3 source is NOT the 0x0FF literal marker", as nine disjoint
+# mask/value constraints on the p3v_v3s*_g* suffix fields rather than one
+# `!=`, which expands to 511 alternatives and costs megabytes of .sla.
+def not_literal(src):
+    n = {'src0': 's0', 'src1': 's1', 'src2': 's2'}[src]
+    alts = [f'p3v_v3{n}_g8=1'] + [f'p3v_v3{n}_g{k}={(1 << (8 - k)) - 2}'
+                                  for k in range(7, -1, -1)]
+    return '(' + ' | '.join(alts) + ')'
+
+
+def constructor(gen, cls, op, tpl, need, extra_w0=(), acc_slots=(), lit=None,
+                litexcl=()):
     """One SLEIGH constructor for one opcode.
 
     extra_w0   additional word0 constraints (accumulator selects, op_sel_hi[2])
     acc_slots  slot indices whose register file is switched to the other one
     lit        source name that carries a trailing 32-bit literal, or None
+    litexcl    sources that must NOT carry the marker, so that the literal
+               constructors of one opcode are pairwise disjoint
     """
     w0 = [c for c in extra_w0 if not c.startswith(('vop3w1_', 'vop3_s'))]
     w1 = [c for c in extra_w0 if c.startswith(('vop3w1_', 'vop3_s'))]
@@ -595,14 +614,16 @@ def constructor(gen, cls, op, tpl, need, extra_w0=(), acc_slots=(), lit=None):
     if lit and cls in ('VOP1', 'VOP2', 'VOPC'):
         pat += ' & src0_is_vgpr=0 & src0_regidx=0xFF'
     elif lit:
-        # No disjunction here.  A pattern containing `|` compiles cleanly but
-        # emits a <combine_pat> element that Ghidra 12.1.3's .sla loader
-        # rejects outright ("Format violation in the .sla file"), which takes
-        # the whole variant down rather than one instruction.  The literal
-        # constructors for two different sources of one opcode overlap only on
-        # an encoding that puts the marker in both, which no assembler emits.
         h, x = SRCBITS[lit]
         w1.append(f'{h}=0 & {x}=0xFF')
+        # An opcode whose corpus instructions put the literal in more than one
+        # source needs one constructor per source, and those overlap on the
+        # encoding that marks both.  The exclusion is written as a disjunction
+        # of nine disjoint mask/value constraints -- see not_literal() -- and
+        # NOT as `!=`: `!=` on a nine-bit field expands to 511 alternatives,
+        # which across this family cost 42 MiB of .sla against a 16 MiB cap.
+        for q in litexcl:
+            w1.append(not_literal(q))
     seg0 = ' & '.join([pat] + dedup(w0))
     seg1 = ' & '.join(dedup(w1)) or 'vop3w1_src0'
     if cls in ('VOP3', 'VOP3P'):
@@ -686,59 +707,105 @@ VOPD_HEAD = """
 # ============================================================================
 """
 
+# Which half-opcodes take an operand shape other than "vdst, src0, vsrc1",
+# read off an exhaustive llvm-objdump sweep of (op_x, op_y, src0 markers,
+# literal present) on gfx1100:
+#
+#   v_dual_mov_b32     vdst, src0                 (op 8)
+#   v_dual_fmaak_f32   vdst, src0, vsrc1, K       (op 1; K always present)
+#   v_dual_fmamk_f32   vdst, src0, K, vsrc1       (op 2; K always present)
+#   everything else    vdst, src0, vsrc1
+#
+# fmaak and fmamk carry the 32-bit literal unconditionally -- llvm decodes no
+# 64-bit form of either -- and it is the SAME literal word that a src0 marker
+# of 0xFF selects, so an instruction with both prints it twice.
+VOPD_SHAPE = {1: 'k', 2: 'mk', 8: 'mov'}
+
+
+def vopd_half(half, op):
+    return VOPD_SHAPE.get(op, 'n')
+
+
 def vopd_section():
     L = [VOPD_HEAD]
+    # One mnemonic sub-table per operand SHAPE, so the shapes are separated by
+    # the opcode field itself and no two constructors overlap on it.
     for half in ('x', 'y'):
         fld = f'vopd_op{half}'
-        for op, mn in sorted(VOPD_MNEM[half].items()):
-            ar = 1 if mn == 'v_dual_mov_b32' else 2
-            L.append(f'vopd_op{half}_mnem_{ar}: "{mn}" is {fld}={op} {{ }}')
+        for shp in ('mov', 'n', 'k', 'mk'):
+            ops = [o for o, m in sorted(VOPD_MNEM[half].items())
+                   if vopd_half(half, o) == shp]
+            for op in ops:
+                L.append(f'vopd_op{half}_{shp}: "{VOPD_MNEM[half][op]}" is {fld}={op} {{ }}')
         L.append('')
     L += src9_table('vopd_src0_y', 'src0y_is_vgpr', 'src0y_regidx', 'gfx11', 1)
-    # The X source with the literal marker removed.  The Y-literal forms need
-    # src0_x NOT to be a literal too -- an instruction carries at most one --
-    # and expressing that as a disjunction in the pattern leaves two of the
-    # expanded alternatives indistinguishable from other VOPD forms.
-    L += src9_table('p2v_vopd_src0_x', 'src0_is_vgpr', 'src0_regidx', 'gfx11', 1,
-                    skip_literal=True)
     L.append('@include "amdgpu_vopd_vdsty.sinc"')
     L.append('')
-    L.append('# The four source-arity combinations, each with and without a')
-    L.append('# 32-bit literal in the X half.')
-    for ax in (1, 2):
-        for ay in (1, 2):
-            xs = ['vopd_vdstx', 'SRC0X'] + (['vopd_vsrc1x'] if ax == 2 else [])
-            ys = ['vopd_vdsty_reg', 'SRC0Y'] + (['vopd_vsrc1y'] if ay == 2 else [])
-            # A literal in the Y half is left undecoded: its constructor and
-            # the X-literal one overlap on an encoding that sets both markers,
-            # and SLEIGH judges them indistinguishable because a sub-table
-            # operand's coverage is not folded into the parent's pattern.  It
-            # is ~200 instructions of the corpus, which stay a length
-            # disagreement rather than becoming a wrong rendering.
-            for lit in (None, 'x'):
-                x = [t.replace('SRC0X', 'vopd_litx_imm32' if lit == 'x'
-                               else ('p2v_vopd_src0_x' if lit == 'y' else 'vop_src0'))
-                     for t in xs]
-                y = [t.replace('SRC0Y', 'vopd_litx_imm32' if lit == 'y' else 'vopd_src0_y')
-                     for t in ys]
-                w0 = [f'vopd_opx_mnem_{ax}']
-                w0.append('src0_is_vgpr=0 & src0_regidx=0xFF' if lit == 'x'
-                          else ('p2v_vopd_src0_x' if lit == 'y' else 'vop_src0'))
-                if ax == 2:
-                    w0.append('vopd_vsrc1x')
-                w0.append(f'vopd_opy_mnem_{ay}')
-                w1 = ['vopd_vdstx', 'vopd_vdsty_reg']
-                if lit == 'y':
-                    w1.append('src0y_is_vgpr=0 & src0y_regidx=0xFF')
-                else:
-                    w1.append('vopd_src0_y')
-                if ay == 2:
-                    w1.append('vopd_vsrc1y')
-                pat = ('top6=0b110010 & ' + ' & '.join(w0) + '\n       ; '
-                       + ' & '.join(w1) + (' ; vopd_litx_imm32' if lit else ''))
-                disp = ('^vopd_opx_mnem_%d" "' % ax + '", "'.join(x)
-                        + '" :: "vopd_opy_mnem_%d" "' % ay + '", "'.join(y))
-                L.append(f':{disp}\n    is {pat}\n{{\n}}')
+    L.append('# Every combination of the four X shapes and the four Y shapes,')
+    L.append('# each with and without a 32-bit literal in that half\'s src0.')
+    L.append('# The two halves share ONE literal word, so which halves name it')
+    L.append('# has to be pinned in the pattern rather than left to a sub-table:')
+    L.append('# a sub-table\'s coverage is not folded into the parent\'s pattern,')
+    L.append('# so an X-literal and a Y-literal constructor written that way')
+    L.append('# overlap on the encoding that sets both markers and SLEIGH')
+    L.append('# reports them as indistinguishable.  p3v_vopd_s0x / p3v_vopd_s0y')
+    L.append('# read the same nine bits as one field so that "this half does')
+    L.append('# not name the literal" is a single constraint.')
+    LITX, LITY = 'p3v_vopd_s0x', 'p3v_vopd_s0y'
+    # "src0_y is not the literal marker", as nine disjoint constraints rather
+    # than one `!=`; see the p3v_s0y_g* fields in amdgpu_base.sinc.  Only the
+    # X-literal constructors need it: with it they no longer overlap the
+    # Y-literal ones, and every other pair is ordered by containment.
+    NOTLITY = '(' + ' | '.join(['p3v_s0y_g8=1']
+                               + ['p3v_s0y_g%d=%d' % (k, (1 << (8 - k)) - 2)
+                                  for k in range(7, -1, -1)]) + ')'
+    LITNAMES = ['vopd_litx_imm32', 'p3v_lit2', 'p3v_lit3', 'p3v_lit4']
+    for sx in ('mov', 'n', 'k', 'mk'):
+        for sy in ('mov', 'n', 'k', 'mk'):
+            for lx in (False, True):
+                for ly in (False, True):
+                    lits = iter(LITNAMES)
+                    used = []
+
+                    def LIT():
+                        n = next(lits)
+                        used.append(n)
+                        return n
+
+                    # word 0 -- the X half
+                    x = ['vopd_vdstx', LIT() if lx else 'vop_src0']
+                    w0 = [f'vopd_opx_{sx}'] + ([f'{LITX}=0xFF'] if lx else [])
+                    if not lx:
+                        w0.append('vop_src0')
+                    if sx == 'k':
+                        x += ['vopd_vsrc1x', LIT()]
+                    elif sx == 'mk':
+                        x += [LIT(), 'vopd_vsrc1x']
+                    elif sx == 'n':
+                        x += ['vopd_vsrc1x']
+                    if sx != 'mov':
+                        w0.append('vopd_vsrc1x')
+                    # word 1 -- the Y half
+                    y = ['vopd_vdsty_reg', LIT() if ly else 'vopd_src0_y']
+                    w1 = ['vopd_vdstx', 'vopd_vdsty_reg'] + (
+                        [f'{LITY}=0xFF'] if ly else ([NOTLITY] if lx else []))
+                    if not ly:
+                        w1.append('vopd_src0_y')
+                    if sy == 'k':
+                        y += ['vopd_vsrc1y', LIT()]
+                    elif sy == 'mk':
+                        y += [LIT(), 'vopd_vsrc1y']
+                    elif sy == 'n':
+                        y += ['vopd_vsrc1y']
+                    if sy != 'mov':
+                        w1.append('vopd_vsrc1y')
+                    w0.append(f'vopd_opy_{sy}')
+                    pat = ('top6=0b110010 & ' + ' & '.join(w0) + '\n       ; '
+                           + ' & '.join(w1)
+                           + (' ; ' + ' & '.join(used) if used else ''))
+                    disp = (f'^vopd_opx_{sx}" "' + '", "'.join(x)
+                            + f'" :: "vopd_opy_{sy}" "' + '", "'.join(y))
+                    L.append(f':{disp}\n    is {pat}\n{{\n}}')
     return L + ['']
 
 # ------------------------------------------------------------------- SDWA
@@ -1030,40 +1097,42 @@ def variants(gen, cls, op, tpl, need, litset=(), key=''):
         # A three-token constructor for every source of every opcode compiles
         # correctly but takes the GFX10 grammar from twenty seconds to over
         # ten minutes, and nothing in 898k instructions exercises the rest.
-        for s in tpl['slots']:
-            if s[0] in SRCBITS and s[1] == 'src9' and s[2] == 1 and s[0] in litset:
-                out.append(constructor(gen, cls, op, tpl, need,
-                                       extra_w0=combos[0][0], lit=s[0]))
+        order = [n for n in ('src0', 'src1', 'src2') if n in litset
+                 and any(s[0] == n and s[1] == 'src9' and s[2] == 1
+                         for s in tpl['slots'])]
+        for i, n in enumerate(order):
+            out.append(constructor(gen, cls, op, tpl, need,
+                                   extra_w0=combos[0][0], lit=n,
+                                   litexcl=order[:i]))
     return out
 
 # ---------------------------------------------------------------- driver
+# One file per SLEIGH VARIANT, not per generation.  Four variants used to share
+# one GFX9 file with a CDNA overlay layered on top, and an overlay cannot carry
+# a second spelling for an encoding the shared file already decodes: gfx940..942
+# renamed the whole MFMA family (v_mfma_f32_16x16x4_f32 for
+# v_mfma_f32_16x16x4f32) and moved it from the accumulator file to the vector
+# file, and whichever spelling had the larger corpus share was printed on all
+# four.  Per-variant files let each print its own.
 FILES = [
     ('amdgpu_vop.sinc', 'gfx11', 'GFX11 / RDNA 3', ['gfx1100']),
     ('amdgpu_gfx10_vop.sinc', 'gfx10', 'GFX10 / RDNA 1-2', ['gfx1030']),
-    ('amdgpu_gfx9_vop.sinc', 'gfx9', 'GFX8 / GFX9 / CDNA', ['gfx803', 'gfx900', 'gfx90a', 'gfx942']),
+    ('amdgpu_gfx8_vop.sinc', 'gfx9', 'GFX8 / Volcanic Islands', ['gfx803']),
+    ('amdgpu_gfx9_vop.sinc', 'gfx9', 'GFX9 / Vega / CDNA 1', ['gfx900']),
+    ('amdgpu_gfx90a_vop.sinc', 'gfx9', 'CDNA 2 / MI200', ['gfx90a']),
+    ('amdgpu_gfx942_vop.sinc', 'gfx9', 'CDNA 3 / MI300', ['gfx942']),
 ]
-
-CDNA_NOTE = '''# This overlay is included by the gfx90a and gfx942 slaspecs on top of the
-# GFX9 grammar.  It carries the opcodes that exist ONLY on CDNA 2 and CDNA 3
-# and therefore cannot clash with anything the shared GFX9 file decodes.
-#
-# Opcodes that CDNA 2 and CDNA 3 both define but spell differently cannot live
-# here: one file cannot carry two spellings for one encoding, and gfx90a and
-# gfx942 include the same file.  Those are listed at the end of this file.
-'''
 
 def main():
     tables = json.load(open(os.path.join(HERE, 'vop_tables.json')))
     litcount = collections.Counter()
     weights = corpus_weight(litcount)
-    # One literal position per opcode: the constructors for two positions of
-    # one opcode are indistinguishable without an exclusion, and every way of
-    # writing that exclusion produces a .sla Ghidra 12.1.3 will not load.
-    best = {}
-    for (t, k, src), n in litcount.items():
-        if n > best.get((t, k), (0, None))[0]:
-            best[(t, k)] = (n, src)
-    litkeys = {(t, k, v[1]) for (t, k), v in best.items()}
+    # Every source position the corpus shows carrying a literal, not just the
+    # commonest one for each opcode: four opcodes across the corpus put the
+    # literal in two different sources, and keeping one position left those
+    # instructions decoding as a shorter instruction with `255` in place of
+    # the literal, which desynchronises everything after them.
+    litkeys = {(t, k, src) for (t, k, src) in litcount}
     tweight = collections.Counter()
     for (t, _), n in weights.items():
         tweight[t] += n
@@ -1075,30 +1144,12 @@ def main():
             for k in list(tab):
                 if k.startswith('VOP3|') and int(k.split('|')[1]) >= 0x380:
                     del tab[k]
-    written, gfx9_defined = {}, set()
-    cdna_keys = set()
-    base_targets = VARIANT_TARGETS['gfx803'] + VARIANT_TARGETS['gfx900']
-    cdna_targets = VARIANT_TARGETS['gfx90a'] + VARIANT_TARGETS['gfx942']
-    for t in cdna_targets:
-        for k in tables.get(t, {}):
-            if not any(k in tables.get(b, {}) for b in base_targets):
-                cdna_keys.add(k)
+    written = {}
     for fname, gen, title, variants_ in FILES:
         targets = [t for v in variants_ for t in VARIANT_TARGETS[v]]
-        drop = cdna_keys if fname == 'amdgpu_gfx9_vop.sinc' else set()
-        txt, dropped, defined = build_file(gen, title, targets, tables, weights, drop,
+        txt, dropped, defined = build_file(gen, title, targets, tables, weights, set(),
                                            tweight=tweight, litkeys=litkeys)
         written[fname] = txt
-        if fname == 'amdgpu_gfx9_vop.sinc':
-            gfx9_defined = defined
-    # the CDNA overlay
-    txt, dropped, _ = build_file('gfx9', 'CDNA 2 / CDNA 3 additions', cdna_targets,
-                                 tables, weights,
-                                 {k for k in set().union(*[set(tables[t]) for t in cdna_targets])
-                                  if k not in cdna_keys},
-                                 extra_note=CDNA_NOTE, tweight=tweight,
-                                 provided=gfx9_defined, litkeys=litkeys)
-    written['amdgpu_cdna.sinc'] = txt
     for f, t in written.items():
         open(os.path.join(LANG, f), 'w').write(t)
         print(f'{f}: {len(t.splitlines())} lines, '

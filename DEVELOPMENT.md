@@ -63,7 +63,12 @@ docker run --rm --platform linux/amd64 \
 - `data/languages/amdgpu_vop.sinc` -- Vector ALU instructions (VOP1, VOP2, VOP3, VOPC, VOPD)
 - `data/languages/amdgpu_memory.sinc` -- Memory instructions (SMEM, FLAT, GLOBAL, DS, BUFFER)
 - `data/languages/amdgpu_control.sinc` -- Control flow instructions
-- `data/languages/amdgpu_cdna.sinc` -- CDNA-specific instructions (gfx942)
+- `data/languages/amdgpu_gfx90a_vop.sinc`, `amdgpu_gfx942_vop.sinc` and their
+  `_memory` counterparts -- CDNA 2 and CDNA 3.  Each SLEIGH variant has its own
+  vector and memory files rather than one shared GFX9 file plus an overlay: the
+  variants disagree about what several encodings are called (CDNA 3 spells the
+  cache bits `sc0`/`nt`/`sc1` where Vega spells them `glc`/`slc`/`scc`, and
+  renamed the MFMA family), and one file cannot carry two spellings
 - `data/languages/amdgpu_gfx1100.slaspec` -- Top-level spec for RDNA 3
 - `data/languages/amdgpu_gfx942.slaspec` -- Top-level spec for CDNA 3
 - `src/main/java/amdgpu/AmdgpuLoader.java` -- Custom ELF loader for AMD GPU code objects

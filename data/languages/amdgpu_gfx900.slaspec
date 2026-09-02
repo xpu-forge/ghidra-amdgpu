@@ -8,6 +8,10 @@
 # - SOP2 opcodes differ (s_and_b32=12, s_mul_i32=36, etc.)
 # - VOP2/VOPC/VOP3 opcodes differ
 # - Kernarg base in S[4:5] instead of S[0:1]
+#
+# Serves gfx900..gfx90c, CDNA 1 (gfx908) included.  gfx803, gfx90a and gfx942
+# have their own vector and memory files: they disagree with this one about
+# what several encodings are called.
 # ============================================================================
 
 @include "amdgpu_base.sinc"

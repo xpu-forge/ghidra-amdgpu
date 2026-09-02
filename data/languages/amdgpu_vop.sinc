@@ -892,7 +892,6 @@ define pcodeop VOP_V_RCP_F64;
 define pcodeop VOP_V_RCP_IFLAG_F32;
 define pcodeop VOP_V_READFIRSTLANE_B32;
 define pcodeop VOP_V_READLANE_B32;
-define pcodeop VOP_V_READLANE_B32_CARRY;
 define pcodeop VOP_V_RNDNE_F16;
 define pcodeop VOP_V_RNDNE_F32;
 define pcodeop VOP_V_RNDNE_F64;
@@ -1391,7 +1390,8 @@ define pcodeop VOP_V_XOR_B32;
 :V_CMPX_CLASS_F32 p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0xfe & p2v_a0open & p2v_a0close ; p2v_n0pre & vop3_src0 & vop3_src1 { VOP_V_CMPX_CLASS_F32(vop3_src0, vop3_src1); }
 :V_CMPX_CLASS_F64 p2v_n0pre^p2v_a0open^vop3_src0_64^p2v_a0close, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0xff & p2v_a0open & p2v_a0close ; p2v_n0pre & vop3_src0_64 & vop3_src1 { VOP_V_CMPX_CLASS_F64(vop3_src0_64, vop3_src1); }
 :V_CNDMASK_B32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x101 & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & vop3_src2 { vop3w0_vdst = VOP_V_CNDMASK_B32(vop3_src0, vop3_src1, vop3_src2); }
-:V_CNDMASK_B32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, vopd_litx_imm32, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x101 & vop3w0_vdst & p2v_a0open & p2v_a0close ; p2v_n0pre & vop3_src0 & vop3_src2 & vop3_s1_hi=0 & vop3_s1_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_CNDMASK_B32(vop3_src0, p2v_litval, vop3_src2); }
+:V_CNDMASK_B32 vop3w0_vdst, vopd_litx_imm32, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x101 & vop3w0_vdst & p2v_a1open & p2v_a1close ; p2v_n1pre & vop3_src1 & vop3_src2 & vop3_s0_hi=0 & vop3_s0_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_CNDMASK_B32(p2v_litval, vop3_src1, vop3_src2); }
+:V_CNDMASK_B32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, vopd_litx_imm32, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x101 & vop3w0_vdst & p2v_a0open & p2v_a0close ; p2v_n0pre & vop3_src0 & vop3_src2 & vop3_s1_hi=0 & vop3_s1_idx=0xFF & (p3v_v3s0_g8=1 | p3v_v3s0_g7=0 | p3v_v3s0_g6=2 | p3v_v3s0_g5=6 | p3v_v3s0_g4=14 | p3v_v3s0_g3=30 | p3v_v3s0_g2=62 | p3v_v3s0_g1=126 | p3v_v3s0_g0=254) ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_CNDMASK_B32(vop3_src0, p2v_litval, vop3_src2); }
 :V_ADD_F32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close^p2v_clamp^p2v_omod is vop3w0_enc=0b110101 & vop3w0_op=0x103 & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close & p2v_clamp ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & p2v_omod { vop3w0_vdst = vop3_src0 f+ vop3_src1; }
 :V_SUB_F32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close^p2v_clamp^p2v_omod is vop3w0_enc=0b110101 & vop3w0_op=0x104 & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close & p2v_clamp ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & p2v_omod { vop3w0_vdst = vop3_src0 f- vop3_src1; }
 :V_SUBREV_F32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close^p2v_clamp^p2v_omod is vop3w0_enc=0b110101 & vop3w0_op=0x105 & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close & p2v_clamp ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & p2v_omod { vop3w0_vdst = vop3_src1 f- vop3_src0; }
@@ -1572,13 +1572,14 @@ define pcodeop VOP_V_XOR_B32;
 :V_LSHL_OR_B32 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x256 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_src2 { vop3w0_vdst = (vop3_src0 << (vop3_src1 & 0x1f)) | vop3_src2; }
 :V_LSHL_OR_B32 vop3w0_vdst, vop3_src0, vop3_src1, vopd_litx_imm32 is vop3w0_enc=0b110101 & vop3w0_op=0x256 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_s2_hi=0 & vop3_s2_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_LSHL_OR_B32(vop3_src0, vop3_src1, p2v_litval); }
 :V_AND_OR_B32 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x257 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_src2 { vop3w0_vdst = (vop3_src0 & vop3_src1) | vop3_src2; }
-:V_AND_OR_B32 vop3w0_vdst, vop3_src0, vop3_src1, vopd_litx_imm32 is vop3w0_enc=0b110101 & vop3w0_op=0x257 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_s2_hi=0 & vop3_s2_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_AND_OR_B32(vop3_src0, vop3_src1, p2v_litval); }
+:V_AND_OR_B32 vop3w0_vdst, vopd_litx_imm32, vop3_src1, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x257 & vop3w0_vdst ; vop3_src1 & vop3_src2 & vop3_s0_hi=0 & vop3_s0_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_AND_OR_B32(p2v_litval, vop3_src1, vop3_src2); }
+:V_AND_OR_B32 vop3w0_vdst, vop3_src0, vop3_src1, vopd_litx_imm32 is vop3w0_enc=0b110101 & vop3w0_op=0x257 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_s2_hi=0 & vop3_s2_idx=0xFF & (p3v_v3s0_g8=1 | p3v_v3s0_g7=0 | p3v_v3s0_g6=2 | p3v_v3s0_g5=6 | p3v_v3s0_g4=14 | p3v_v3s0_g3=30 | p3v_v3s0_g2=62 | p3v_v3s0_g1=126 | p3v_v3s0_g0=254) ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_AND_OR_B32(vop3_src0, vop3_src1, p2v_litval); }
 :V_OR3_B32 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x258 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_src2 { vop3w0_vdst = vop3_src0 | vop3_src1 | vop3_src2; }
 :V_OR3_B32 vop3w0_vdst, vop3_src0, vop3_src1, vopd_litx_imm32 is vop3w0_enc=0b110101 & vop3w0_op=0x258 & vop3w0_vdst ; vop3_src0 & vop3_src1 & vop3_s2_hi=0 & vop3_s2_idx=0xFF ; vopd_litx_imm32 { local p2v_litval:4 = vopd_litx_imm32; vop3w0_vdst = VOP_V_OR3_B32(vop3_src0, vop3_src1, p2v_litval); }
 :V_MAD_U32_U16 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2^p2v_opsel4^p2v_clamp is vop3w0_enc=0b110101 & vop3w0_op=0x259 & vop3w0_vdst & p2v_opsel4 & p2v_clamp ; vop3_src0 & vop3_src1 & vop3_src2 { vop3w0_vdst = VOP_V_MAD_U32_U16(vop3_src0, vop3_src1, vop3_src2); }
 :V_MAD_I32_I16 vop3w0_vdst, vop3_src0, vop3_src1, vop3_src2^p2v_opsel4^p2v_clamp is vop3w0_enc=0b110101 & vop3w0_op=0x25a & vop3w0_vdst & p2v_opsel4 & p2v_clamp ; vop3_src0 & vop3_src1 & vop3_src2 { vop3w0_vdst = VOP_V_MAD_I32_I16(vop3_src0, vop3_src1, vop3_src2); }
-:V_PERMLANE16_B32 vop3w0_vdst, vop3_src0, p2v_sdst32, vop3_src1^p2v_opsel2 is vop3w0_enc=0b110101 & vop3w0_op=0x25b & vop3w0_vdst & p2v_sdst32 & p2v_opsel2 ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_PERMLANE16_B32(vop3_src0, vop3_src1); p2v_sdst32 = VOP_V_PERMLANE16_B32_CARRY(vop3_src0, vop3_src1); }
-:V_PERMLANEX16_B32 vop3w0_vdst, vop3_src0, p2v_sdst32, vop3_src1^p2v_opsel2 is vop3w0_enc=0b110101 & vop3w0_op=0x25c & vop3w0_vdst & p2v_sdst32 & p2v_opsel2 ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_PERMLANEX16_B32(vop3_src0, vop3_src1); p2v_sdst32 = VOP_V_PERMLANEX16_B32_CARRY(vop3_src0, vop3_src1); }
+:V_PERMLANE16_B32 vop3w0_vdst, vop3_src0, vop3_src1, p2v_sdst32^p2v_opsel2 is vop3w0_enc=0b110101 & vop3w0_op=0x25b & vop3w0_vdst & p2v_sdst32 & p2v_opsel2 ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_PERMLANE16_B32(vop3_src0, vop3_src1); p2v_sdst32 = VOP_V_PERMLANE16_B32_CARRY(vop3_src0, vop3_src1); }
+:V_PERMLANEX16_B32 vop3w0_vdst, vop3_src0, vop3_src1, p2v_sdst32^p2v_opsel2 is vop3w0_enc=0b110101 & vop3w0_op=0x25c & vop3w0_vdst & p2v_sdst32 & p2v_opsel2 ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_PERMLANEX16_B32(vop3_src0, vop3_src1); p2v_sdst32 = VOP_V_PERMLANEX16_B32_CARRY(vop3_src0, vop3_src1); }
 :V_CNDMASK_B16 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close, vop3_src2 is vop3w0_enc=0b110101 & vop3w0_op=0x25d & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & vop3_src2 { vop3w0_vdst = VOP_V_CNDMASK_B16(vop3_src0, vop3_src1, vop3_src2); }
 :V_MAXMIN_F32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close, p2v_n2pre^p2v_a2open^vop3_src2^p2v_a2close^p2v_clamp^p2v_omod is vop3w0_enc=0b110101 & vop3w0_op=0x25e & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close & p2v_a2open & p2v_a2close & p2v_clamp ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & p2v_n2pre & vop3_src2 & p2v_omod { vop3w0_vdst = VOP_V_MAXMIN_F32(vop3_src0, vop3_src1, vop3_src2); }
 :V_MINMAX_F32 vop3w0_vdst, p2v_n0pre^p2v_a0open^vop3_src0^p2v_a0close, p2v_n1pre^p2v_a1open^vop3_src1^p2v_a1close, p2v_n2pre^p2v_a2open^vop3_src2^p2v_a2close^p2v_clamp^p2v_omod is vop3w0_enc=0b110101 & vop3w0_op=0x25f & vop3w0_vdst & p2v_a0open & p2v_a0close & p2v_a1open & p2v_a1close & p2v_a2open & p2v_a2close & p2v_clamp ; p2v_n0pre & vop3_src0 & p2v_n1pre & vop3_src1 & p2v_n2pre & vop3_src2 & p2v_omod { vop3w0_vdst = VOP_V_MINMAX_F32(vop3_src0, vop3_src1, vop3_src2); }
@@ -1640,7 +1641,7 @@ define pcodeop VOP_V_XOR_B32;
 :V_LSHLREV_B64 vop3_vdst_64, vop3_src0, vop3_src1_64 is vop3w0_enc=0b110101 & vop3w0_op=0x33c & vop3_vdst_64 ; vop3_src0 & vop3_src1_64 { vop3_vdst_64 = vop3_src1_64 << (vop3_src0 & 0x3f); }
 :V_LSHRREV_B64 vop3_vdst_64, vop3_src0, vop3_src1_64 is vop3w0_enc=0b110101 & vop3w0_op=0x33d & vop3_vdst_64 ; vop3_src0 & vop3_src1_64 { vop3_vdst_64 = vop3_src1_64 >> (vop3_src0 & 0x3f); }
 :V_ASHRREV_I64 vop3_vdst_64, vop3_src0, vop3_src1_64 is vop3w0_enc=0b110101 & vop3w0_op=0x33e & vop3_vdst_64 ; vop3_src0 & vop3_src1_64 { vop3_vdst_64 = VOP_V_ASHRREV_I64(vop3_src0, vop3_src1_64); }
-:V_READLANE_B32 p2v_s_vdst, vop3_src0, p2v_sdst32 is vop3w0_enc=0b110101 & vop3w0_op=0x360 & p2v_s_vdst & p2v_sdst32 ; vop3_src0 { p2v_s_vdst = VOP_V_READLANE_B32(vop3_src0); p2v_sdst32 = VOP_V_READLANE_B32_CARRY(vop3_src0); }
+:V_READLANE_B32 p2v_s_vdst, vop3_src0, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x360 & p2v_s_vdst ; vop3_src0 & vop3_src1 { p2v_s_vdst = VOP_V_READLANE_B32(vop3_src0, vop3_src1); }
 :V_AND_B16 vop3w0_vdst, vop3_src0, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x362 & vop3w0_vdst ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_AND_B16(vop3_src0, vop3_src1); }
 :V_OR_B16 vop3w0_vdst, vop3_src0, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x363 & vop3w0_vdst ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_OR_B16(vop3_src0, vop3_src1); }
 :V_XOR_B16 vop3w0_vdst, vop3_src0, vop3_src1 is vop3w0_enc=0b110101 & vop3w0_op=0x364 & vop3w0_vdst ; vop3_src0 & vop3_src1 { vop3w0_vdst = VOP_V_XOR_B16(vop3_src0, vop3_src1); }
@@ -2091,36 +2092,36 @@ define pcodeop VOP_V_XOR_B32;
 # most of the corpus's VOPD half-instructions.
 # ============================================================================
 
-vopd_opx_mnem_2: "v_dual_fmac_f32" is vopd_opx=0 { }
-vopd_opx_mnem_2: "v_dual_fmaak_f32" is vopd_opx=1 { }
-vopd_opx_mnem_2: "v_dual_fmamk_f32" is vopd_opx=2 { }
-vopd_opx_mnem_2: "v_dual_mul_f32" is vopd_opx=3 { }
-vopd_opx_mnem_2: "v_dual_add_f32" is vopd_opx=4 { }
-vopd_opx_mnem_2: "v_dual_sub_f32" is vopd_opx=5 { }
-vopd_opx_mnem_2: "v_dual_subrev_f32" is vopd_opx=6 { }
-vopd_opx_mnem_2: "v_dual_mul_dx9_zero_f32" is vopd_opx=7 { }
-vopd_opx_mnem_1: "v_dual_mov_b32" is vopd_opx=8 { }
-vopd_opx_mnem_2: "v_dual_cndmask_b32" is vopd_opx=9 { }
-vopd_opx_mnem_2: "v_dual_max_f32" is vopd_opx=10 { }
-vopd_opx_mnem_2: "v_dual_min_f32" is vopd_opx=11 { }
-vopd_opx_mnem_2: "v_dual_dot2acc_f32_f16" is vopd_opx=12 { }
+vopd_opx_mov: "v_dual_mov_b32" is vopd_opx=8 { }
+vopd_opx_n: "v_dual_fmac_f32" is vopd_opx=0 { }
+vopd_opx_n: "v_dual_mul_f32" is vopd_opx=3 { }
+vopd_opx_n: "v_dual_add_f32" is vopd_opx=4 { }
+vopd_opx_n: "v_dual_sub_f32" is vopd_opx=5 { }
+vopd_opx_n: "v_dual_subrev_f32" is vopd_opx=6 { }
+vopd_opx_n: "v_dual_mul_dx9_zero_f32" is vopd_opx=7 { }
+vopd_opx_n: "v_dual_cndmask_b32" is vopd_opx=9 { }
+vopd_opx_n: "v_dual_max_f32" is vopd_opx=10 { }
+vopd_opx_n: "v_dual_min_f32" is vopd_opx=11 { }
+vopd_opx_n: "v_dual_dot2acc_f32_f16" is vopd_opx=12 { }
+vopd_opx_k: "v_dual_fmaak_f32" is vopd_opx=1 { }
+vopd_opx_mk: "v_dual_fmamk_f32" is vopd_opx=2 { }
 
-vopd_opy_mnem_2: "v_dual_fmac_f32" is vopd_opy=0 { }
-vopd_opy_mnem_2: "v_dual_fmaak_f32" is vopd_opy=1 { }
-vopd_opy_mnem_2: "v_dual_fmamk_f32" is vopd_opy=2 { }
-vopd_opy_mnem_2: "v_dual_mul_f32" is vopd_opy=3 { }
-vopd_opy_mnem_2: "v_dual_add_f32" is vopd_opy=4 { }
-vopd_opy_mnem_2: "v_dual_sub_f32" is vopd_opy=5 { }
-vopd_opy_mnem_2: "v_dual_subrev_f32" is vopd_opy=6 { }
-vopd_opy_mnem_2: "v_dual_mul_dx9_zero_f32" is vopd_opy=7 { }
-vopd_opy_mnem_1: "v_dual_mov_b32" is vopd_opy=8 { }
-vopd_opy_mnem_2: "v_dual_cndmask_b32" is vopd_opy=9 { }
-vopd_opy_mnem_2: "v_dual_max_f32" is vopd_opy=10 { }
-vopd_opy_mnem_2: "v_dual_min_f32" is vopd_opy=11 { }
-vopd_opy_mnem_2: "v_dual_dot2acc_f32_f16" is vopd_opy=12 { }
-vopd_opy_mnem_2: "v_dual_add_nc_u32" is vopd_opy=16 { }
-vopd_opy_mnem_2: "v_dual_lshlrev_b32" is vopd_opy=17 { }
-vopd_opy_mnem_2: "v_dual_and_b32" is vopd_opy=18 { }
+vopd_opy_mov: "v_dual_mov_b32" is vopd_opy=8 { }
+vopd_opy_n: "v_dual_fmac_f32" is vopd_opy=0 { }
+vopd_opy_n: "v_dual_mul_f32" is vopd_opy=3 { }
+vopd_opy_n: "v_dual_add_f32" is vopd_opy=4 { }
+vopd_opy_n: "v_dual_sub_f32" is vopd_opy=5 { }
+vopd_opy_n: "v_dual_subrev_f32" is vopd_opy=6 { }
+vopd_opy_n: "v_dual_mul_dx9_zero_f32" is vopd_opy=7 { }
+vopd_opy_n: "v_dual_cndmask_b32" is vopd_opy=9 { }
+vopd_opy_n: "v_dual_max_f32" is vopd_opy=10 { }
+vopd_opy_n: "v_dual_min_f32" is vopd_opy=11 { }
+vopd_opy_n: "v_dual_dot2acc_f32_f16" is vopd_opy=12 { }
+vopd_opy_n: "v_dual_add_nc_u32" is vopd_opy=16 { }
+vopd_opy_n: "v_dual_lshlrev_b32" is vopd_opy=17 { }
+vopd_opy_n: "v_dual_and_b32" is vopd_opy=18 { }
+vopd_opy_k: "v_dual_fmaak_f32" is vopd_opy=1 { }
+vopd_opy_mk: "v_dual_fmamk_f32" is vopd_opy=2 { }
 
 # vopd_src0_y: 9-bit VALU source, 32-bit vector view
 vopd_src0_y: "v0" is src0y_is_vgpr=1 & src0y_regidx=0 { local o:4 = 0x0; export *[register]:4 o; }
@@ -2636,561 +2637,336 @@ vopd_src0_y: "src_scc" is src0y_is_vgpr=0 & src0y_regidx=253 { export 0:4; }
 vopd_src0_y: "src_lds_direct" is src0y_is_vgpr=0 & src0y_regidx=254 { export 0:4; }
 vopd_src0_y: "255" is src0y_is_vgpr=0 & src0y_regidx=255 { export 0:4; }
 
-# p2v_vopd_src0_x: 9-bit VALU source, 32-bit vector view
-p2v_vopd_src0_x: "v0" is src0_is_vgpr=1 & src0_regidx=0 { local o:4 = 0x0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v1" is src0_is_vgpr=1 & src0_regidx=1 { local o:4 = 0x4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v2" is src0_is_vgpr=1 & src0_regidx=2 { local o:4 = 0x8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v3" is src0_is_vgpr=1 & src0_regidx=3 { local o:4 = 0xc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v4" is src0_is_vgpr=1 & src0_regidx=4 { local o:4 = 0x10; export *[register]:4 o; }
-p2v_vopd_src0_x: "v5" is src0_is_vgpr=1 & src0_regidx=5 { local o:4 = 0x14; export *[register]:4 o; }
-p2v_vopd_src0_x: "v6" is src0_is_vgpr=1 & src0_regidx=6 { local o:4 = 0x18; export *[register]:4 o; }
-p2v_vopd_src0_x: "v7" is src0_is_vgpr=1 & src0_regidx=7 { local o:4 = 0x1c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v8" is src0_is_vgpr=1 & src0_regidx=8 { local o:4 = 0x20; export *[register]:4 o; }
-p2v_vopd_src0_x: "v9" is src0_is_vgpr=1 & src0_regidx=9 { local o:4 = 0x24; export *[register]:4 o; }
-p2v_vopd_src0_x: "v10" is src0_is_vgpr=1 & src0_regidx=10 { local o:4 = 0x28; export *[register]:4 o; }
-p2v_vopd_src0_x: "v11" is src0_is_vgpr=1 & src0_regidx=11 { local o:4 = 0x2c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v12" is src0_is_vgpr=1 & src0_regidx=12 { local o:4 = 0x30; export *[register]:4 o; }
-p2v_vopd_src0_x: "v13" is src0_is_vgpr=1 & src0_regidx=13 { local o:4 = 0x34; export *[register]:4 o; }
-p2v_vopd_src0_x: "v14" is src0_is_vgpr=1 & src0_regidx=14 { local o:4 = 0x38; export *[register]:4 o; }
-p2v_vopd_src0_x: "v15" is src0_is_vgpr=1 & src0_regidx=15 { local o:4 = 0x3c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v16" is src0_is_vgpr=1 & src0_regidx=16 { local o:4 = 0x40; export *[register]:4 o; }
-p2v_vopd_src0_x: "v17" is src0_is_vgpr=1 & src0_regidx=17 { local o:4 = 0x44; export *[register]:4 o; }
-p2v_vopd_src0_x: "v18" is src0_is_vgpr=1 & src0_regidx=18 { local o:4 = 0x48; export *[register]:4 o; }
-p2v_vopd_src0_x: "v19" is src0_is_vgpr=1 & src0_regidx=19 { local o:4 = 0x4c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v20" is src0_is_vgpr=1 & src0_regidx=20 { local o:4 = 0x50; export *[register]:4 o; }
-p2v_vopd_src0_x: "v21" is src0_is_vgpr=1 & src0_regidx=21 { local o:4 = 0x54; export *[register]:4 o; }
-p2v_vopd_src0_x: "v22" is src0_is_vgpr=1 & src0_regidx=22 { local o:4 = 0x58; export *[register]:4 o; }
-p2v_vopd_src0_x: "v23" is src0_is_vgpr=1 & src0_regidx=23 { local o:4 = 0x5c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v24" is src0_is_vgpr=1 & src0_regidx=24 { local o:4 = 0x60; export *[register]:4 o; }
-p2v_vopd_src0_x: "v25" is src0_is_vgpr=1 & src0_regidx=25 { local o:4 = 0x64; export *[register]:4 o; }
-p2v_vopd_src0_x: "v26" is src0_is_vgpr=1 & src0_regidx=26 { local o:4 = 0x68; export *[register]:4 o; }
-p2v_vopd_src0_x: "v27" is src0_is_vgpr=1 & src0_regidx=27 { local o:4 = 0x6c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v28" is src0_is_vgpr=1 & src0_regidx=28 { local o:4 = 0x70; export *[register]:4 o; }
-p2v_vopd_src0_x: "v29" is src0_is_vgpr=1 & src0_regidx=29 { local o:4 = 0x74; export *[register]:4 o; }
-p2v_vopd_src0_x: "v30" is src0_is_vgpr=1 & src0_regidx=30 { local o:4 = 0x78; export *[register]:4 o; }
-p2v_vopd_src0_x: "v31" is src0_is_vgpr=1 & src0_regidx=31 { local o:4 = 0x7c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v32" is src0_is_vgpr=1 & src0_regidx=32 { local o:4 = 0x80; export *[register]:4 o; }
-p2v_vopd_src0_x: "v33" is src0_is_vgpr=1 & src0_regidx=33 { local o:4 = 0x84; export *[register]:4 o; }
-p2v_vopd_src0_x: "v34" is src0_is_vgpr=1 & src0_regidx=34 { local o:4 = 0x88; export *[register]:4 o; }
-p2v_vopd_src0_x: "v35" is src0_is_vgpr=1 & src0_regidx=35 { local o:4 = 0x8c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v36" is src0_is_vgpr=1 & src0_regidx=36 { local o:4 = 0x90; export *[register]:4 o; }
-p2v_vopd_src0_x: "v37" is src0_is_vgpr=1 & src0_regidx=37 { local o:4 = 0x94; export *[register]:4 o; }
-p2v_vopd_src0_x: "v38" is src0_is_vgpr=1 & src0_regidx=38 { local o:4 = 0x98; export *[register]:4 o; }
-p2v_vopd_src0_x: "v39" is src0_is_vgpr=1 & src0_regidx=39 { local o:4 = 0x9c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v40" is src0_is_vgpr=1 & src0_regidx=40 { local o:4 = 0xa0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v41" is src0_is_vgpr=1 & src0_regidx=41 { local o:4 = 0xa4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v42" is src0_is_vgpr=1 & src0_regidx=42 { local o:4 = 0xa8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v43" is src0_is_vgpr=1 & src0_regidx=43 { local o:4 = 0xac; export *[register]:4 o; }
-p2v_vopd_src0_x: "v44" is src0_is_vgpr=1 & src0_regidx=44 { local o:4 = 0xb0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v45" is src0_is_vgpr=1 & src0_regidx=45 { local o:4 = 0xb4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v46" is src0_is_vgpr=1 & src0_regidx=46 { local o:4 = 0xb8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v47" is src0_is_vgpr=1 & src0_regidx=47 { local o:4 = 0xbc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v48" is src0_is_vgpr=1 & src0_regidx=48 { local o:4 = 0xc0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v49" is src0_is_vgpr=1 & src0_regidx=49 { local o:4 = 0xc4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v50" is src0_is_vgpr=1 & src0_regidx=50 { local o:4 = 0xc8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v51" is src0_is_vgpr=1 & src0_regidx=51 { local o:4 = 0xcc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v52" is src0_is_vgpr=1 & src0_regidx=52 { local o:4 = 0xd0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v53" is src0_is_vgpr=1 & src0_regidx=53 { local o:4 = 0xd4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v54" is src0_is_vgpr=1 & src0_regidx=54 { local o:4 = 0xd8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v55" is src0_is_vgpr=1 & src0_regidx=55 { local o:4 = 0xdc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v56" is src0_is_vgpr=1 & src0_regidx=56 { local o:4 = 0xe0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v57" is src0_is_vgpr=1 & src0_regidx=57 { local o:4 = 0xe4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v58" is src0_is_vgpr=1 & src0_regidx=58 { local o:4 = 0xe8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v59" is src0_is_vgpr=1 & src0_regidx=59 { local o:4 = 0xec; export *[register]:4 o; }
-p2v_vopd_src0_x: "v60" is src0_is_vgpr=1 & src0_regidx=60 { local o:4 = 0xf0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v61" is src0_is_vgpr=1 & src0_regidx=61 { local o:4 = 0xf4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v62" is src0_is_vgpr=1 & src0_regidx=62 { local o:4 = 0xf8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v63" is src0_is_vgpr=1 & src0_regidx=63 { local o:4 = 0xfc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v64" is src0_is_vgpr=1 & src0_regidx=64 { local o:4 = 0x100; export *[register]:4 o; }
-p2v_vopd_src0_x: "v65" is src0_is_vgpr=1 & src0_regidx=65 { local o:4 = 0x104; export *[register]:4 o; }
-p2v_vopd_src0_x: "v66" is src0_is_vgpr=1 & src0_regidx=66 { local o:4 = 0x108; export *[register]:4 o; }
-p2v_vopd_src0_x: "v67" is src0_is_vgpr=1 & src0_regidx=67 { local o:4 = 0x10c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v68" is src0_is_vgpr=1 & src0_regidx=68 { local o:4 = 0x110; export *[register]:4 o; }
-p2v_vopd_src0_x: "v69" is src0_is_vgpr=1 & src0_regidx=69 { local o:4 = 0x114; export *[register]:4 o; }
-p2v_vopd_src0_x: "v70" is src0_is_vgpr=1 & src0_regidx=70 { local o:4 = 0x118; export *[register]:4 o; }
-p2v_vopd_src0_x: "v71" is src0_is_vgpr=1 & src0_regidx=71 { local o:4 = 0x11c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v72" is src0_is_vgpr=1 & src0_regidx=72 { local o:4 = 0x120; export *[register]:4 o; }
-p2v_vopd_src0_x: "v73" is src0_is_vgpr=1 & src0_regidx=73 { local o:4 = 0x124; export *[register]:4 o; }
-p2v_vopd_src0_x: "v74" is src0_is_vgpr=1 & src0_regidx=74 { local o:4 = 0x128; export *[register]:4 o; }
-p2v_vopd_src0_x: "v75" is src0_is_vgpr=1 & src0_regidx=75 { local o:4 = 0x12c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v76" is src0_is_vgpr=1 & src0_regidx=76 { local o:4 = 0x130; export *[register]:4 o; }
-p2v_vopd_src0_x: "v77" is src0_is_vgpr=1 & src0_regidx=77 { local o:4 = 0x134; export *[register]:4 o; }
-p2v_vopd_src0_x: "v78" is src0_is_vgpr=1 & src0_regidx=78 { local o:4 = 0x138; export *[register]:4 o; }
-p2v_vopd_src0_x: "v79" is src0_is_vgpr=1 & src0_regidx=79 { local o:4 = 0x13c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v80" is src0_is_vgpr=1 & src0_regidx=80 { local o:4 = 0x140; export *[register]:4 o; }
-p2v_vopd_src0_x: "v81" is src0_is_vgpr=1 & src0_regidx=81 { local o:4 = 0x144; export *[register]:4 o; }
-p2v_vopd_src0_x: "v82" is src0_is_vgpr=1 & src0_regidx=82 { local o:4 = 0x148; export *[register]:4 o; }
-p2v_vopd_src0_x: "v83" is src0_is_vgpr=1 & src0_regidx=83 { local o:4 = 0x14c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v84" is src0_is_vgpr=1 & src0_regidx=84 { local o:4 = 0x150; export *[register]:4 o; }
-p2v_vopd_src0_x: "v85" is src0_is_vgpr=1 & src0_regidx=85 { local o:4 = 0x154; export *[register]:4 o; }
-p2v_vopd_src0_x: "v86" is src0_is_vgpr=1 & src0_regidx=86 { local o:4 = 0x158; export *[register]:4 o; }
-p2v_vopd_src0_x: "v87" is src0_is_vgpr=1 & src0_regidx=87 { local o:4 = 0x15c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v88" is src0_is_vgpr=1 & src0_regidx=88 { local o:4 = 0x160; export *[register]:4 o; }
-p2v_vopd_src0_x: "v89" is src0_is_vgpr=1 & src0_regidx=89 { local o:4 = 0x164; export *[register]:4 o; }
-p2v_vopd_src0_x: "v90" is src0_is_vgpr=1 & src0_regidx=90 { local o:4 = 0x168; export *[register]:4 o; }
-p2v_vopd_src0_x: "v91" is src0_is_vgpr=1 & src0_regidx=91 { local o:4 = 0x16c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v92" is src0_is_vgpr=1 & src0_regidx=92 { local o:4 = 0x170; export *[register]:4 o; }
-p2v_vopd_src0_x: "v93" is src0_is_vgpr=1 & src0_regidx=93 { local o:4 = 0x174; export *[register]:4 o; }
-p2v_vopd_src0_x: "v94" is src0_is_vgpr=1 & src0_regidx=94 { local o:4 = 0x178; export *[register]:4 o; }
-p2v_vopd_src0_x: "v95" is src0_is_vgpr=1 & src0_regidx=95 { local o:4 = 0x17c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v96" is src0_is_vgpr=1 & src0_regidx=96 { local o:4 = 0x180; export *[register]:4 o; }
-p2v_vopd_src0_x: "v97" is src0_is_vgpr=1 & src0_regidx=97 { local o:4 = 0x184; export *[register]:4 o; }
-p2v_vopd_src0_x: "v98" is src0_is_vgpr=1 & src0_regidx=98 { local o:4 = 0x188; export *[register]:4 o; }
-p2v_vopd_src0_x: "v99" is src0_is_vgpr=1 & src0_regidx=99 { local o:4 = 0x18c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v100" is src0_is_vgpr=1 & src0_regidx=100 { local o:4 = 0x190; export *[register]:4 o; }
-p2v_vopd_src0_x: "v101" is src0_is_vgpr=1 & src0_regidx=101 { local o:4 = 0x194; export *[register]:4 o; }
-p2v_vopd_src0_x: "v102" is src0_is_vgpr=1 & src0_regidx=102 { local o:4 = 0x198; export *[register]:4 o; }
-p2v_vopd_src0_x: "v103" is src0_is_vgpr=1 & src0_regidx=103 { local o:4 = 0x19c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v104" is src0_is_vgpr=1 & src0_regidx=104 { local o:4 = 0x1a0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v105" is src0_is_vgpr=1 & src0_regidx=105 { local o:4 = 0x1a4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v106" is src0_is_vgpr=1 & src0_regidx=106 { local o:4 = 0x1a8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v107" is src0_is_vgpr=1 & src0_regidx=107 { local o:4 = 0x1ac; export *[register]:4 o; }
-p2v_vopd_src0_x: "v108" is src0_is_vgpr=1 & src0_regidx=108 { local o:4 = 0x1b0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v109" is src0_is_vgpr=1 & src0_regidx=109 { local o:4 = 0x1b4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v110" is src0_is_vgpr=1 & src0_regidx=110 { local o:4 = 0x1b8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v111" is src0_is_vgpr=1 & src0_regidx=111 { local o:4 = 0x1bc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v112" is src0_is_vgpr=1 & src0_regidx=112 { local o:4 = 0x1c0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v113" is src0_is_vgpr=1 & src0_regidx=113 { local o:4 = 0x1c4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v114" is src0_is_vgpr=1 & src0_regidx=114 { local o:4 = 0x1c8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v115" is src0_is_vgpr=1 & src0_regidx=115 { local o:4 = 0x1cc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v116" is src0_is_vgpr=1 & src0_regidx=116 { local o:4 = 0x1d0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v117" is src0_is_vgpr=1 & src0_regidx=117 { local o:4 = 0x1d4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v118" is src0_is_vgpr=1 & src0_regidx=118 { local o:4 = 0x1d8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v119" is src0_is_vgpr=1 & src0_regidx=119 { local o:4 = 0x1dc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v120" is src0_is_vgpr=1 & src0_regidx=120 { local o:4 = 0x1e0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v121" is src0_is_vgpr=1 & src0_regidx=121 { local o:4 = 0x1e4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v122" is src0_is_vgpr=1 & src0_regidx=122 { local o:4 = 0x1e8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v123" is src0_is_vgpr=1 & src0_regidx=123 { local o:4 = 0x1ec; export *[register]:4 o; }
-p2v_vopd_src0_x: "v124" is src0_is_vgpr=1 & src0_regidx=124 { local o:4 = 0x1f0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v125" is src0_is_vgpr=1 & src0_regidx=125 { local o:4 = 0x1f4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v126" is src0_is_vgpr=1 & src0_regidx=126 { local o:4 = 0x1f8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v127" is src0_is_vgpr=1 & src0_regidx=127 { local o:4 = 0x1fc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v128" is src0_is_vgpr=1 & src0_regidx=128 { local o:4 = 0x200; export *[register]:4 o; }
-p2v_vopd_src0_x: "v129" is src0_is_vgpr=1 & src0_regidx=129 { local o:4 = 0x204; export *[register]:4 o; }
-p2v_vopd_src0_x: "v130" is src0_is_vgpr=1 & src0_regidx=130 { local o:4 = 0x208; export *[register]:4 o; }
-p2v_vopd_src0_x: "v131" is src0_is_vgpr=1 & src0_regidx=131 { local o:4 = 0x20c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v132" is src0_is_vgpr=1 & src0_regidx=132 { local o:4 = 0x210; export *[register]:4 o; }
-p2v_vopd_src0_x: "v133" is src0_is_vgpr=1 & src0_regidx=133 { local o:4 = 0x214; export *[register]:4 o; }
-p2v_vopd_src0_x: "v134" is src0_is_vgpr=1 & src0_regidx=134 { local o:4 = 0x218; export *[register]:4 o; }
-p2v_vopd_src0_x: "v135" is src0_is_vgpr=1 & src0_regidx=135 { local o:4 = 0x21c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v136" is src0_is_vgpr=1 & src0_regidx=136 { local o:4 = 0x220; export *[register]:4 o; }
-p2v_vopd_src0_x: "v137" is src0_is_vgpr=1 & src0_regidx=137 { local o:4 = 0x224; export *[register]:4 o; }
-p2v_vopd_src0_x: "v138" is src0_is_vgpr=1 & src0_regidx=138 { local o:4 = 0x228; export *[register]:4 o; }
-p2v_vopd_src0_x: "v139" is src0_is_vgpr=1 & src0_regidx=139 { local o:4 = 0x22c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v140" is src0_is_vgpr=1 & src0_regidx=140 { local o:4 = 0x230; export *[register]:4 o; }
-p2v_vopd_src0_x: "v141" is src0_is_vgpr=1 & src0_regidx=141 { local o:4 = 0x234; export *[register]:4 o; }
-p2v_vopd_src0_x: "v142" is src0_is_vgpr=1 & src0_regidx=142 { local o:4 = 0x238; export *[register]:4 o; }
-p2v_vopd_src0_x: "v143" is src0_is_vgpr=1 & src0_regidx=143 { local o:4 = 0x23c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v144" is src0_is_vgpr=1 & src0_regidx=144 { local o:4 = 0x240; export *[register]:4 o; }
-p2v_vopd_src0_x: "v145" is src0_is_vgpr=1 & src0_regidx=145 { local o:4 = 0x244; export *[register]:4 o; }
-p2v_vopd_src0_x: "v146" is src0_is_vgpr=1 & src0_regidx=146 { local o:4 = 0x248; export *[register]:4 o; }
-p2v_vopd_src0_x: "v147" is src0_is_vgpr=1 & src0_regidx=147 { local o:4 = 0x24c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v148" is src0_is_vgpr=1 & src0_regidx=148 { local o:4 = 0x250; export *[register]:4 o; }
-p2v_vopd_src0_x: "v149" is src0_is_vgpr=1 & src0_regidx=149 { local o:4 = 0x254; export *[register]:4 o; }
-p2v_vopd_src0_x: "v150" is src0_is_vgpr=1 & src0_regidx=150 { local o:4 = 0x258; export *[register]:4 o; }
-p2v_vopd_src0_x: "v151" is src0_is_vgpr=1 & src0_regidx=151 { local o:4 = 0x25c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v152" is src0_is_vgpr=1 & src0_regidx=152 { local o:4 = 0x260; export *[register]:4 o; }
-p2v_vopd_src0_x: "v153" is src0_is_vgpr=1 & src0_regidx=153 { local o:4 = 0x264; export *[register]:4 o; }
-p2v_vopd_src0_x: "v154" is src0_is_vgpr=1 & src0_regidx=154 { local o:4 = 0x268; export *[register]:4 o; }
-p2v_vopd_src0_x: "v155" is src0_is_vgpr=1 & src0_regidx=155 { local o:4 = 0x26c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v156" is src0_is_vgpr=1 & src0_regidx=156 { local o:4 = 0x270; export *[register]:4 o; }
-p2v_vopd_src0_x: "v157" is src0_is_vgpr=1 & src0_regidx=157 { local o:4 = 0x274; export *[register]:4 o; }
-p2v_vopd_src0_x: "v158" is src0_is_vgpr=1 & src0_regidx=158 { local o:4 = 0x278; export *[register]:4 o; }
-p2v_vopd_src0_x: "v159" is src0_is_vgpr=1 & src0_regidx=159 { local o:4 = 0x27c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v160" is src0_is_vgpr=1 & src0_regidx=160 { local o:4 = 0x280; export *[register]:4 o; }
-p2v_vopd_src0_x: "v161" is src0_is_vgpr=1 & src0_regidx=161 { local o:4 = 0x284; export *[register]:4 o; }
-p2v_vopd_src0_x: "v162" is src0_is_vgpr=1 & src0_regidx=162 { local o:4 = 0x288; export *[register]:4 o; }
-p2v_vopd_src0_x: "v163" is src0_is_vgpr=1 & src0_regidx=163 { local o:4 = 0x28c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v164" is src0_is_vgpr=1 & src0_regidx=164 { local o:4 = 0x290; export *[register]:4 o; }
-p2v_vopd_src0_x: "v165" is src0_is_vgpr=1 & src0_regidx=165 { local o:4 = 0x294; export *[register]:4 o; }
-p2v_vopd_src0_x: "v166" is src0_is_vgpr=1 & src0_regidx=166 { local o:4 = 0x298; export *[register]:4 o; }
-p2v_vopd_src0_x: "v167" is src0_is_vgpr=1 & src0_regidx=167 { local o:4 = 0x29c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v168" is src0_is_vgpr=1 & src0_regidx=168 { local o:4 = 0x2a0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v169" is src0_is_vgpr=1 & src0_regidx=169 { local o:4 = 0x2a4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v170" is src0_is_vgpr=1 & src0_regidx=170 { local o:4 = 0x2a8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v171" is src0_is_vgpr=1 & src0_regidx=171 { local o:4 = 0x2ac; export *[register]:4 o; }
-p2v_vopd_src0_x: "v172" is src0_is_vgpr=1 & src0_regidx=172 { local o:4 = 0x2b0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v173" is src0_is_vgpr=1 & src0_regidx=173 { local o:4 = 0x2b4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v174" is src0_is_vgpr=1 & src0_regidx=174 { local o:4 = 0x2b8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v175" is src0_is_vgpr=1 & src0_regidx=175 { local o:4 = 0x2bc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v176" is src0_is_vgpr=1 & src0_regidx=176 { local o:4 = 0x2c0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v177" is src0_is_vgpr=1 & src0_regidx=177 { local o:4 = 0x2c4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v178" is src0_is_vgpr=1 & src0_regidx=178 { local o:4 = 0x2c8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v179" is src0_is_vgpr=1 & src0_regidx=179 { local o:4 = 0x2cc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v180" is src0_is_vgpr=1 & src0_regidx=180 { local o:4 = 0x2d0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v181" is src0_is_vgpr=1 & src0_regidx=181 { local o:4 = 0x2d4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v182" is src0_is_vgpr=1 & src0_regidx=182 { local o:4 = 0x2d8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v183" is src0_is_vgpr=1 & src0_regidx=183 { local o:4 = 0x2dc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v184" is src0_is_vgpr=1 & src0_regidx=184 { local o:4 = 0x2e0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v185" is src0_is_vgpr=1 & src0_regidx=185 { local o:4 = 0x2e4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v186" is src0_is_vgpr=1 & src0_regidx=186 { local o:4 = 0x2e8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v187" is src0_is_vgpr=1 & src0_regidx=187 { local o:4 = 0x2ec; export *[register]:4 o; }
-p2v_vopd_src0_x: "v188" is src0_is_vgpr=1 & src0_regidx=188 { local o:4 = 0x2f0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v189" is src0_is_vgpr=1 & src0_regidx=189 { local o:4 = 0x2f4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v190" is src0_is_vgpr=1 & src0_regidx=190 { local o:4 = 0x2f8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v191" is src0_is_vgpr=1 & src0_regidx=191 { local o:4 = 0x2fc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v192" is src0_is_vgpr=1 & src0_regidx=192 { local o:4 = 0x300; export *[register]:4 o; }
-p2v_vopd_src0_x: "v193" is src0_is_vgpr=1 & src0_regidx=193 { local o:4 = 0x304; export *[register]:4 o; }
-p2v_vopd_src0_x: "v194" is src0_is_vgpr=1 & src0_regidx=194 { local o:4 = 0x308; export *[register]:4 o; }
-p2v_vopd_src0_x: "v195" is src0_is_vgpr=1 & src0_regidx=195 { local o:4 = 0x30c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v196" is src0_is_vgpr=1 & src0_regidx=196 { local o:4 = 0x310; export *[register]:4 o; }
-p2v_vopd_src0_x: "v197" is src0_is_vgpr=1 & src0_regidx=197 { local o:4 = 0x314; export *[register]:4 o; }
-p2v_vopd_src0_x: "v198" is src0_is_vgpr=1 & src0_regidx=198 { local o:4 = 0x318; export *[register]:4 o; }
-p2v_vopd_src0_x: "v199" is src0_is_vgpr=1 & src0_regidx=199 { local o:4 = 0x31c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v200" is src0_is_vgpr=1 & src0_regidx=200 { local o:4 = 0x320; export *[register]:4 o; }
-p2v_vopd_src0_x: "v201" is src0_is_vgpr=1 & src0_regidx=201 { local o:4 = 0x324; export *[register]:4 o; }
-p2v_vopd_src0_x: "v202" is src0_is_vgpr=1 & src0_regidx=202 { local o:4 = 0x328; export *[register]:4 o; }
-p2v_vopd_src0_x: "v203" is src0_is_vgpr=1 & src0_regidx=203 { local o:4 = 0x32c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v204" is src0_is_vgpr=1 & src0_regidx=204 { local o:4 = 0x330; export *[register]:4 o; }
-p2v_vopd_src0_x: "v205" is src0_is_vgpr=1 & src0_regidx=205 { local o:4 = 0x334; export *[register]:4 o; }
-p2v_vopd_src0_x: "v206" is src0_is_vgpr=1 & src0_regidx=206 { local o:4 = 0x338; export *[register]:4 o; }
-p2v_vopd_src0_x: "v207" is src0_is_vgpr=1 & src0_regidx=207 { local o:4 = 0x33c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v208" is src0_is_vgpr=1 & src0_regidx=208 { local o:4 = 0x340; export *[register]:4 o; }
-p2v_vopd_src0_x: "v209" is src0_is_vgpr=1 & src0_regidx=209 { local o:4 = 0x344; export *[register]:4 o; }
-p2v_vopd_src0_x: "v210" is src0_is_vgpr=1 & src0_regidx=210 { local o:4 = 0x348; export *[register]:4 o; }
-p2v_vopd_src0_x: "v211" is src0_is_vgpr=1 & src0_regidx=211 { local o:4 = 0x34c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v212" is src0_is_vgpr=1 & src0_regidx=212 { local o:4 = 0x350; export *[register]:4 o; }
-p2v_vopd_src0_x: "v213" is src0_is_vgpr=1 & src0_regidx=213 { local o:4 = 0x354; export *[register]:4 o; }
-p2v_vopd_src0_x: "v214" is src0_is_vgpr=1 & src0_regidx=214 { local o:4 = 0x358; export *[register]:4 o; }
-p2v_vopd_src0_x: "v215" is src0_is_vgpr=1 & src0_regidx=215 { local o:4 = 0x35c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v216" is src0_is_vgpr=1 & src0_regidx=216 { local o:4 = 0x360; export *[register]:4 o; }
-p2v_vopd_src0_x: "v217" is src0_is_vgpr=1 & src0_regidx=217 { local o:4 = 0x364; export *[register]:4 o; }
-p2v_vopd_src0_x: "v218" is src0_is_vgpr=1 & src0_regidx=218 { local o:4 = 0x368; export *[register]:4 o; }
-p2v_vopd_src0_x: "v219" is src0_is_vgpr=1 & src0_regidx=219 { local o:4 = 0x36c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v220" is src0_is_vgpr=1 & src0_regidx=220 { local o:4 = 0x370; export *[register]:4 o; }
-p2v_vopd_src0_x: "v221" is src0_is_vgpr=1 & src0_regidx=221 { local o:4 = 0x374; export *[register]:4 o; }
-p2v_vopd_src0_x: "v222" is src0_is_vgpr=1 & src0_regidx=222 { local o:4 = 0x378; export *[register]:4 o; }
-p2v_vopd_src0_x: "v223" is src0_is_vgpr=1 & src0_regidx=223 { local o:4 = 0x37c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v224" is src0_is_vgpr=1 & src0_regidx=224 { local o:4 = 0x380; export *[register]:4 o; }
-p2v_vopd_src0_x: "v225" is src0_is_vgpr=1 & src0_regidx=225 { local o:4 = 0x384; export *[register]:4 o; }
-p2v_vopd_src0_x: "v226" is src0_is_vgpr=1 & src0_regidx=226 { local o:4 = 0x388; export *[register]:4 o; }
-p2v_vopd_src0_x: "v227" is src0_is_vgpr=1 & src0_regidx=227 { local o:4 = 0x38c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v228" is src0_is_vgpr=1 & src0_regidx=228 { local o:4 = 0x390; export *[register]:4 o; }
-p2v_vopd_src0_x: "v229" is src0_is_vgpr=1 & src0_regidx=229 { local o:4 = 0x394; export *[register]:4 o; }
-p2v_vopd_src0_x: "v230" is src0_is_vgpr=1 & src0_regidx=230 { local o:4 = 0x398; export *[register]:4 o; }
-p2v_vopd_src0_x: "v231" is src0_is_vgpr=1 & src0_regidx=231 { local o:4 = 0x39c; export *[register]:4 o; }
-p2v_vopd_src0_x: "v232" is src0_is_vgpr=1 & src0_regidx=232 { local o:4 = 0x3a0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v233" is src0_is_vgpr=1 & src0_regidx=233 { local o:4 = 0x3a4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v234" is src0_is_vgpr=1 & src0_regidx=234 { local o:4 = 0x3a8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v235" is src0_is_vgpr=1 & src0_regidx=235 { local o:4 = 0x3ac; export *[register]:4 o; }
-p2v_vopd_src0_x: "v236" is src0_is_vgpr=1 & src0_regidx=236 { local o:4 = 0x3b0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v237" is src0_is_vgpr=1 & src0_regidx=237 { local o:4 = 0x3b4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v238" is src0_is_vgpr=1 & src0_regidx=238 { local o:4 = 0x3b8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v239" is src0_is_vgpr=1 & src0_regidx=239 { local o:4 = 0x3bc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v240" is src0_is_vgpr=1 & src0_regidx=240 { local o:4 = 0x3c0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v241" is src0_is_vgpr=1 & src0_regidx=241 { local o:4 = 0x3c4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v242" is src0_is_vgpr=1 & src0_regidx=242 { local o:4 = 0x3c8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v243" is src0_is_vgpr=1 & src0_regidx=243 { local o:4 = 0x3cc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v244" is src0_is_vgpr=1 & src0_regidx=244 { local o:4 = 0x3d0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v245" is src0_is_vgpr=1 & src0_regidx=245 { local o:4 = 0x3d4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v246" is src0_is_vgpr=1 & src0_regidx=246 { local o:4 = 0x3d8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v247" is src0_is_vgpr=1 & src0_regidx=247 { local o:4 = 0x3dc; export *[register]:4 o; }
-p2v_vopd_src0_x: "v248" is src0_is_vgpr=1 & src0_regidx=248 { local o:4 = 0x3e0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v249" is src0_is_vgpr=1 & src0_regidx=249 { local o:4 = 0x3e4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v250" is src0_is_vgpr=1 & src0_regidx=250 { local o:4 = 0x3e8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v251" is src0_is_vgpr=1 & src0_regidx=251 { local o:4 = 0x3ec; export *[register]:4 o; }
-p2v_vopd_src0_x: "v252" is src0_is_vgpr=1 & src0_regidx=252 { local o:4 = 0x3f0; export *[register]:4 o; }
-p2v_vopd_src0_x: "v253" is src0_is_vgpr=1 & src0_regidx=253 { local o:4 = 0x3f4; export *[register]:4 o; }
-p2v_vopd_src0_x: "v254" is src0_is_vgpr=1 & src0_regidx=254 { local o:4 = 0x3f8; export *[register]:4 o; }
-p2v_vopd_src0_x: "v255" is src0_is_vgpr=1 & src0_regidx=255 { local o:4 = 0x3fc; export *[register]:4 o; }
-p2v_vopd_src0_x: "s0" is src0_is_vgpr=0 & src0_regidx=0 { export S0; }
-p2v_vopd_src0_x: "s1" is src0_is_vgpr=0 & src0_regidx=1 { export S1; }
-p2v_vopd_src0_x: "s2" is src0_is_vgpr=0 & src0_regidx=2 { export S2; }
-p2v_vopd_src0_x: "s3" is src0_is_vgpr=0 & src0_regidx=3 { export S3; }
-p2v_vopd_src0_x: "s4" is src0_is_vgpr=0 & src0_regidx=4 { export S4; }
-p2v_vopd_src0_x: "s5" is src0_is_vgpr=0 & src0_regidx=5 { export S5; }
-p2v_vopd_src0_x: "s6" is src0_is_vgpr=0 & src0_regidx=6 { export S6; }
-p2v_vopd_src0_x: "s7" is src0_is_vgpr=0 & src0_regidx=7 { export S7; }
-p2v_vopd_src0_x: "s8" is src0_is_vgpr=0 & src0_regidx=8 { export S8; }
-p2v_vopd_src0_x: "s9" is src0_is_vgpr=0 & src0_regidx=9 { export S9; }
-p2v_vopd_src0_x: "s10" is src0_is_vgpr=0 & src0_regidx=10 { export S10; }
-p2v_vopd_src0_x: "s11" is src0_is_vgpr=0 & src0_regidx=11 { export S11; }
-p2v_vopd_src0_x: "s12" is src0_is_vgpr=0 & src0_regidx=12 { export S12; }
-p2v_vopd_src0_x: "s13" is src0_is_vgpr=0 & src0_regidx=13 { export S13; }
-p2v_vopd_src0_x: "s14" is src0_is_vgpr=0 & src0_regidx=14 { export S14; }
-p2v_vopd_src0_x: "s15" is src0_is_vgpr=0 & src0_regidx=15 { export S15; }
-p2v_vopd_src0_x: "s16" is src0_is_vgpr=0 & src0_regidx=16 { export S16; }
-p2v_vopd_src0_x: "s17" is src0_is_vgpr=0 & src0_regidx=17 { export S17; }
-p2v_vopd_src0_x: "s18" is src0_is_vgpr=0 & src0_regidx=18 { export S18; }
-p2v_vopd_src0_x: "s19" is src0_is_vgpr=0 & src0_regidx=19 { export S19; }
-p2v_vopd_src0_x: "s20" is src0_is_vgpr=0 & src0_regidx=20 { export S20; }
-p2v_vopd_src0_x: "s21" is src0_is_vgpr=0 & src0_regidx=21 { export S21; }
-p2v_vopd_src0_x: "s22" is src0_is_vgpr=0 & src0_regidx=22 { export S22; }
-p2v_vopd_src0_x: "s23" is src0_is_vgpr=0 & src0_regidx=23 { export S23; }
-p2v_vopd_src0_x: "s24" is src0_is_vgpr=0 & src0_regidx=24 { export S24; }
-p2v_vopd_src0_x: "s25" is src0_is_vgpr=0 & src0_regidx=25 { export S25; }
-p2v_vopd_src0_x: "s26" is src0_is_vgpr=0 & src0_regidx=26 { export S26; }
-p2v_vopd_src0_x: "s27" is src0_is_vgpr=0 & src0_regidx=27 { export S27; }
-p2v_vopd_src0_x: "s28" is src0_is_vgpr=0 & src0_regidx=28 { export S28; }
-p2v_vopd_src0_x: "s29" is src0_is_vgpr=0 & src0_regidx=29 { export S29; }
-p2v_vopd_src0_x: "s30" is src0_is_vgpr=0 & src0_regidx=30 { export S30; }
-p2v_vopd_src0_x: "s31" is src0_is_vgpr=0 & src0_regidx=31 { export S31; }
-p2v_vopd_src0_x: "s32" is src0_is_vgpr=0 & src0_regidx=32 { export S32; }
-p2v_vopd_src0_x: "s33" is src0_is_vgpr=0 & src0_regidx=33 { export S33; }
-p2v_vopd_src0_x: "s34" is src0_is_vgpr=0 & src0_regidx=34 { export S34; }
-p2v_vopd_src0_x: "s35" is src0_is_vgpr=0 & src0_regidx=35 { export S35; }
-p2v_vopd_src0_x: "s36" is src0_is_vgpr=0 & src0_regidx=36 { export S36; }
-p2v_vopd_src0_x: "s37" is src0_is_vgpr=0 & src0_regidx=37 { export S37; }
-p2v_vopd_src0_x: "s38" is src0_is_vgpr=0 & src0_regidx=38 { export S38; }
-p2v_vopd_src0_x: "s39" is src0_is_vgpr=0 & src0_regidx=39 { export S39; }
-p2v_vopd_src0_x: "s40" is src0_is_vgpr=0 & src0_regidx=40 { export S40; }
-p2v_vopd_src0_x: "s41" is src0_is_vgpr=0 & src0_regidx=41 { export S41; }
-p2v_vopd_src0_x: "s42" is src0_is_vgpr=0 & src0_regidx=42 { export S42; }
-p2v_vopd_src0_x: "s43" is src0_is_vgpr=0 & src0_regidx=43 { export S43; }
-p2v_vopd_src0_x: "s44" is src0_is_vgpr=0 & src0_regidx=44 { export S44; }
-p2v_vopd_src0_x: "s45" is src0_is_vgpr=0 & src0_regidx=45 { export S45; }
-p2v_vopd_src0_x: "s46" is src0_is_vgpr=0 & src0_regidx=46 { export S46; }
-p2v_vopd_src0_x: "s47" is src0_is_vgpr=0 & src0_regidx=47 { export S47; }
-p2v_vopd_src0_x: "s48" is src0_is_vgpr=0 & src0_regidx=48 { export S48; }
-p2v_vopd_src0_x: "s49" is src0_is_vgpr=0 & src0_regidx=49 { export S49; }
-p2v_vopd_src0_x: "s50" is src0_is_vgpr=0 & src0_regidx=50 { export S50; }
-p2v_vopd_src0_x: "s51" is src0_is_vgpr=0 & src0_regidx=51 { export S51; }
-p2v_vopd_src0_x: "s52" is src0_is_vgpr=0 & src0_regidx=52 { export S52; }
-p2v_vopd_src0_x: "s53" is src0_is_vgpr=0 & src0_regidx=53 { export S53; }
-p2v_vopd_src0_x: "s54" is src0_is_vgpr=0 & src0_regidx=54 { export S54; }
-p2v_vopd_src0_x: "s55" is src0_is_vgpr=0 & src0_regidx=55 { export S55; }
-p2v_vopd_src0_x: "s56" is src0_is_vgpr=0 & src0_regidx=56 { export S56; }
-p2v_vopd_src0_x: "s57" is src0_is_vgpr=0 & src0_regidx=57 { export S57; }
-p2v_vopd_src0_x: "s58" is src0_is_vgpr=0 & src0_regidx=58 { export S58; }
-p2v_vopd_src0_x: "s59" is src0_is_vgpr=0 & src0_regidx=59 { export S59; }
-p2v_vopd_src0_x: "s60" is src0_is_vgpr=0 & src0_regidx=60 { export S60; }
-p2v_vopd_src0_x: "s61" is src0_is_vgpr=0 & src0_regidx=61 { export S61; }
-p2v_vopd_src0_x: "s62" is src0_is_vgpr=0 & src0_regidx=62 { export S62; }
-p2v_vopd_src0_x: "s63" is src0_is_vgpr=0 & src0_regidx=63 { export S63; }
-p2v_vopd_src0_x: "s64" is src0_is_vgpr=0 & src0_regidx=64 { export S64; }
-p2v_vopd_src0_x: "s65" is src0_is_vgpr=0 & src0_regidx=65 { export S65; }
-p2v_vopd_src0_x: "s66" is src0_is_vgpr=0 & src0_regidx=66 { export S66; }
-p2v_vopd_src0_x: "s67" is src0_is_vgpr=0 & src0_regidx=67 { export S67; }
-p2v_vopd_src0_x: "s68" is src0_is_vgpr=0 & src0_regidx=68 { export S68; }
-p2v_vopd_src0_x: "s69" is src0_is_vgpr=0 & src0_regidx=69 { export S69; }
-p2v_vopd_src0_x: "s70" is src0_is_vgpr=0 & src0_regidx=70 { export S70; }
-p2v_vopd_src0_x: "s71" is src0_is_vgpr=0 & src0_regidx=71 { export S71; }
-p2v_vopd_src0_x: "s72" is src0_is_vgpr=0 & src0_regidx=72 { export S72; }
-p2v_vopd_src0_x: "s73" is src0_is_vgpr=0 & src0_regidx=73 { export S73; }
-p2v_vopd_src0_x: "s74" is src0_is_vgpr=0 & src0_regidx=74 { export S74; }
-p2v_vopd_src0_x: "s75" is src0_is_vgpr=0 & src0_regidx=75 { export S75; }
-p2v_vopd_src0_x: "s76" is src0_is_vgpr=0 & src0_regidx=76 { export S76; }
-p2v_vopd_src0_x: "s77" is src0_is_vgpr=0 & src0_regidx=77 { export S77; }
-p2v_vopd_src0_x: "s78" is src0_is_vgpr=0 & src0_regidx=78 { export S78; }
-p2v_vopd_src0_x: "s79" is src0_is_vgpr=0 & src0_regidx=79 { export S79; }
-p2v_vopd_src0_x: "s80" is src0_is_vgpr=0 & src0_regidx=80 { export S80; }
-p2v_vopd_src0_x: "s81" is src0_is_vgpr=0 & src0_regidx=81 { export S81; }
-p2v_vopd_src0_x: "s82" is src0_is_vgpr=0 & src0_regidx=82 { export S82; }
-p2v_vopd_src0_x: "s83" is src0_is_vgpr=0 & src0_regidx=83 { export S83; }
-p2v_vopd_src0_x: "s84" is src0_is_vgpr=0 & src0_regidx=84 { export S84; }
-p2v_vopd_src0_x: "s85" is src0_is_vgpr=0 & src0_regidx=85 { export S85; }
-p2v_vopd_src0_x: "s86" is src0_is_vgpr=0 & src0_regidx=86 { export S86; }
-p2v_vopd_src0_x: "s87" is src0_is_vgpr=0 & src0_regidx=87 { export S87; }
-p2v_vopd_src0_x: "s88" is src0_is_vgpr=0 & src0_regidx=88 { export S88; }
-p2v_vopd_src0_x: "s89" is src0_is_vgpr=0 & src0_regidx=89 { export S89; }
-p2v_vopd_src0_x: "s90" is src0_is_vgpr=0 & src0_regidx=90 { export S90; }
-p2v_vopd_src0_x: "s91" is src0_is_vgpr=0 & src0_regidx=91 { export S91; }
-p2v_vopd_src0_x: "s92" is src0_is_vgpr=0 & src0_regidx=92 { export S92; }
-p2v_vopd_src0_x: "s93" is src0_is_vgpr=0 & src0_regidx=93 { export S93; }
-p2v_vopd_src0_x: "s94" is src0_is_vgpr=0 & src0_regidx=94 { export S94; }
-p2v_vopd_src0_x: "s95" is src0_is_vgpr=0 & src0_regidx=95 { export S95; }
-p2v_vopd_src0_x: "s96" is src0_is_vgpr=0 & src0_regidx=96 { export S96; }
-p2v_vopd_src0_x: "s97" is src0_is_vgpr=0 & src0_regidx=97 { export S97; }
-p2v_vopd_src0_x: "s98" is src0_is_vgpr=0 & src0_regidx=98 { export S98; }
-p2v_vopd_src0_x: "s99" is src0_is_vgpr=0 & src0_regidx=99 { export S99; }
-p2v_vopd_src0_x: "s100" is src0_is_vgpr=0 & src0_regidx=100 { export S100; }
-p2v_vopd_src0_x: "s101" is src0_is_vgpr=0 & src0_regidx=101 { export S101; }
-p2v_vopd_src0_x: "s102" is src0_is_vgpr=0 & src0_regidx=102 { export S102; }
-p2v_vopd_src0_x: "s103" is src0_is_vgpr=0 & src0_regidx=103 { export S103; }
-p2v_vopd_src0_x: "s104" is src0_is_vgpr=0 & src0_regidx=104 { export S104; }
-p2v_vopd_src0_x: "s105" is src0_is_vgpr=0 & src0_regidx=105 { export S105; }
-p2v_vopd_src0_x: "vcc_lo" is src0_is_vgpr=0 & src0_regidx=106 { export VCC_LO; }
-p2v_vopd_src0_x: "vcc_hi" is src0_is_vgpr=0 & src0_regidx=107 { export VCC_HI; }
-p2v_vopd_src0_x: "ttmp0" is src0_is_vgpr=0 & src0_regidx=108 { export TTMP0; }
-p2v_vopd_src0_x: "ttmp1" is src0_is_vgpr=0 & src0_regidx=109 { export TTMP1; }
-p2v_vopd_src0_x: "ttmp2" is src0_is_vgpr=0 & src0_regidx=110 { export TTMP2; }
-p2v_vopd_src0_x: "ttmp3" is src0_is_vgpr=0 & src0_regidx=111 { export TTMP3; }
-p2v_vopd_src0_x: "ttmp4" is src0_is_vgpr=0 & src0_regidx=112 { export TTMP4; }
-p2v_vopd_src0_x: "ttmp5" is src0_is_vgpr=0 & src0_regidx=113 { export TTMP5; }
-p2v_vopd_src0_x: "ttmp6" is src0_is_vgpr=0 & src0_regidx=114 { export TTMP6; }
-p2v_vopd_src0_x: "ttmp7" is src0_is_vgpr=0 & src0_regidx=115 { export TTMP7; }
-p2v_vopd_src0_x: "ttmp8" is src0_is_vgpr=0 & src0_regidx=116 { export TTMP8; }
-p2v_vopd_src0_x: "ttmp9" is src0_is_vgpr=0 & src0_regidx=117 { export TTMP9; }
-p2v_vopd_src0_x: "ttmp10" is src0_is_vgpr=0 & src0_regidx=118 { export TTMP10; }
-p2v_vopd_src0_x: "ttmp11" is src0_is_vgpr=0 & src0_regidx=119 { export TTMP11; }
-p2v_vopd_src0_x: "ttmp12" is src0_is_vgpr=0 & src0_regidx=120 { export TTMP12; }
-p2v_vopd_src0_x: "ttmp13" is src0_is_vgpr=0 & src0_regidx=121 { export TTMP13; }
-p2v_vopd_src0_x: "ttmp14" is src0_is_vgpr=0 & src0_regidx=122 { export TTMP14; }
-p2v_vopd_src0_x: "ttmp15" is src0_is_vgpr=0 & src0_regidx=123 { export TTMP15; }
-p2v_vopd_src0_x: "null" is src0_is_vgpr=0 & src0_regidx=124 { export SGPR_NULL; }
-p2v_vopd_src0_x: "m0" is src0_is_vgpr=0 & src0_regidx=125 { export M0; }
-p2v_vopd_src0_x: "exec_lo" is src0_is_vgpr=0 & src0_regidx=126 { export EXEC_LO; }
-p2v_vopd_src0_x: "exec_hi" is src0_is_vgpr=0 & src0_regidx=127 { export EXEC_HI; }
-p2v_vopd_src0_x: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:4; }
-p2v_vopd_src0_x: "1" is src0_is_vgpr=0 & src0_regidx=129 { export 1:4; }
-p2v_vopd_src0_x: "2" is src0_is_vgpr=0 & src0_regidx=130 { export 2:4; }
-p2v_vopd_src0_x: "3" is src0_is_vgpr=0 & src0_regidx=131 { export 3:4; }
-p2v_vopd_src0_x: "4" is src0_is_vgpr=0 & src0_regidx=132 { export 4:4; }
-p2v_vopd_src0_x: "5" is src0_is_vgpr=0 & src0_regidx=133 { export 5:4; }
-p2v_vopd_src0_x: "6" is src0_is_vgpr=0 & src0_regidx=134 { export 6:4; }
-p2v_vopd_src0_x: "7" is src0_is_vgpr=0 & src0_regidx=135 { export 7:4; }
-p2v_vopd_src0_x: "8" is src0_is_vgpr=0 & src0_regidx=136 { export 8:4; }
-p2v_vopd_src0_x: "9" is src0_is_vgpr=0 & src0_regidx=137 { export 9:4; }
-p2v_vopd_src0_x: "10" is src0_is_vgpr=0 & src0_regidx=138 { export 10:4; }
-p2v_vopd_src0_x: "11" is src0_is_vgpr=0 & src0_regidx=139 { export 11:4; }
-p2v_vopd_src0_x: "12" is src0_is_vgpr=0 & src0_regidx=140 { export 12:4; }
-p2v_vopd_src0_x: "13" is src0_is_vgpr=0 & src0_regidx=141 { export 13:4; }
-p2v_vopd_src0_x: "14" is src0_is_vgpr=0 & src0_regidx=142 { export 14:4; }
-p2v_vopd_src0_x: "15" is src0_is_vgpr=0 & src0_regidx=143 { export 15:4; }
-p2v_vopd_src0_x: "16" is src0_is_vgpr=0 & src0_regidx=144 { export 16:4; }
-p2v_vopd_src0_x: "17" is src0_is_vgpr=0 & src0_regidx=145 { export 17:4; }
-p2v_vopd_src0_x: "18" is src0_is_vgpr=0 & src0_regidx=146 { export 18:4; }
-p2v_vopd_src0_x: "19" is src0_is_vgpr=0 & src0_regidx=147 { export 19:4; }
-p2v_vopd_src0_x: "20" is src0_is_vgpr=0 & src0_regidx=148 { export 20:4; }
-p2v_vopd_src0_x: "21" is src0_is_vgpr=0 & src0_regidx=149 { export 21:4; }
-p2v_vopd_src0_x: "22" is src0_is_vgpr=0 & src0_regidx=150 { export 22:4; }
-p2v_vopd_src0_x: "23" is src0_is_vgpr=0 & src0_regidx=151 { export 23:4; }
-p2v_vopd_src0_x: "24" is src0_is_vgpr=0 & src0_regidx=152 { export 24:4; }
-p2v_vopd_src0_x: "25" is src0_is_vgpr=0 & src0_regidx=153 { export 25:4; }
-p2v_vopd_src0_x: "26" is src0_is_vgpr=0 & src0_regidx=154 { export 26:4; }
-p2v_vopd_src0_x: "27" is src0_is_vgpr=0 & src0_regidx=155 { export 27:4; }
-p2v_vopd_src0_x: "28" is src0_is_vgpr=0 & src0_regidx=156 { export 28:4; }
-p2v_vopd_src0_x: "29" is src0_is_vgpr=0 & src0_regidx=157 { export 29:4; }
-p2v_vopd_src0_x: "30" is src0_is_vgpr=0 & src0_regidx=158 { export 30:4; }
-p2v_vopd_src0_x: "31" is src0_is_vgpr=0 & src0_regidx=159 { export 31:4; }
-p2v_vopd_src0_x: "32" is src0_is_vgpr=0 & src0_regidx=160 { export 32:4; }
-p2v_vopd_src0_x: "33" is src0_is_vgpr=0 & src0_regidx=161 { export 33:4; }
-p2v_vopd_src0_x: "34" is src0_is_vgpr=0 & src0_regidx=162 { export 34:4; }
-p2v_vopd_src0_x: "35" is src0_is_vgpr=0 & src0_regidx=163 { export 35:4; }
-p2v_vopd_src0_x: "36" is src0_is_vgpr=0 & src0_regidx=164 { export 36:4; }
-p2v_vopd_src0_x: "37" is src0_is_vgpr=0 & src0_regidx=165 { export 37:4; }
-p2v_vopd_src0_x: "38" is src0_is_vgpr=0 & src0_regidx=166 { export 38:4; }
-p2v_vopd_src0_x: "39" is src0_is_vgpr=0 & src0_regidx=167 { export 39:4; }
-p2v_vopd_src0_x: "40" is src0_is_vgpr=0 & src0_regidx=168 { export 40:4; }
-p2v_vopd_src0_x: "41" is src0_is_vgpr=0 & src0_regidx=169 { export 41:4; }
-p2v_vopd_src0_x: "42" is src0_is_vgpr=0 & src0_regidx=170 { export 42:4; }
-p2v_vopd_src0_x: "43" is src0_is_vgpr=0 & src0_regidx=171 { export 43:4; }
-p2v_vopd_src0_x: "44" is src0_is_vgpr=0 & src0_regidx=172 { export 44:4; }
-p2v_vopd_src0_x: "45" is src0_is_vgpr=0 & src0_regidx=173 { export 45:4; }
-p2v_vopd_src0_x: "46" is src0_is_vgpr=0 & src0_regidx=174 { export 46:4; }
-p2v_vopd_src0_x: "47" is src0_is_vgpr=0 & src0_regidx=175 { export 47:4; }
-p2v_vopd_src0_x: "48" is src0_is_vgpr=0 & src0_regidx=176 { export 48:4; }
-p2v_vopd_src0_x: "49" is src0_is_vgpr=0 & src0_regidx=177 { export 49:4; }
-p2v_vopd_src0_x: "50" is src0_is_vgpr=0 & src0_regidx=178 { export 50:4; }
-p2v_vopd_src0_x: "51" is src0_is_vgpr=0 & src0_regidx=179 { export 51:4; }
-p2v_vopd_src0_x: "52" is src0_is_vgpr=0 & src0_regidx=180 { export 52:4; }
-p2v_vopd_src0_x: "53" is src0_is_vgpr=0 & src0_regidx=181 { export 53:4; }
-p2v_vopd_src0_x: "54" is src0_is_vgpr=0 & src0_regidx=182 { export 54:4; }
-p2v_vopd_src0_x: "55" is src0_is_vgpr=0 & src0_regidx=183 { export 55:4; }
-p2v_vopd_src0_x: "56" is src0_is_vgpr=0 & src0_regidx=184 { export 56:4; }
-p2v_vopd_src0_x: "57" is src0_is_vgpr=0 & src0_regidx=185 { export 57:4; }
-p2v_vopd_src0_x: "58" is src0_is_vgpr=0 & src0_regidx=186 { export 58:4; }
-p2v_vopd_src0_x: "59" is src0_is_vgpr=0 & src0_regidx=187 { export 59:4; }
-p2v_vopd_src0_x: "60" is src0_is_vgpr=0 & src0_regidx=188 { export 60:4; }
-p2v_vopd_src0_x: "61" is src0_is_vgpr=0 & src0_regidx=189 { export 61:4; }
-p2v_vopd_src0_x: "62" is src0_is_vgpr=0 & src0_regidx=190 { export 62:4; }
-p2v_vopd_src0_x: "63" is src0_is_vgpr=0 & src0_regidx=191 { export 63:4; }
-p2v_vopd_src0_x: "64" is src0_is_vgpr=0 & src0_regidx=192 { export 64:4; }
-p2v_vopd_src0_x: "-1" is src0_is_vgpr=0 & src0_regidx=193 { export 0xFFFFFFFF:4; }
-p2v_vopd_src0_x: "-2" is src0_is_vgpr=0 & src0_regidx=194 { export 0xFFFFFFFE:4; }
-p2v_vopd_src0_x: "-3" is src0_is_vgpr=0 & src0_regidx=195 { export 0xFFFFFFFD:4; }
-p2v_vopd_src0_x: "-4" is src0_is_vgpr=0 & src0_regidx=196 { export 0xFFFFFFFC:4; }
-p2v_vopd_src0_x: "-5" is src0_is_vgpr=0 & src0_regidx=197 { export 0xFFFFFFFB:4; }
-p2v_vopd_src0_x: "-6" is src0_is_vgpr=0 & src0_regidx=198 { export 0xFFFFFFFA:4; }
-p2v_vopd_src0_x: "-7" is src0_is_vgpr=0 & src0_regidx=199 { export 0xFFFFFFF9:4; }
-p2v_vopd_src0_x: "-8" is src0_is_vgpr=0 & src0_regidx=200 { export 0xFFFFFFF8:4; }
-p2v_vopd_src0_x: "-9" is src0_is_vgpr=0 & src0_regidx=201 { export 0xFFFFFFF7:4; }
-p2v_vopd_src0_x: "-10" is src0_is_vgpr=0 & src0_regidx=202 { export 0xFFFFFFF6:4; }
-p2v_vopd_src0_x: "-11" is src0_is_vgpr=0 & src0_regidx=203 { export 0xFFFFFFF5:4; }
-p2v_vopd_src0_x: "-12" is src0_is_vgpr=0 & src0_regidx=204 { export 0xFFFFFFF4:4; }
-p2v_vopd_src0_x: "-13" is src0_is_vgpr=0 & src0_regidx=205 { export 0xFFFFFFF3:4; }
-p2v_vopd_src0_x: "-14" is src0_is_vgpr=0 & src0_regidx=206 { export 0xFFFFFFF2:4; }
-p2v_vopd_src0_x: "-15" is src0_is_vgpr=0 & src0_regidx=207 { export 0xFFFFFFF1:4; }
-p2v_vopd_src0_x: "-16" is src0_is_vgpr=0 & src0_regidx=208 { export 0xFFFFFFF0:4; }
-p2v_vopd_src0_x: "209" is src0_is_vgpr=0 & src0_regidx=209 { export 0:4; }
-p2v_vopd_src0_x: "210" is src0_is_vgpr=0 & src0_regidx=210 { export 0:4; }
-p2v_vopd_src0_x: "211" is src0_is_vgpr=0 & src0_regidx=211 { export 0:4; }
-p2v_vopd_src0_x: "212" is src0_is_vgpr=0 & src0_regidx=212 { export 0:4; }
-p2v_vopd_src0_x: "213" is src0_is_vgpr=0 & src0_regidx=213 { export 0:4; }
-p2v_vopd_src0_x: "214" is src0_is_vgpr=0 & src0_regidx=214 { export 0:4; }
-p2v_vopd_src0_x: "215" is src0_is_vgpr=0 & src0_regidx=215 { export 0:4; }
-p2v_vopd_src0_x: "216" is src0_is_vgpr=0 & src0_regidx=216 { export 0:4; }
-p2v_vopd_src0_x: "217" is src0_is_vgpr=0 & src0_regidx=217 { export 0:4; }
-p2v_vopd_src0_x: "218" is src0_is_vgpr=0 & src0_regidx=218 { export 0:4; }
-p2v_vopd_src0_x: "219" is src0_is_vgpr=0 & src0_regidx=219 { export 0:4; }
-p2v_vopd_src0_x: "220" is src0_is_vgpr=0 & src0_regidx=220 { export 0:4; }
-p2v_vopd_src0_x: "221" is src0_is_vgpr=0 & src0_regidx=221 { export 0:4; }
-p2v_vopd_src0_x: "222" is src0_is_vgpr=0 & src0_regidx=222 { export 0:4; }
-p2v_vopd_src0_x: "223" is src0_is_vgpr=0 & src0_regidx=223 { export 0:4; }
-p2v_vopd_src0_x: "224" is src0_is_vgpr=0 & src0_regidx=224 { export 0:4; }
-p2v_vopd_src0_x: "225" is src0_is_vgpr=0 & src0_regidx=225 { export 0:4; }
-p2v_vopd_src0_x: "226" is src0_is_vgpr=0 & src0_regidx=226 { export 0:4; }
-p2v_vopd_src0_x: "227" is src0_is_vgpr=0 & src0_regidx=227 { export 0:4; }
-p2v_vopd_src0_x: "228" is src0_is_vgpr=0 & src0_regidx=228 { export 0:4; }
-p2v_vopd_src0_x: "229" is src0_is_vgpr=0 & src0_regidx=229 { export 0:4; }
-p2v_vopd_src0_x: "230" is src0_is_vgpr=0 & src0_regidx=230 { export 0:4; }
-p2v_vopd_src0_x: "231" is src0_is_vgpr=0 & src0_regidx=231 { export 0:4; }
-p2v_vopd_src0_x: "232" is src0_is_vgpr=0 & src0_regidx=232 { export 0:4; }
-p2v_vopd_src0_x: "233" is src0_is_vgpr=0 & src0_regidx=233 { export 0:4; }
-p2v_vopd_src0_x: "234" is src0_is_vgpr=0 & src0_regidx=234 { export 0:4; }
-p2v_vopd_src0_x: "src_shared_base" is src0_is_vgpr=0 & src0_regidx=235 { export 0:4; }
-p2v_vopd_src0_x: "src_shared_limit" is src0_is_vgpr=0 & src0_regidx=236 { export 0:4; }
-p2v_vopd_src0_x: "src_private_base" is src0_is_vgpr=0 & src0_regidx=237 { export 0:4; }
-p2v_vopd_src0_x: "src_private_limit" is src0_is_vgpr=0 & src0_regidx=238 { export 0:4; }
-p2v_vopd_src0_x: "src_pops_exiting_wave_id" is src0_is_vgpr=0 & src0_regidx=239 { export 0:4; }
-p2v_vopd_src0_x: "0.5" is src0_is_vgpr=0 & src0_regidx=240 { export 0x3F000000:4; }
-p2v_vopd_src0_x: "-0.5" is src0_is_vgpr=0 & src0_regidx=241 { export 0xBF000000:4; }
-p2v_vopd_src0_x: "1.0" is src0_is_vgpr=0 & src0_regidx=242 { export 0x3F800000:4; }
-p2v_vopd_src0_x: "-1.0" is src0_is_vgpr=0 & src0_regidx=243 { export 0xBF800000:4; }
-p2v_vopd_src0_x: "2.0" is src0_is_vgpr=0 & src0_regidx=244 { export 0x40000000:4; }
-p2v_vopd_src0_x: "-2.0" is src0_is_vgpr=0 & src0_regidx=245 { export 0xC0000000:4; }
-p2v_vopd_src0_x: "4.0" is src0_is_vgpr=0 & src0_regidx=246 { export 0x40800000:4; }
-p2v_vopd_src0_x: "-4.0" is src0_is_vgpr=0 & src0_regidx=247 { export 0xC0800000:4; }
-p2v_vopd_src0_x: "0.15915494" is src0_is_vgpr=0 & src0_regidx=248 { export 0x3E22F983:4; }
-p2v_vopd_src0_x: "249" is src0_is_vgpr=0 & src0_regidx=249 { export 0:4; }
-p2v_vopd_src0_x: "250" is src0_is_vgpr=0 & src0_regidx=250 { export 0:4; }
-p2v_vopd_src0_x: "src_vccz" is src0_is_vgpr=0 & src0_regidx=251 { export 0:4; }
-p2v_vopd_src0_x: "src_execz" is src0_is_vgpr=0 & src0_regidx=252 { export 0:4; }
-p2v_vopd_src0_x: "src_scc" is src0_is_vgpr=0 & src0_regidx=253 { export 0:4; }
-p2v_vopd_src0_x: "src_lds_direct" is src0_is_vgpr=0 & src0_regidx=254 { export 0:4; }
-
 @include "amdgpu_vopd_vdsty.sinc"
 
-# The four source-arity combinations, each with and without a
-# 32-bit literal in the X half.
-:^vopd_opx_mnem_1" "vopd_vdstx", "vop_src0" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
-    is top6=0b110010 & vopd_opx_mnem_1 & vop_src0 & vopd_opy_mnem_1
+# Every combination of the four X shapes and the four Y shapes,
+# each with and without a 32-bit literal in that half's src0.
+# The two halves share ONE literal word, so which halves name it
+# has to be pinned in the pattern rather than left to a sub-table:
+# a sub-table's coverage is not folded into the parent's pattern,
+# so an X-literal and a Y-literal constructor written that way
+# overlap on the encoding that sets both markers and SLEIGH
+# reports them as indistinguishable.  p3v_vopd_s0x / p3v_vopd_s0y
+# read the same nine bits as one field so that "this half does
+# not name the literal" is a single constraint.
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_mov
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y
 {
 }
-:^vopd_opx_mnem_1" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
-    is top6=0b110010 & vopd_opx_mnem_1 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_opy_mnem_1
-       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_litx_imm32
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32
 {
 }
-:^vopd_opx_mnem_1" "vopd_vdstx", "vop_src0" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
-    is top6=0b110010 & vopd_opx_mnem_1 & vop_src0 & vopd_opy_mnem_2
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit2
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_n
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y
 {
 }
-:^vopd_opx_mnem_1" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
-    is top6=0b110010 & vopd_opx_mnem_1 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_opy_mnem_2
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_litx_imm32", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "vopd_litx_imm32
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_k
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
 {
 }
-:^vopd_opx_mnem_2" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
-    is top6=0b110010 & vopd_opx_mnem_2 & vop_src0 & vopd_vsrc1x & vopd_opy_mnem_1
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_litx_imm32", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "vopd_litx_imm32", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vop_src0" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & vop_src0 & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mov" "vopd_vdstx", "vopd_litx_imm32" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit2", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mov & p3v_vopd_s0x=0xFF & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_mov
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y
 {
 }
-:^vopd_opx_mnem_2" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mnem_1" "vopd_vdsty_reg", "vopd_src0_y
-    is top6=0b110010 & vopd_opx_mnem_2 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_vsrc1x & vopd_opy_mnem_1
-       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_litx_imm32
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32
 {
 }
-:^vopd_opx_mnem_2" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
-    is top6=0b110010 & vopd_opx_mnem_2 & vop_src0 & vopd_vsrc1x & vopd_opy_mnem_2
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit2
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_n
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y
 {
 }
-:^vopd_opx_mnem_2" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mnem_2" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
-    is top6=0b110010 & vopd_opx_mnem_2 & src0_is_vgpr=0 & src0_regidx=0xFF & vopd_vsrc1x & vopd_opy_mnem_2
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_litx_imm32", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "vopd_litx_imm32
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_k
        ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_litx_imm32", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "vopd_litx_imm32", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vop_src0", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_n" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit2", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_n & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit2
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit3
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit3", "vopd_vsrc1y", "p3v_lit4
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3 & p3v_lit4
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vop_src0", "vopd_vsrc1x", "vopd_litx_imm32" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit2", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_k" "vopd_vdstx", "vopd_litx_imm32", "vopd_vsrc1x", "p3v_lit2" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit3", "p3v_lit4", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_k & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3 & p3v_lit4
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit2
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "vopd_src0_y
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_mov" "vopd_vdsty_reg", "p3v_lit3
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mov
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_n" "vopd_vdsty_reg", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_n
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit2
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit2", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "vopd_src0_y", "vopd_vsrc1y", "p3v_lit3
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_k" "vopd_vdsty_reg", "p3v_lit3", "vopd_vsrc1y", "p3v_lit4
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_k
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3 & p3v_lit4
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit2", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vop_src0", "vopd_litx_imm32", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit2", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & vop_src0 & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "vopd_src0_y", "p3v_lit3", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & (p3v_s0y_g8=1 | p3v_s0y_g7=0 | p3v_s0y_g6=2 | p3v_s0y_g5=6 | p3v_s0y_g4=14 | p3v_s0y_g3=30 | p3v_s0y_g2=62 | p3v_s0y_g1=126 | p3v_s0y_g0=254) & vopd_src0_y & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3
+{
+}
+:^vopd_opx_mk" "vopd_vdstx", "vopd_litx_imm32", "p3v_lit2", "vopd_vsrc1x" :: "vopd_opy_mk" "vopd_vdsty_reg", "p3v_lit3", "p3v_lit4", "vopd_vsrc1y
+    is top6=0b110010 & vopd_opx_mk & p3v_vopd_s0x=0xFF & vopd_vsrc1x & vopd_opy_mk
+       ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3 & p3v_lit4
 {
 }
 

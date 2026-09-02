@@ -97,6 +97,13 @@ SHAPES = {
     'H': dict(vdst=12, m=0, s0=0x107, s1=0,     s2=0),
     'S': dict(vdst=6,  m=8, s0=0x102, s1=0x103, s2=0x104),
     'T': dict(vdst=6,  m=8, s0=0x102, s1=0x103, s2=0),
+    # src1 as a NON-ZERO scalar.  Without these two, the only probes that
+    # decode for an opcode which rejects a VGPR in src1 are G and H, where
+    # src1 reads 0 and so renders `s0` -- the same text the unused-modifier
+    # field renders -- and the operand gets attributed to the wrong field.
+    # That is how v_readlane_b32's lane select came to be read out of word0.
+    'J': dict(vdst=6,  m=0, s0=0x102, s1=3,     s2=0),
+    'K': dict(vdst=12, m=0, s0=0x107, s1=17,    s2=0),
 }
 MODSHAPES = ('A', 'C', 'E', 'G')
 # One probe per modifier BIT, not per modifier field: setting all three negate

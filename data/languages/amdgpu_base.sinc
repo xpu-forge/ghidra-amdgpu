@@ -436,6 +436,20 @@ define token instr32(32)
     # GFX7 SMRD SDST, for the multi-register destinations (s_load_dwordx2 and up).
     p2m_smrdsd  = (15,21)
     # --- end pass2-mem ---
+    # --- pass3-vec ---
+    # FLAT word0[25].  It is outside the 7-bit opcode field and carries a
+    # cache-coherence flag on CDNA: SCC on gfx90a, SC1 on gfx940..gfx942.
+    # Vega and RDNA leave it reserved.  Nothing decoded it before, so a CDNA
+    # encoding that set it decoded and printed no modifier at all.
+    p3v_b25     = (25,25)
+    # The VOPD X source as ONE 9-bit field.  src0_is_vgpr/src0_regidx already
+    # cover the same bits, but the literal marker is a value of the pair
+    # (is_vgpr=0, regidx=0xFF), and "this half does not name the literal" can
+    # only be written as a single constraint against a single field.
+    p3v_vopd_s0x = (0,8)
+    # --- end pass3-vec ---
+
+
     # --- pass3-scalar ---
     # Fields the scalar grammar needs that had no declaration.  Bit positions
     # read off llvm-objdump one value at a time; tools/gen_salu.py carries the
@@ -593,6 +607,61 @@ define token instr32ext(32)
     p2m_solo       = (0,10)
     p2m_sohi       = (11,20)
     # --- end pass2-mem ---
+    # --- pass3-vec ---
+    # The VOPD Y source as one 9-bit field; see p3v_vopd_s0x in word0.
+    p3v_vopd_s0y   = (0,8)
+    # Suffixes of that field, for writing "src0_y is NOT the literal marker
+    # 0x0FF" as nine DISJOINT mask/value constraints instead of one `!=`.
+    # `!=` on a nine-bit field expands to 511 pattern alternatives, and one of
+    # those per constructor across the VOPD family cost 42 MiB of .sla against
+    # a 16 MiB cap.  The nine are "bit 8 is set", then for each k "bit 8 is
+    # clear, bits 7..k+1 are set and bit k is clear".
+    p3v_s0y_g0     = (0,8)
+    p3v_s0y_g1     = (1,8)
+    p3v_s0y_g2     = (2,8)
+    p3v_s0y_g3     = (3,8)
+    p3v_s0y_g4     = (4,8)
+    p3v_s0y_g5     = (5,8)
+    p3v_s0y_g6     = (6,8)
+    p3v_s0y_g7     = (7,8)
+    p3v_s0y_g8     = (8,8)
+    # The three VOP3 sources as nine-bit fields with their low bits trimmed
+    # away, one per trim depth.  They exist so that "this source is NOT the
+    # 0x0FF literal marker" can be written as nine DISJOINT mask/value
+    # constraints -- "bit 8 is set", then for each k "bit 8 is clear, bits
+    # 7..k+1 are set and bit k is clear" -- rather than as `!= 0xFF`, which
+    # expands to 511 pattern alternatives and costs megabytes of .sla.  Two
+    # sources of one opcode can each carry the literal in different
+    # instructions, and without the exclusion their constructors overlap on
+    # the encoding that marks both and SLEIGH refuses to order them.
+    p3v_v3s0_g0   = (0,8)
+    p3v_v3s0_g1   = (1,8)
+    p3v_v3s0_g2   = (2,8)
+    p3v_v3s0_g3   = (3,8)
+    p3v_v3s0_g4   = (4,8)
+    p3v_v3s0_g5   = (5,8)
+    p3v_v3s0_g6   = (6,8)
+    p3v_v3s0_g7   = (7,8)
+    p3v_v3s0_g8   = (8,8)
+    p3v_v3s1_g0   = (9,17)
+    p3v_v3s1_g1   = (10,17)
+    p3v_v3s1_g2   = (11,17)
+    p3v_v3s1_g3   = (12,17)
+    p3v_v3s1_g4   = (13,17)
+    p3v_v3s1_g5   = (14,17)
+    p3v_v3s1_g6   = (15,17)
+    p3v_v3s1_g7   = (16,17)
+    p3v_v3s1_g8   = (17,17)
+    p3v_v3s2_g0   = (18,26)
+    p3v_v3s2_g1   = (19,26)
+    p3v_v3s2_g2   = (20,26)
+    p3v_v3s2_g3   = (21,26)
+    p3v_v3s2_g4   = (22,26)
+    p3v_v3s2_g5   = (23,26)
+    p3v_v3s2_g6   = (24,26)
+    p3v_v3s2_g7   = (25,26)
+    p3v_v3s2_g8   = (26,26)
+    # --- end pass3-vec ---
 ;
 
 # Third 32-bit word, used only by VOPD-with-literal: when VOPD src0_x is the
@@ -600,6 +669,15 @@ define token instr32ext(32)
 # spans 96 bits and the third dword carries the 32-bit inline literal.
 define token instr32ext2(32)
     vopd_litx_imm32  = (0,31)
+    # --- pass3-vec ---
+    # Both VOPD halves read the SAME literal word, and v_dual_fmamk_f32 reads
+    # it alongside a src0 marker, so one constructor can print it up to four
+    # times.  A field is an operand symbol and cannot be named twice in one
+    # constructor, so the extra readings are aliases over the same 32 bits.
+    p3v_lit2         = (0,31)
+    p3v_lit3         = (0,31)
+    p3v_lit4         = (0,31)
+    # --- end pass3-vec ---
 ;
 
 # ----------------------------------------------------------------------------

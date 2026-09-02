@@ -3,13 +3,15 @@
 # Main Sleigh Specification
 #
 # GFX8 (Polaris/Fiji): RX 470/480/570/580, R9 Fury
-# Uses same encoding as GFX9 for most instructions.
+# Shares the scalar and control grammar with GFX9, but has its own vector and
+# memory files: GFX8 spells VOP2 25 v_add_u32 where GFX9 spells it
+# v_add_co_u32, and one shared file could only print one of the two.
 # ============================================================================
 
 @include "amdgpu_base.sinc"
 @include "amdgpu_operands_gfx8.sinc"
 @include "amdgpu_names.sinc"
 @include "amdgpu_gfx9_sop.sinc"
-@include "amdgpu_gfx9_vop.sinc"
-@include "amdgpu_gfx9_memory.sinc"
+@include "amdgpu_gfx8_vop.sinc"
+@include "amdgpu_gfx8_memory.sinc"
 @include "amdgpu_gfx9_control.sinc"

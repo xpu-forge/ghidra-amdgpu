@@ -190,12 +190,14 @@ data/languages/
 ├── amdgpu_vop.sinc          # GFX11 Vector ALU: VOP1, VOP2, VOP3, VOPC, VOPD
 ├── amdgpu_memory.sinc       # GFX11 Memory: SMEM, FLAT, GLOBAL, DS, BUFFER
 ├── amdgpu_control.sinc      # GFX11 Control flow: branches, barriers, S_ENDPGM
-├── amdgpu_cdna.sinc         # CDNA MFMA matrix instructions
-├── amdgpu_gfx9_*.sinc       # GFX9-specific SOP/VOP/memory/control (4 files)
+├── amdgpu_gfx8_*.sinc       # GFX8 vector and memory
+├── amdgpu_gfx9_*.sinc       # GFX9 / Vega / CDNA 1 SOP/VOP/memory/control
+├── amdgpu_gfx90a_*.sinc     # CDNA 2 vector and memory (MI200)
+├── amdgpu_gfx942_*.sinc     # CDNA 3 vector and memory (MI300)
 ├── amdgpu_gfx10_*.sinc      # GFX10-specific overrides (4 files)
 ├── amdgpu_gfx7_*.sinc       # GFX7-specific SOP/VOP/memory (3 files)
-├── amdgpu_gfx{700,803,900,942,1030,1100}.slaspec  # Per-generation specs
-├── amdgpu.ldefs             # Language definitions (6 variants)
+├── amdgpu_gfx{700,803,900,90a,942,1030,1100}.slaspec  # Per-variant specs
+├── amdgpu.ldefs             # Language definitions (7 variants)
 ├── amdgpu.cspec             # Compiler spec (calling convention, stack)
 └── amdgpu.pspec             # Processor spec (registers, context)
 

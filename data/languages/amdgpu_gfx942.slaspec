@@ -1,13 +1,19 @@
 # ============================================================================
 # AMD GPU Processor Module - gfx942 (CDNA 3 / MI300)
 # Main Sleigh Specification
+#
+# CDNA 3 has its own vector and memory grammar rather than the shared GFX9 one.
+# It renames the cache bits glc/slc/scc to sc0/nt/sc1 on every buffer and
+# global instruction, and renames the whole MFMA family
+# (v_mfma_f32_16x16x4_f32 for v_mfma_f32_16x16x4f32) while moving it from the
+# accumulator register file to the vector one.  While one file served all four
+# GFX9 variants those spellings could not coexist and gfx942 printed Vega's.
 # ============================================================================
 
 @include "amdgpu_base.sinc"
 @include "amdgpu_operands_gfx9.sinc"
 @include "amdgpu_names.sinc"
 @include "amdgpu_gfx9_sop.sinc"
-@include "amdgpu_gfx9_vop.sinc"
-@include "amdgpu_gfx9_memory.sinc"
+@include "amdgpu_gfx942_vop.sinc"
+@include "amdgpu_gfx942_memory.sinc"
 @include "amdgpu_gfx9_control.sinc"
-@include "amdgpu_cdna.sinc"

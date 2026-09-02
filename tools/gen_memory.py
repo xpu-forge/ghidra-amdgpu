@@ -2,8 +2,10 @@
 """Generate the AMD GPU memory-instruction SLEIGH from the tables that
 tools/derive_memory_tables.py reads out of llvm-18.
 
-Writes data/languages/amdgpu_gfx7_memory.sinc, amdgpu_gfx9_memory.sinc,
-amdgpu_gfx10_memory.sinc and amdgpu_memory.sinc.  Do not hand-edit those.
+Writes one file per SLEIGH variant -- amdgpu_gfx7_memory.sinc,
+amdgpu_gfx8_memory.sinc, amdgpu_gfx9_memory.sinc, amdgpu_gfx90a_memory.sinc,
+amdgpu_gfx942_memory.sinc, amdgpu_gfx10_memory.sinc and amdgpu_memory.sinc.
+Do not hand-edit those.
 
 Provenance: every opcode number, operand order, register width, offset width,
 signedness and modifier spelling emitted here came out of llvm-18 -- from its
@@ -42,6 +44,7 @@ MUBUF  = json.load(open(os.path.join(MINE, 'mubuf_table.json')))
 SMEM   = json.load(open(os.path.join(MINE, 'smem_table.json')))
 SOFF   = json.load(open(os.path.join(MINE, 'soffset_map.json')))
 GFX7   = json.load(open(os.path.join(MINE, 'gfx7_tables.json')))
+MODS   = json.load(open(os.path.join(MINE, 'modifiers.json')))
 # GFX7 is read out of llvm's ASSEMBLER, not its disassembler: LLVM ships no
 # AMDGPU disassembler for pre-GCN3.  See tools/gfx7_table.py for the field
 # positions that derivation established, three of which differ from GFX8/GFX9.
@@ -203,24 +206,82 @@ FLAT_NOSA   = {'gfx7': 0, 'gfx9': 0x7f, 'gfx10': 0x7d, 'gfx11': 0x7c}  # "off" m
 # Sub-tables are named after the bit they read (p2m_glc16, p2m_glc14, ...):
 # the same flag sits on different bits in different encoding classes on the
 # same target -- on GFX9 FLAT's GLC is word0[16] but MUBUF's is word0[14].
-FLAT_MODS   = {'gfx7':  [('glc', 16), ('slc', 17)],   # GFX7 FLAT has no offset field
-               'gfx9':  [('glc', 16), ('slc', 17)],
-               'gfx10': [('glc', 16), ('slc', 17), ('dlc', 12)],
-               'gfx11': [('glc', 14), ('slc', 15), ('dlc', 13)]}
-MUBUF_MODS  = {'gfx7':  ([('glc', 14)], [16]),   # GFX7 puts MUBUF SLC in word1[22]
-               'gfx9':  ([('glc', 14), ('slc', 17)], [16]),
-               'gfx10': ([('glc', 14), ('dlc', 15)], [16, 17])}
-SMEM_MODS   = {'gfx7':  ([('glc', 16)], [14, 15]),
-               'gfx9':  ([('glc', 16)], [14, 15]),
-               'gfx10': ([('glc', 16), ('dlc', 14)], [15]),
-               'gfx11': ([('glc', 14)], [15, 16])}
+# The modifier spellings are READ OFF llvm per subtarget by
+# tools/derive_modifiers.py, not written down here: CDNA 3 renames the same
+# three cache bits glc/slc/scc to sc0/nt/sc1, and while one hand-written table
+# per *generation* served four GFX9 subtargets, gfx940..gfx942 printed Vega's
+# spelling on every buffer and global instruction in the corpus.
+#
+# Bits that change the OPERAND LIST rather than adding a suffix are not
+# modifiers and are excluded here: FLAT/MUBUF LDS, MUBUF IDXEN/OFFEN, and the
+# offset-field sign bit that a flip of word0[12] shows up as.
+NOT_A_MOD = ('lds', 'idxen', 'offen', 'gds')
+
+# The bit whose spelling an atomic prints when GLC=1 makes it return the old
+# value.  It is a position, not a name: CDNA 3 calls it sc0.
+FLAT_RETBIT  = {'gfx7': 16, 'gfx9': 16, 'gfx10': 16, 'gfx11': 14}
+# Bits inside the modifier window that are not modifiers on this generation and
+# must therefore be pinned to zero rather than decoded and ignored.
+MUBUF_ZEROS  = {'gfx7': [16], 'gfx9': [16], 'gfx10': [16, 17]}
+SMEM_ZEROS   = {'gfx7': [14, 15], 'gfx9': [14, 15], 'gfx10': [15], 'gfx11': [15, 16]}
+
+
+def derived_mods(mcpu, cls):
+    """The trailing cache/coherence modifiers llvm prints for `cls` on `mcpu`,
+    as (spelling, bit), IN THE ORDER LLVM PRINTS THEM.
+
+    The order is not the bit order -- GFX10 and GFX11 FLAT print "glc slc dlc"
+    off bits 16, 17, 12 and 14, 15, 13 -- so it is read off a probe that sets
+    every modifier bit at once rather than inferred from the positions.
+    """
+    d = MODS.get(mcpu, {}).get(cls, {})
+    bits, order = d.get('bits', {}), d.get('order', [])
+    at = {}
+    for b, names in bits.items():
+        if len(names) != 1:
+            continue
+        t = names[0]
+        if t in NOT_A_MOD or t.startswith('offset:'):
+            continue
+        at[t] = int(b)
+    if sorted(order) != sorted(at):
+        raise SystemExit('%s/%s: modifier order %r does not cover %r'
+                         % (mcpu, cls, order, sorted(at)))
+    return [(t, at[t]) for t in order]
+
+
+# GFX7 has no disassembler in LLVM, so its modifier spellings cannot be read
+# off one: they are the GFX8 ones, which is what llvm's GFX7 *assembler*
+# accepts, and are marked as such rather than presented as measured.
+GFX7_FLAT_MODS  = [('glc', 16), ('slc', 17)]   # GFX7 FLAT has no offset field
+GFX7_MUBUF_MODS = [('glc', 14)]                # GFX7 puts MUBUF SLC in word1[22]
+GFX7_SMEM_MODS  = [('glc', 16)]
+
+
+def mods_for(gen, mcpu):
+    """(flat, mubuf, mubuf-zeros, smem, smem-zeros) for one subtarget."""
+    if gen == 'gfx7':
+        return (GFX7_FLAT_MODS, GFX7_MUBUF_MODS, MUBUF_ZEROS['gfx7'],
+                GFX7_SMEM_MODS, SMEM_ZEROS['gfx7'])
+    fm = derived_mods(mcpu, 'flat')
+    mm = derived_mods(mcpu, 'mubuf')
+    sm = derived_mods(mcpu, 'smem')
+    mz = [b for b in MUBUF_ZEROS.get(gen, []) if b not in [x[1] for x in mm]]
+    sz = [b for b in SMEM_ZEROS[gen] if b not in [x[1] for x in sm]]
+    return fm, mm, mz, sm, sz
 
 
 def subname(t, b):
     return 'p2m_%s%d' % (t, b)
 
 
-def gen_flat(gen, mcpu):
+# The single-bit fields live in amdgpu_base.sinc.  word0[25] was added in the
+# pass3-vec block there; the rest predate it and keep their names.
+def bitfield(b):
+    return 'p3v_b25' if b == 25 else 'p2m_b%d' % b
+
+
+def gen_flat(gen, mcpu, flat_mods):
     """One pass over (segment, opcode), with two axes that change the operand
     list and were both measured, not assumed:
 
@@ -236,13 +297,14 @@ def gen_flat(gen, mcpu):
     table = FLAT[mcpu]
     segf = 'flat_seg' if gen == 'gfx11' else 'flat_seg9'
     nosa, sa0 = FLAT_NOSA[gen], FLAT_SA0[gen]
-    glcbit = [b for t, b in FLAT_MODS[gen] if t == 'glc'][0]
-    tailmods = [subname(t, b) for t, b in FLAT_MODS[gen] if t != 'glc']
+    glcbit = FLAT_RETBIT[gen]
+    glctok = dict((b, t) for t, b in flat_mods).get(glcbit, 'glc')
+    tailmods = [subname(t, b) for t, b in flat_mods if b != glcbit]
     out, skipped = [], []
 
     def roles_of(txt):
         mnem, ops, extra = split_ops(txt)
-        extra = [e for e in extra if e != 'glc']
+        extra = [e for e in extra if e != glctok]
         if extra:
             return mnem, None, 'probe rendered %r' % extra
         R = []
@@ -280,9 +342,9 @@ def gen_flat(gen, mcpu):
                 r1 = None
         returns = r1 is not None and len(r1) == len(r0) + 1
         # (roles, glc-pattern, glc-display)
-        cases = [(r1, '%s=1' % ('p2m_b%d' % glcbit), '^" glc"'),
-                 (r0, '%s=0' % ('p2m_b%d' % glcbit), '')] if returns else \
-                [(r0, subname('glc', glcbit), '^' + subname('glc', glcbit))]
+        cases = [(r1, '%s=1' % bitfield(glcbit), '^" %s"' % glctok),
+                 (r0, '%s=0' % bitfield(glcbit), '')] if returns else \
+                [(r0, subname(glctok, glcbit), '^' + subname(glctok, glcbit))]
         for roles, glcpat, glcdisp in cases:
             for form in (['nosaddr'] if seg == 0 else ['nosaddr', 'saddr']):
                 disp, w1, addr = [], [], None
@@ -369,7 +431,7 @@ def gen_mubuf(gen, mcpu, mods, zeros):
         if extra:
             skipped.append((op, mnem, 'probe rendered %r' % extra)); continue
         base0 = ['flat_enc=0b111000', 'p2m_op7=0x%02X' % op] + \
-                ['p2m_b%d=0' % b for b in zeros]
+                ['%s=0' % bitfield(b) for b in zeros]
         if not ops:
             out.append(emit(mnem, [], base0 + ['p2m_b12=0', 'p2m_b13=0'],
                             ['flat_vaddr'], '    MemBar();'))
@@ -483,12 +545,12 @@ def gen_smem(gen, mcpu, mods, zeros):
                 disp.append(offsub); w1.append(offsub)
             if not disp:
                 out.append(emit(mnem, [], ['smem_enc=%s' % enc, 'smem_op=0x%02X' % op] +
-                                ['p2m_b%d=0' % b for b in zeros] + extrapat,
+                                ['%s=0' % bitfield(b) for b in zeros] + extrapat,
                                 ['smem_ext_offset'], '    MemBar();'))
                 continue
             disp[-1] = disp[-1] + '^' + '^'.join(ms)
             w0 = ['smem_enc=%s' % enc, 'smem_op=0x%02X' % op] + \
-                 ['p2m_b%d=0' % b for b in zeros] + extrapat + ms
+                 ['%s=0' % bitfield(b) for b in zeros] + extrapat + ms
             if sdw is not None:
                 w0.append(SD[sdw])
             if base:
@@ -594,7 +656,7 @@ def gen_subtables(gen, mcpu, flat_mods, mubuf_mods, smem_mods):
         if sub in done:
             continue
         done.add(sub)
-        L += bit_table(sub, 'p2m_b%d' % bit, text)
+        L += bit_table(sub, bitfield(bit), text)
     A('')
     A('# 64-bit DS data1 (word1[23:16]): the old grammar read this operand from')
     A('# word1[31:24], the VDST field, so ds_write2st64_b32 named the wrong')
@@ -799,15 +861,13 @@ def section(title, lines, skipped=None, note=None):
 
 def build(gen, mcpu, variants, want_mubuf=True, mubuf_only_noargs=False,
           mubuf_note=None):
-    fm = FLAT_MODS[gen]
-    mm, mz = MUBUF_MODS.get(gen, ([], []))
-    sm, sz = SMEM_MODS[gen] if gen != 'gfx7' else ([], [])
+    fm, mm, mz, sm, sz = mods_for(gen, mcpu)
     L = [HEADER_ASM if gen == 'gfx7'
          else HEADER % dict(gen=gen, variants=variants, mcpu=mcpu)]
     L += gen_subtables(gen, mcpu, fm, mm, sm)
     ds, ds_skip = gen_ds(gen, mcpu)
     L += section('DS / LDS   (word0[31:26] = 110110)', ds, ds_skip)
-    fl, fl_skip = gen_flat(gen, mcpu)
+    fl, fl_skip = gen_flat(gen, mcpu, fm)
     L += section('FLAT / GLOBAL / SCRATCH   (word0[31:26] = 110111)', fl, fl_skip)
     if want_mubuf:
         if mubuf_only_noargs:
@@ -827,8 +887,20 @@ def build(gen, mcpu, variants, want_mubuf=True, mubuf_only_noargs=False,
 
 def main():
     files = {
+        # One file per SLEIGH variant, not per generation.  The four GFX9
+        # variants do not spell the same encoding the same way -- gfx940..942
+        # renames the cache bits glc/slc/scc to sc0/nt/sc1 -- and a single
+        # shared file can only carry one spelling, so gfx942 printed Vega's on
+        # every buffer and global instruction in the corpus.
+        'amdgpu_gfx8_memory.sinc':
+            build('gfx9', 'gfx803', 'gfx801, gfx802, gfx803, gfx805, gfx810'),
         'amdgpu_gfx9_memory.sinc':
-            build('gfx9', 'gfx900', 'gfx803, gfx900, gfx90a, gfx942'),
+            build('gfx9', 'gfx900', 'gfx900, gfx902, gfx904, gfx906, gfx908, '
+                                    'gfx909, gfx90c'),
+        'amdgpu_gfx90a_memory.sinc':
+            build('gfx9', 'gfx90a', 'gfx90a'),
+        'amdgpu_gfx942_memory.sinc':
+            build('gfx9', 'gfx942', 'gfx940, gfx941, gfx942'),
         'amdgpu_gfx10_memory.sinc':
             build('gfx10', 'gfx1030', 'gfx1030'),
         'amdgpu_gfx7_memory.sinc':

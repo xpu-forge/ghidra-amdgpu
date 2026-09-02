@@ -2,22 +2,17 @@
 # AMD GPU Processor Module - gfx90a (CDNA 2 / MI200 / MI250)
 # Main Sleigh Specification
 #
-# Per GAP_AUDIT.md finding G1 (HIGH): prior to this file, CDNA 2 binaries
-# (MI200/MI250 / gfx90a) had no dedicated variant and were silently mapped
-# onto gfx900 (Vega). That alias was incorrect — CDNA 2 adds V_MFMA_F64,
-# packed-FP32 atomics, and several other MI200-only encodings.
-#
-# This slaspec layers the CDNA overlay (amdgpu_cdna.sinc) on top of the
-# GFX9 baseline, mirroring the gfx942/CDNA3 structure. CDNA 2 is a strict
-# subset of CDNA 3's MFMA family; the shared overlay covers both. Any
-# CDNA 3-only ops should be gated in amdgpu_cdna.sinc.
+# CDNA 2 has its own vector and memory grammar rather than the GFX9 one plus
+# an overlay.  An overlay cannot carry a second spelling for an encoding the
+# file underneath already decodes, and CDNA 2 disagrees with both its
+# neighbours: it prints MUBUF and FLAT bit 15/25 as `scc`, which Vega does not
+# have at all and which CDNA 3 calls `sc1`.
 # ============================================================================
 
 @include "amdgpu_base.sinc"
 @include "amdgpu_operands_gfx9.sinc"
 @include "amdgpu_names.sinc"
 @include "amdgpu_gfx9_sop.sinc"
-@include "amdgpu_gfx9_vop.sinc"
-@include "amdgpu_gfx9_memory.sinc"
+@include "amdgpu_gfx90a_vop.sinc"
+@include "amdgpu_gfx90a_memory.sinc"
 @include "amdgpu_gfx9_control.sinc"
-@include "amdgpu_cdna.sinc"

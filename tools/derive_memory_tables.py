@@ -229,13 +229,13 @@ def main():
     # a second DS sweep with non-zero offsets, to see which opcodes render the
     # paired offset0/offset1 form rather than a single offset
     dsoff = {m: {str(k): v for k, v in sorted(ds_sweep(m, 5, 7).items())}
-             for m in ('gfx900', 'gfx1030', 'gfx1100')}
+             for m in cpus}
     flat = {m: {'%d,%d,%d' % k: v for k, v in sorted(flat_sweep(m).items())}
             for m in cpus}
     mubuf = {m: {str(k): v for k, v in sorted(mubuf_sweep(m).items())} for m in cpus}
     smem = {m: {str(k): v for k, v in sorted(smem_sweep(m).items())} for m in cpus}
     soff = {m: {str(k): v for k, v in sorted(soffset_map(m).items())}
-            for m in ('gfx803', 'gfx900', 'gfx1030', 'gfx1100')}
+            for m in cpus}
     g7 = gfx7_tables(ds['gfx803'], flat['gfx803'], mubuf['gfx803'], smem['gfx803'])
     for name, obj in (('ds_table', ds), ('ds_off', dsoff), ('flat_table2', flat),
                       ('mubuf_table', mubuf), ('smem_table', smem),
