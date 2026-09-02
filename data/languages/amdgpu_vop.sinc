@@ -2969,4 +2969,3 @@ vopd_src0_y: "255" is src0y_is_vgpr=0 & src0y_regidx=255 { export 0:4; }
        ; vopd_vdstx & vopd_vdsty_reg & p3v_vopd_s0y=0xFF & vopd_vsrc1y ; vopd_litx_imm32 & p3v_lit2 & p3v_lit3 & p3v_lit4
 {
 }
-

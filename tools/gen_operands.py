@@ -530,5 +530,5 @@ def build(gen):
 if __name__ == "__main__":
     for g in GENS:
         p = os.path.join(LANG, f"amdgpu_operands_{g}.sinc")
-        open(p, "w").write(build(g))
+        open(p, "w").write(build(g).rstrip("\n") + "\n")
         print("wrote", p, len(build(g).splitlines()), "lines")

@@ -1154,7 +1154,7 @@ def main():
         ),
     }
     for fn, txt in files.items():
-        open(os.path.join(OUT, fn), "w").write(txt)
+        open(os.path.join(OUT, fn), "w").write(txt.rstrip("\n") + "\n")
         print("%-28s %d lines" % (fn, txt.count("\n")))
 
 

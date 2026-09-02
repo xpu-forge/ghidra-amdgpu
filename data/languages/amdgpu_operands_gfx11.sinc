@@ -9995,18 +9995,3 @@ delay_alu: "instid0(15) | instskip(7) | instid1(12)" is da_id0=15 & da_skip=7 & 
 delay_alu: "instid0(15) | instskip(7) | instid1(13)" is da_id0=15 & da_skip=7 & da_id1=13 { }
 delay_alu: "instid0(15) | instskip(7) | instid1(14)" is da_id0=15 & da_skip=7 & da_id1=14 { }
 delay_alu: "instid0(15) | instskip(7) | instid1(15)" is da_id0=15 & da_skip=7 & da_id1=15 { }
-
-# --- pass3-scalar ---
-# s_waitcnt display as ONE table, so the control file -- which is shared by
-# five targets -- can carry one constructor while the counter widths stay
-# per-generation.
-#
-# vmcnt is four bits before GFX9 and six from GFX9; lgkmcnt is four bits
-# before GFX10 and six from GFX10.  A counter already at its maximum is
-# omitted, except when all three are, which llvm spells out in full.  The
-# widths were read off llvm-objdump for gfx803/gfx900/gfx1030/gfx1100 and, for
-# gfx700, off the LLVM 18 assembler, which rejects `s_waitcnt vmcnt(63)` on
-# that target with "too large value for vmcnt".
-p3s_waitcnt: "vmcnt(63) expcnt(7) lgkmcnt(63)" is wc11_vm=63 & wc11_exp=7 & wc11_lgkm=63 { }
-p3s_waitcnt: waitcnt_vm^waitcnt_exp^waitcnt_lgkm is waitcnt_vm & waitcnt_exp & waitcnt_lgkm { }
-# --- end pass3-scalar ---

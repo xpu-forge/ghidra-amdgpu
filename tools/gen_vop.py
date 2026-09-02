@@ -1442,7 +1442,7 @@ def main():
         )
         written[fname] = txt
     for f, t in written.items():
-        open(os.path.join(LANG, f), "w").write(t)
+        open(os.path.join(LANG, f), "w").write(t.rstrip("\n") + "\n")
         print(
             f"{f}: {len(t.splitlines())} lines, "
             f'{sum(1 for l in t.splitlines() if l.startswith(":"))} constructors'

@@ -929,8 +929,12 @@ def build_ctl(gen):
 
 if __name__ == "__main__":
     for gen, g in GENS.items():
-        open(os.path.join(LANG, g["sop"]), "w").write(build_sop(gen))
+        open(os.path.join(LANG, g["sop"]), "w").write(
+            build_sop(gen).rstrip("\n") + "\n"
+        )
         print("wrote", g["sop"])
         if g["control"]:
-            open(os.path.join(LANG, g["control"]), "w").write(build_ctl(gen))
+            open(os.path.join(LANG, g["control"]), "w").write(
+                build_ctl(gen).rstrip("\n") + "\n"
+            )
             print("wrote", g["control"])
