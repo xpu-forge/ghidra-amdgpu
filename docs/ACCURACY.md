@@ -49,41 +49,51 @@ is character-for-character identical after the two normalisations described
 below; anything else is a defect, including a right mnemonic with a wrong
 register.
 
-| | before | pass 1 | pass 2 |
-|---|---:|---:|---:|
-| **overall** | **17.96%** | **76.93%** | **98.74%** |
+| | before | pass 1 | pass 2 | pass 3 |
+|---|---:|---:|---:|---:|
+| **overall** | **17.96%** | **76.93%** | **98.74%** | **100.00%** |
+
+**898,084 of 898,084 instructions render exactly as llvm-objdump does**, across
+all 11 families and all 6 measurable variants, with zero distinct mismatch
+shapes. The pass-3 column was measured on the merged tree in a separate Ghidra
+install, not assembled from the two halves' self-reported figures.
+
+Two caveats that the 100% does not cover, and that no future number will:
+`gfx700` is **not in it** -- LLVM ships no pre-GCN3 disassembler, so its 6 code
+objects are unmeasured rather than passing -- and `gfx803`'s share of the corpus
+is 125 instructions, too few to carry weight on its own.
 
 Pass 2 ran as two independent efforts against the same corpus and harness --
 one on the memory families, one on the vector families -- and each measured
 ~88% on its own because the other's families were its entire remaining gap.
 The figure above is the merged tree, measured after both landed. Where a
 column below reads "pass 2 (memory)" or "pass 2 (vector)" it is that half in
-isolation; the merged number is the one that describes the shipped grammar.
+isolation. The pass-3 column describes the shipped grammar.
 
-| SLEIGH variant | n | before | pass 1 | merged |
-|---|---:|---:|---:|---:|
-| gfx900 | 323,932 | 14.4% | 73.7% | 99.4% |
-| gfx1030 | 252,537 | 19.8% | 80.0% | 98.0% |
-| gfx1100 | 167,654 | 24.4% | 83.8% | 99.2% |
-| gfx90a | 81,852 | 17.2% | 81.4% | 99.6% |
-| gfx942 | 71,984 | 13.7% | 59.7% | 96.4% |
-| gfx803 | 125 | 20.0% | 60.8% | 72.0% |
+| SLEIGH variant | n | before | pass 1 | pass 2 | pass 3 |
+|---|---:|---:|---:|---:|---:|
+| gfx900 | 323,932 | 14.4% | 73.7% | 99.4% | **100.0%** |
+| gfx1030 | 252,537 | 19.8% | 80.0% | 98.0% | **100.0%** |
+| gfx1100 | 167,654 | 24.4% | 83.8% | 99.2% | **100.0%** |
+| gfx90a | 81,852 | 17.2% | 81.4% | 99.6% | **100.0%** |
+| gfx942 | 71,984 | 13.7% | 59.7% | 96.4% | **100.0%** |
+| gfx803 | 125 | 20.0% | 60.8% | 72.0% | **100.0%** |
 
-| instruction family | n | before | pass 1 | merged |
-|---|---:|---:|---:|---:|
-| VALU (VOP1/2/3) | 456,155 | 10.9% | 82.3% | 100.0% |
-| SOPP / control | 156,245 | 39.7% | 96.2% | 96.2% |
-| SALU (SOP1/2/K) | 139,425 | 32.8% | 98.2% | 98.2% |
-| **DS / LDS** | 72,610 | 0.0% | 5.0% | **100.0%** |
-| **FLAT / GLOBAL / SCRATCH** | 21,796 | 0.0% | 34.0% | **99.9%** |
-| VOPC | 17,339 | 0.1% | 12.8% | 100.0% |
-| SOPC | 12,329 | 19.4% | 99.5% | 99.5% |
-| **MUBUF / MTBUF** | 11,175 | 3.4% | 3.4% | **83.6%** |
-| MFMA | 4,180 | 0.0% | 0.0% | 83.0% |
-| **SMEM** | 3,946 | 0.0% | 20.5% | **100.0%** |
-| VOPD | 2,884 | 45.2% | 47.1% | 93.0% |
+| instruction family | n | before | pass 1 | pass 2 | pass 3 |
+|---|---:|---:|---:|---:|---:|
+| VALU (VOP1/2/3) | 456,155 | 10.9% | 82.3% | 100.0% | **100.0%** |
+| SOPP / control | 156,245 | 39.7% | 96.2% | 96.2% | **100.0%** |
+| SALU (SOP1/2/K) | 139,425 | 32.8% | 98.2% | 98.2% | **100.0%** |
+| **DS / LDS** | 72,610 | 0.0% | 5.0% | **100.0%** | **100.0%** |
+| **FLAT / GLOBAL / SCRATCH** | 21,796 | 0.0% | 34.0% | **99.9%** | **100.0%** |
+| VOPC | 17,339 | 0.1% | 12.8% | 100.0% | **100.0%** |
+| SOPC | 12,329 | 19.4% | 99.5% | 99.5% | **100.0%** |
+| **MUBUF / MTBUF** | 11,175 | 3.4% | 3.4% | **83.6%** | **100.0%** |
+| MFMA | 4,180 | 0.0% | 0.0% | 83.0% | **100.0%** |
+| **SMEM** | 3,946 | 0.0% | 20.5% | **100.0%** | **100.0%** |
+| VOPD | 2,884 | 45.2% | 47.1% | 93.0% | **100.0%** |
 
-The merged column is the shipped grammar, measured over 898,084 instructions
+The pass-3 column is the shipped grammar, measured over 898,084 instructions
 from 126 code objects after both halves of pass 2 landed. It was produced by
 re-running the harness against a separate Ghidra install rather than by
 combining the two halves' self-reported figures.
@@ -315,3 +325,166 @@ away are the `_e32`/`_e64` encoding-size suffix and branch-target spelling.
   nothing about whether the p-code a constructor emits models the instruction
   correctly, which is what the decompiler consumes.
 
+
+## Third pass: the scalar families
+
+The three scalar families were re-derived after pass 2. They are
+307,999 instructions — 34% of the corpus, and by a wide margin the largest
+block pass 2 left behind.
+
+| family | n | before this pass | after |
+|---|---:|---:|---:|
+| SOPP / control | 156,245 | 96.18% | **100.00%** |
+| SALU (SOP1/2/K) | 139,425 | 98.25% | **100.00%** |
+| SOPC | 12,329 | 99.53% | **100.00%** |
+
+Zero defects remain in these three families over the whole measurable corpus.
+Nothing outside them moved: VALU, DS/LDS, FLAT, VOPC, MUBUF, MFMA, SMEM and
+VOPD have exactly the same counts before and after, and the 737 wrong-mnemonic
+and 1,849 wrong-operand instructions that remain module-wide are all in the
+vector and memory families.
+
+Module-wide, over 898,084 instructions from the 120 measurable code objects,
+with the vector and memory halves held at their pass-2 state:
+
+| | before this pass | after |
+|---|---:|---:|
+| **overall exact** | **98.74%** | **99.69%** |
+
+(99.69% is the scalar half alone. The vector and memory half of pass 3 closed
+the remaining 2,811 defects; merged, the module is at **100.00%** -- see
+[Result](#result).)
+
+| | before this pass | after |
+|---|---:|---:|
+| failed to decode at all | 3,175 | **0** |
+| decoded to a different length | 1,515 | 225 |
+| wrong operands | 5,851 | 1,849 |
+| wrong mnemonic | 737 | 737 |
+
+Every one of the 3,175 instructions that decoded to nothing, and 1,290 of the
+1,515 that disagreed on length, were in the scalar families. The 225 remaining
+length disagreements and all the remaining operand and mnemonic defects belong
+to the vector and memory families.
+
+### What was wrong
+
+Ordered by instructions affected.
+
+1. **`s_waitcnt_vscnt` dropped its destination operand** — 3,741
+   instructions, every one of them in GFX10 and GFX11 code. llvm renders
+   `s_waitcnt_vscnt null, 0x0`; the grammar rendered `s_waitcnt_vscnt 0x0`.
+   The SOPK destination field was matched but never displayed. It also has to
+   be displayed *as llvm names it*: the attach list calls the null register
+   `SGPR_NULL`, llvm calls it `null`, and its index is 125 on GFX9/GFX10 but
+   124 on GFX11 — the two swapped.
+2. **`s_waitcnt_depctr` had no GFX10 constructor** — 1,964 instructions, all
+   the same encoding, all lost. The opcode is 0x23 on GFX10 and 0x08 on
+   GFX11, and only the GFX11 one existed. SLEIGH does not backtrack, so each
+   of those addresses decoded to nothing.
+3. **The 32-bit literal was written out by hand, seven times** — 1,290
+   instructions with the wrong length. A SALU source field of 0xFF means "the
+   operand is the next dword", which makes the instruction eight bytes.
+   Literal forms existed for seven SOP2 opcodes and for nothing else, so
+   `s_mov_b32 s0, 0x7fffff` decoded as four bytes, rendered its source as
+   register index 255, and left the sweep four bytes out of step with the
+   instruction stream from there on. It is now a property of the operand
+   sub-table, so it holds for every opcode of every scalar class at once.
+   llvm's spelling of the literal is also not simply hex: a literal whose
+   value equals an inline constant is printed as that constant
+   (`s_mov_b32 s0, -1`, `s0, 1.0`, `s0, 64`), which was established by probing
+   llvm-objdump one value at a time.
+4. **Missing SOP2/SOP1/SOPC opcodes** — 1,207 instructions decoded to
+   nothing: `s_andn2_b64` (647), `s_cselect_b64` (397), `s_xor_b64` (66),
+   `s_cmp_eq_u64` (57), `s_bitcmp0_b32` (36), `s_mul_hi_i32` (3),
+   `s_cmp_lg_u64` (1). The hand-written files covered roughly half of each
+   encoding class.
+5. **`s_sendmsg` printed its message as a bare hex immediate** — 245
+   instructions. llvm renders it symbolically (`sendmsg(MSG_DEALLOC_VGPRS)`),
+   and its spelling is a function of the whole 16-bit field, different on
+   GFX11 from GFX9/GFX10.
+6. **`s_waitcnt` used the GFX9 counter widths on GFX8** — 10 instructions.
+   vmcnt is four bits before GFX9 and six from GFX9, so `s_waitcnt lgkmcnt(0)`
+   on gfx803 rendered `s_waitcnt vmcnt(15) lgkmcnt(0)`: the grammar read the
+   two reserved high bits as part of the counter. gfx803 and gfx900 share one
+   control file, so the fix is a `p3s_waitcnt` sub-table defined once per
+   *operands* file, which is per-variant.
+7. **SOPK's 16-bit immediate was rendered signed** — 6 instructions.
+   llvm prints it unsigned: `s_mulk_i32 s0, 0xffa0`, not `-0x60`.
+8. **`s_inst_prefetch` had no constructor** — 4 instructions.
+
+### How the encodings were established
+
+`tools/gen_salu.py` generates all seven files from `tools/salu_tables.json`,
+which is the oracle's own answer for every opcode of every scalar encoding
+class on gfx900, gfx1030 and gfx1100. The table is produced by
+`tools/probe_opcodes.py`: one probe word per 32-byte slot inside a synthetic
+code object carrying a real corpus object's ELF header, with an answer
+accepted only when llvm-objdump reports a decode *at that address* whose first
+dword is the probe word. Probing with an odd register number silently makes
+every 64-bit form look invalid, so the probes use `s2`/`s[2:3]`,
+`s4`/`s[4:5]`, `s6`/`s[6:7]`; the operand shape of each opcode is then read
+back out of the oracle's own rendering rather than assumed.
+
+The same method established the operand renderings: the inline-constant
+spelling of a 32-bit literal, the `hwreg(id, offset, size)` collapse to
+`hwreg(id)` when the field covers the whole register, the seven
+`s_waitcnt_depctr` fields and their omit-at-maximum rule, the four-bit
+`gpr_idx()` mask, and the per-generation `sendmsg()` name tables — each swept
+value by value and checked in as `tools/salu_hwreg.json` and
+`tools/salu_sendmsg.json`.
+
+gfx803, gfx90a and gfx942 were probed as well, to check that sharing one file
+between them and gfx900 is sound. Their SALU opcode maps are identical to
+gfx900's except that gfx803 lacks 16 of them, so the shared file is a superset
+there rather than a conflict. Two renderings do differ and the shared file
+cannot be right for both: five `hwreg` names and twelve `sendmsg` encodings.
+Neither appears in the corpus.
+
+**gfx700 is derived, not measured.** LLVM has no pre-GCN3 disassembler, so its
+opcode numbers were read off the LLVM 18 *assembler* instead
+(`llvm-mc -arch=amdgcn -mcpu=gfx700 -show-encoding`), one mnemonic at a time,
+with a mnemonic the assembler rejects treated as absent from the target. That
+found that GFX7 uses the GFX10 SOP1/SOP2 numbering, not the GFX9 numbering the
+file claimed, and that its vmcnt is four bits (the assembler rejects
+`s_waitcnt vmcnt(63)` for gfx700 with "too large value for vmcnt"). As a
+check, every scalar instruction the grammar decodes in the six gfx700 corpus
+objects was assembled back with llvm-mc and the encodings compared: all of
+them round-trip. That is weaker evidence than a decode comparison over real
+binaries, and no gfx700 accuracy figure follows from it.
+
+### Deliberately left undecoded
+
+One bounded sub-range, and nothing else:
+
+* `s_sendmsg` / `s_sendmsghalt` / `s_sendmsg_rtn_*` outside the swept range of
+  the message field (simm16[15:10] non-zero on GFX9/GFX10, simm16[15:8]
+  non-zero on GFX11). llvm's spelling depends on the whole 16-bit field and
+  does not decompose into independent pieces, so the grammar enumerates the
+  range that was swept and leaves the rest undecoded rather than rendering it
+  from a rule that has not been checked.
+
+Everything else in all five scalar encoding classes now has a constructor on
+every generation on which the oracle says the opcode exists.
+
+### Effect on the `.sla` size
+
+The scalar rewrite also took the module well clear of Ghidra's 16 MiB
+uncompressed-stream limit, which four of the seven variants had been within
+6% of:
+
+| variant | before | after |
+|---|---:|---:|
+| gfx1030 | 15,814,405 (94%) | 6,487,877 (39%) |
+| gfx1100 | 15,800,354 (94%) | 6,439,146 (38%) |
+| gfx90a | 15,756,894 (94%) | 6,590,442 (39%) |
+| gfx900 | 15,649,993 (93%) | 6,483,541 (39%) |
+| gfx942 | 15,756,894 (94%) | 6,590,442 (39%) |
+| gfx803 | 15,649,625 (93%) | 6,479,471 (39%) |
+| gfx700 | 13,498,542 (80%) | 4,336,045 (26%) |
+
+The old files spent that budget on inequality constraints (`sop_ssrc0!=0xFF`)
+written directly into *instruction* constructors, where SLEIGH expands each
+one into a pattern alternative per excluded value and then crosses it with
+every other operand. The same constraint inside an operand sub-table is paid
+for once.
