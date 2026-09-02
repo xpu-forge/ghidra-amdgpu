@@ -49,36 +49,44 @@ is character-for-character identical after the two normalisations described
 below; anything else is a defect, including a right mnemonic with a wrong
 register.
 
-| | before | pass 1 | pass 2 (memory) |
+| | before | pass 1 | pass 2 |
 |---|---:|---:|---:|
-| **overall** | **17.96%** | **76.93%** | **87.55%** |
+| **overall** | **17.96%** | **76.93%** | **98.74%** |
 
-| SLEIGH variant | n | before | pass 1 | pass 2 (memory) |
-|---|---:|---:|---:|---:|
-| gfx900 | 323,932 | 14.4% | 73.7% | 86.0% |
-| gfx1030 | 252,537 | 19.8% | 80.0% | 91.3% |
-| gfx1100 | 167,654 | 24.4% | 83.8% | 92.2% |
-| gfx90a | 81,852 | 17.2% | 81.4% | 91.2% |
-| gfx942 | 71,984 | 13.7% | 59.7% | 66.7% |
-| gfx803 | 125 | 20.0% | 60.8% | 68.8% |
+Pass 2 ran as two independent efforts against the same corpus and harness --
+one on the memory families, one on the vector families -- and each measured
+~88% on its own because the other's families were its entire remaining gap.
+The figure above is the merged tree, measured after both landed. Where a
+column below reads "pass 2 (memory)" or "pass 2 (vector)" it is that half in
+isolation; the merged number is the one that describes the shipped grammar.
 
-| instruction family | n | before | pass 1 | pass 2 (memory) |
+| SLEIGH variant | n | before | pass 1 | merged |
 |---|---:|---:|---:|---:|
-| VALU (VOP1/2/3) | 456,155 | 10.9% | 82.3% | 82.3% |
+| gfx900 | 323,932 | 14.4% | 73.7% | 99.4% |
+| gfx1030 | 252,537 | 19.8% | 80.0% | 98.0% |
+| gfx1100 | 167,654 | 24.4% | 83.8% | 99.2% |
+| gfx90a | 81,852 | 17.2% | 81.4% | 99.6% |
+| gfx942 | 71,984 | 13.7% | 59.7% | 96.4% |
+| gfx803 | 125 | 20.0% | 60.8% | 72.0% |
+
+| instruction family | n | before | pass 1 | merged |
+|---|---:|---:|---:|---:|
+| VALU (VOP1/2/3) | 456,155 | 10.9% | 82.3% | 100.0% |
 | SOPP / control | 156,245 | 39.7% | 96.2% | 96.2% |
 | SALU (SOP1/2/K) | 139,425 | 32.8% | 98.2% | 98.2% |
 | **DS / LDS** | 72,610 | 0.0% | 5.0% | **100.0%** |
 | **FLAT / GLOBAL / SCRATCH** | 21,796 | 0.0% | 34.0% | **99.9%** |
-| VOPC | 17,339 | 0.1% | 12.8% | 12.8% |
+| VOPC | 17,339 | 0.1% | 12.8% | 100.0% |
 | SOPC | 12,329 | 19.4% | 99.5% | 99.5% |
 | **MUBUF / MTBUF** | 11,175 | 3.4% | 3.4% | **83.6%** |
-| MFMA | 4,180 | 0.0% | 0.0% | 0.0% |
+| MFMA | 4,180 | 0.0% | 0.0% | 83.0% |
 | **SMEM** | 3,946 | 0.0% | 20.5% | **100.0%** |
-| VOPD | 2,884 | 45.2% | 47.1% | 47.1% |
+| VOPD | 2,884 | 45.2% | 47.1% | 93.0% |
 
-The pass-2 column is the memory pass measured on its own, over the same 120
-code objects and 898,084 instructions; the families it did not touch are
-unchanged by construction.
+The merged column is the shipped grammar, measured over 898,084 instructions
+from 126 code objects after both halves of pass 2 landed. It was produced by
+re-running the harness against a separate Ghidra install rather than by
+combining the two halves' self-reported figures.
 
 Instructions the disassembler failed to decode at all fell from 180,904
 (20.2%) to 40,099 (4.5%); instructions given the wrong mnemonic fell from
