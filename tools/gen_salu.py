@@ -537,11 +537,11 @@ def sub_ksdst(gen):
     return [
         "",
         "# ---- SOPK scalar destination.  The attach list behind sopk_sdst names the",
-        f"#      null register SGPR_NULL; llvm calls it `null`, at index {n} here.",
+        f"#      null register null; llvm calls it `null`, at index {n} here.",
         "#      The constraint is written against sop2_sdst_raw, which covers the",
         "#      same bits (16,22) and carries no attach list: a field that is both",
         "#      the display operand and the constrained one shadows itself.",
-        f'p3s_ksdst: "null"    is sop2_sdst_raw={n} {{ export SGPR_NULL; }}',
+        f'p3s_ksdst: "null"    is sop2_sdst_raw={n} {{ export null; }}',
         f"p3s_ksdst: sopk_sdst is sop2_sdst_raw!={n} & sopk_sdst {{ export sopk_sdst; }}",
     ]
 

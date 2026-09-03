@@ -93,6 +93,20 @@ W1PFX = (
 )
 
 
+def _table(name, mcpu):
+    """A measured per-subtarget operand naming table, or None if unmeasured."""
+    path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "memtables", name + ".json"
+    )
+    with open(path) as fh:
+        return json.load(fh).get(mcpu)
+
+
+def _srsrc_table(mcpu):
+    """The measured SRSRC naming for one subtarget, or None if unmeasured."""
+    return _table("srsrc", mcpu)
+
+
 def split_ops(text):
     parts = text.split(None, 1)
     if len(parts) == 1:
@@ -858,13 +872,37 @@ def gen_subtables(gen, mcpu, flat_mods, mubuf_mods, smem_mods):
     A("# FLAT SADDR as a single SGPR (the scratch form).")
     L += name_table("p2m_saddr32", "flat_saddr_raw", soff, 128)
     A("")
+    # MUBUF SRSRC: the 5-bit field counts SGPR QUADS, and the top of the
+    # range names the specials (xnack_mask, tba, the ttmp quads) rather than
+    # plain SGPRs, with one value llvm refuses outright.  Swept against
+    # llvm-objdump 18 per subtarget; see tools/memtables/srsrc.json.  A
+    # subtarget absent from that file has no measurement and keeps the old
+    # arithmetic mapping.
     A("# MUBUF SRSRC: an SGPR quad, register number = field * 4.")
-    for i in range(32):
-        A('p2m_srsrcq: "s[%d:%d]" is p2m_srsrc=%d { }' % (4 * i, 4 * i + 3, i))
+    srsrc = _srsrc_table(mcpu)
+    if srsrc is None:
+        for i in range(32):
+            A('p2m_srsrcq: "s[%d:%d]" is p2m_srsrc=%d { }' % (4 * i, 4 * i + 3, i))
+    else:
+        for i, nm in enumerate(srsrc):
+            if nm:
+                A('p2m_srsrcq: "%s" is p2m_srsrc=%d { }' % (nm, i))
     A("")
-    A("# SMEM SBASE as an SGPR quad (the s_buffer_* forms): register = field * 2.")
-    for i in range(64):
-        A('p2m_sbaseq: "s[%d:%d]" is smem_sbase_raw=%d { }' % (2 * i, 2 * i + 3, i))
+    # SMEM SBASE as an SGPR quad (the s_buffer_* forms).  The field counts
+    # register PAIRS but the operand is 128 bits, so llvm rounds the register
+    # number DOWN to a multiple of four -- SBASE=3 is s[4:7], not s[6:9] --
+    # and the top of the range names the specials.  Swept against
+    # llvm-objdump 18 per subtarget; see tools/memtables/sbaseq.json.  A
+    # subtarget absent from that file keeps the old arithmetic mapping.
+    A("# SMEM SBASE as an SGPR quad (the s_buffer_* forms).")
+    sbq = _table("sbaseq", mcpu)
+    if sbq is None:
+        for i in range(64):
+            A('p2m_sbaseq: "s[%d:%d]" is smem_sbase_raw=%d { }' % (2 * i, 2 * i + 3, i))
+    else:
+        for i, nm in enumerate(sbq):
+            if nm:
+                A('p2m_sbaseq: "%s" is smem_sbase_raw=%d { }' % (nm, i))
     A("")
     A("# MUBUF SOFFSET: a full 8-bit SALU source, so an inline constant as often")
     A("# as a register -- every buffer instruction in the corpus encodes the")

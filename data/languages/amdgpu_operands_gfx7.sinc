@@ -14,7 +14,7 @@
 # covers the whole field and stays total.
 attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata smrd_sdst
                    vop3w0_sdst5 flat_saddr ] [
-    S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30 S31 S32 S33 S34 S35 S36 S37 S38 S39 S40 S41 S42 S43 S44 S45 S46 S47 S48 S49 S50 S51 S52 S53 S54 S55 S56 S57 S58 S59 S60 S61 S62 S63 S64 S65 S66 S67 S68 S69 S70 S71 S72 S73 S74 S75 S76 S77 S78 S79 S80 S81 S82 S83 S84 S85 S86 S87 S88 S89 S90 S91 S92 S93 S94 S95 S96 S97 S98 S99 S100 S101 FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI VCC_LO VCC_HI TBA_LO TBA_HI TMA_LO TMA_HI TTMP0 TTMP1 TTMP2 TTMP3 TTMP4 TTMP5 TTMP6 TTMP7 TTMP8 TTMP9 TTMP10 TTMP11 M0 SGPR_NULL EXEC_LO EXEC_HI
+    S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30 S31 S32 S33 S34 S35 S36 S37 S38 S39 S40 S41 S42 S43 S44 S45 S46 S47 S48 S49 S50 S51 S52 S53 S54 S55 S56 S57 S58 S59 S60 S61 S62 S63 S64 S65 S66 S67 S68 S69 S70 S71 S72 S73 S74 S75 S76 S77 S78 S79 S80 S81 S82 S83 S84 S85 S86 S87 S88 S89 S90 S91 S92 S93 S94 S95 S96 S97 S98 S99 S100 S101 FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI VCC_LO VCC_HI TBA_LO TBA_HI TMA_LO TMA_HI TTMP0 TTMP1 TTMP2 TTMP3 TTMP4 TTMP5 TTMP6 TTMP7 TTMP8 TTMP9 TTMP10 TTMP11 M0 null EXEC_LO EXEC_HI
 ];
 
 # 32-bit VALU sources.
@@ -53,7 +53,7 @@ vop_src0: "ttmp9" is src0_is_vgpr=0 & src0_regidx=121 { export TTMP9; }
 vop_src0: "ttmp10" is src0_is_vgpr=0 & src0_regidx=122 { export TTMP10; }
 vop_src0: "ttmp11" is src0_is_vgpr=0 & src0_regidx=123 { export TTMP11; }
 vop_src0: "m0" is src0_is_vgpr=0 & src0_regidx=124 { export M0; }
-vop_src0: "null" is src0_is_vgpr=0 & src0_regidx=125 { export SGPR_NULL; }
+vop_src0: "null" is src0_is_vgpr=0 & src0_regidx=125 { export null; }
 vop_src0: "exec_lo" is src0_is_vgpr=0 & src0_regidx=126 { export EXEC_LO; }
 vop_src0: "exec_hi" is src0_is_vgpr=0 & src0_regidx=127 { export EXEC_HI; }
 vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:4; }
@@ -567,7 +567,7 @@ vop_src0_64: "ttmp[8:9]" is src0_is_vgpr=0 & src0_regidx=121 { export TTMP8_64; 
 vop_src0_64: "ttmp[10:11]" is src0_is_vgpr=0 & src0_regidx=122 { export TTMP10_64; }
 vop_src0_64: "ttmp[10:11]" is src0_is_vgpr=0 & src0_regidx=123 { export TTMP10_64; }
 vop_src0_64: "m0" is src0_is_vgpr=0 & src0_regidx=124 { export 0:8; }
-vop_src0_64: "null" is src0_is_vgpr=0 & src0_regidx=125 { export SGPR_NULL_64; }
+vop_src0_64: "null" is src0_is_vgpr=0 & src0_regidx=125 { export null_64; }
 vop_src0_64: "exec" is src0_is_vgpr=0 & src0_regidx=126 { export EXEC; }
 vop_src0_64: "exec_hi" is src0_is_vgpr=0 & src0_regidx=127 { export 0:8; }
 vop_src0_64: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:8; }
@@ -725,7 +725,7 @@ vop3_src0: "ttmp9" is vop3_s0_hi=0 & vop3_s0_idx=121 { export TTMP9; }
 vop3_src0: "ttmp10" is vop3_s0_hi=0 & vop3_s0_idx=122 { export TTMP10; }
 vop3_src0: "ttmp11" is vop3_s0_hi=0 & vop3_s0_idx=123 { export TTMP11; }
 vop3_src0: "m0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export M0; }
-vop3_src0: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export SGPR_NULL; }
+vop3_src0: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export null; }
 vop3_src0: "exec_lo" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC_LO; }
 vop3_src0: "exec_hi" is vop3_s0_hi=0 & vop3_s0_idx=127 { export EXEC_HI; }
 vop3_src0: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:4; }
@@ -1239,7 +1239,7 @@ vop3_src0_64: "ttmp[8:9]" is vop3_s0_hi=0 & vop3_s0_idx=121 { export TTMP8_64; }
 vop3_src0_64: "ttmp[10:11]" is vop3_s0_hi=0 & vop3_s0_idx=122 { export TTMP10_64; }
 vop3_src0_64: "ttmp[10:11]" is vop3_s0_hi=0 & vop3_s0_idx=123 { export TTMP10_64; }
 vop3_src0_64: "m0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export 0:8; }
-vop3_src0_64: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export SGPR_NULL_64; }
+vop3_src0_64: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export null_64; }
 vop3_src0_64: "exec" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC; }
 vop3_src0_64: "exec_hi" is vop3_s0_hi=0 & vop3_s0_idx=127 { export 0:8; }
 vop3_src0_64: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:8; }
@@ -1397,7 +1397,7 @@ vop3_src1: "ttmp9" is vop3_s1_hi=0 & vop3_s1_idx=121 { export TTMP9; }
 vop3_src1: "ttmp10" is vop3_s1_hi=0 & vop3_s1_idx=122 { export TTMP10; }
 vop3_src1: "ttmp11" is vop3_s1_hi=0 & vop3_s1_idx=123 { export TTMP11; }
 vop3_src1: "m0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export M0; }
-vop3_src1: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export SGPR_NULL; }
+vop3_src1: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export null; }
 vop3_src1: "exec_lo" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC_LO; }
 vop3_src1: "exec_hi" is vop3_s1_hi=0 & vop3_s1_idx=127 { export EXEC_HI; }
 vop3_src1: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:4; }
@@ -1911,7 +1911,7 @@ vop3_src1_64: "ttmp[8:9]" is vop3_s1_hi=0 & vop3_s1_idx=121 { export TTMP8_64; }
 vop3_src1_64: "ttmp[10:11]" is vop3_s1_hi=0 & vop3_s1_idx=122 { export TTMP10_64; }
 vop3_src1_64: "ttmp[10:11]" is vop3_s1_hi=0 & vop3_s1_idx=123 { export TTMP10_64; }
 vop3_src1_64: "m0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export 0:8; }
-vop3_src1_64: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export SGPR_NULL_64; }
+vop3_src1_64: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export null_64; }
 vop3_src1_64: "exec" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC; }
 vop3_src1_64: "exec_hi" is vop3_s1_hi=0 & vop3_s1_idx=127 { export 0:8; }
 vop3_src1_64: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:8; }
@@ -2069,7 +2069,7 @@ vop3_src2: "ttmp9" is vop3_s2_hi=0 & vop3_s2_idx=121 { export TTMP9; }
 vop3_src2: "ttmp10" is vop3_s2_hi=0 & vop3_s2_idx=122 { export TTMP10; }
 vop3_src2: "ttmp11" is vop3_s2_hi=0 & vop3_s2_idx=123 { export TTMP11; }
 vop3_src2: "m0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export M0; }
-vop3_src2: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export SGPR_NULL; }
+vop3_src2: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export null; }
 vop3_src2: "exec_lo" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC_LO; }
 vop3_src2: "exec_hi" is vop3_s2_hi=0 & vop3_s2_idx=127 { export EXEC_HI; }
 vop3_src2: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:4; }
@@ -2583,7 +2583,7 @@ vop3_src2_64: "ttmp[8:9]" is vop3_s2_hi=0 & vop3_s2_idx=121 { export TTMP8_64; }
 vop3_src2_64: "ttmp[10:11]" is vop3_s2_hi=0 & vop3_s2_idx=122 { export TTMP10_64; }
 vop3_src2_64: "ttmp[10:11]" is vop3_s2_hi=0 & vop3_s2_idx=123 { export TTMP10_64; }
 vop3_src2_64: "m0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export 0:8; }
-vop3_src2_64: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export SGPR_NULL_64; }
+vop3_src2_64: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export null_64; }
 vop3_src2_64: "exec" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC; }
 vop3_src2_64: "exec_hi" is vop3_s2_hi=0 & vop3_s2_idx=127 { export 0:8; }
 vop3_src2_64: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:8; }
@@ -2740,7 +2740,7 @@ salu_src0: "ttmp9" is sop_ssrc0=121 { export TTMP9; }
 salu_src0: "ttmp10" is sop_ssrc0=122 { export TTMP10; }
 salu_src0: "ttmp11" is sop_ssrc0=123 { export TTMP11; }
 salu_src0: "m0" is sop_ssrc0=124 { export M0; }
-salu_src0: "null" is sop_ssrc0=125 { export SGPR_NULL; }
+salu_src0: "null" is sop_ssrc0=125 { export null; }
 salu_src0: "exec_lo" is sop_ssrc0=126 { export EXEC_LO; }
 salu_src0: "exec_hi" is sop_ssrc0=127 { export EXEC_HI; }
 salu_src0: "0" is sop_ssrc0=128 { export 0:4; }
@@ -2998,7 +2998,7 @@ salu_src0_64: "ttmp[8:9]" is sop_ssrc0=121 { export TTMP8_64; }
 salu_src0_64: "ttmp[10:11]" is sop_ssrc0=122 { export TTMP10_64; }
 salu_src0_64: "ttmp[10:11]" is sop_ssrc0=123 { export TTMP10_64; }
 salu_src0_64: "m0" is sop_ssrc0=124 { export 0:8; }
-salu_src0_64: "null" is sop_ssrc0=125 { export SGPR_NULL_64; }
+salu_src0_64: "null" is sop_ssrc0=125 { export null_64; }
 salu_src0_64: "exec" is sop_ssrc0=126 { export EXEC; }
 salu_src0_64: "exec_hi" is sop_ssrc0=127 { export 0:8; }
 salu_src0_64: "0" is sop_ssrc0=128 { export 0:8; }
@@ -3155,7 +3155,7 @@ salu_src1: "ttmp9" is sop_ssrc1=121 { export TTMP9; }
 salu_src1: "ttmp10" is sop_ssrc1=122 { export TTMP10; }
 salu_src1: "ttmp11" is sop_ssrc1=123 { export TTMP11; }
 salu_src1: "m0" is sop_ssrc1=124 { export M0; }
-salu_src1: "null" is sop_ssrc1=125 { export SGPR_NULL; }
+salu_src1: "null" is sop_ssrc1=125 { export null; }
 salu_src1: "exec_lo" is sop_ssrc1=126 { export EXEC_LO; }
 salu_src1: "exec_hi" is sop_ssrc1=127 { export EXEC_HI; }
 salu_src1: "0" is sop_ssrc1=128 { export 0:4; }
@@ -3413,7 +3413,7 @@ salu_src1_64: "ttmp[8:9]" is sop_ssrc1=121 { export TTMP8_64; }
 salu_src1_64: "ttmp[10:11]" is sop_ssrc1=122 { export TTMP10_64; }
 salu_src1_64: "ttmp[10:11]" is sop_ssrc1=123 { export TTMP10_64; }
 salu_src1_64: "m0" is sop_ssrc1=124 { export 0:8; }
-salu_src1_64: "null" is sop_ssrc1=125 { export SGPR_NULL_64; }
+salu_src1_64: "null" is sop_ssrc1=125 { export null_64; }
 salu_src1_64: "exec" is sop_ssrc1=126 { export EXEC; }
 salu_src1_64: "exec_hi" is sop_ssrc1=127 { export 0:8; }
 salu_src1_64: "0" is sop_ssrc1=128 { export 0:8; }
@@ -5734,7 +5734,7 @@ sop1_sdst_64: "ttmp[8:9]" is sop1_sdst_raw=121 { export TTMP8_64; }
 sop1_sdst_64: "ttmp[10:11]" is sop1_sdst_raw=122 { export TTMP10_64; }
 sop1_sdst_64: "ttmp[10:11]" is sop1_sdst_raw=123 { export TTMP10_64; }
 sop1_sdst_64: "m0" is sop1_sdst_raw=124 { export 0:8; }
-sop1_sdst_64: "null" is sop1_sdst_raw=125 { export SGPR_NULL_64; }
+sop1_sdst_64: "null" is sop1_sdst_raw=125 { export null_64; }
 sop1_sdst_64: "exec" is sop1_sdst_raw=126 { export EXEC; }
 sop1_sdst_64: "exec_hi" is sop1_sdst_raw=127 { export 0:8; }
 
@@ -5863,7 +5863,7 @@ sop2_sdst_64: "ttmp[8:9]" is sop2_sdst_raw=121 { export TTMP8_64; }
 sop2_sdst_64: "ttmp[10:11]" is sop2_sdst_raw=122 { export TTMP10_64; }
 sop2_sdst_64: "ttmp[10:11]" is sop2_sdst_raw=123 { export TTMP10_64; }
 sop2_sdst_64: "m0" is sop2_sdst_raw=124 { export 0:8; }
-sop2_sdst_64: "null" is sop2_sdst_raw=125 { export SGPR_NULL_64; }
+sop2_sdst_64: "null" is sop2_sdst_raw=125 { export null_64; }
 sop2_sdst_64: "exec" is sop2_sdst_raw=126 { export EXEC; }
 sop2_sdst_64: "exec_hi" is sop2_sdst_raw=127 { export 0:8; }
 
@@ -5992,7 +5992,7 @@ vop3_sdst_64: "ttmp[8:9]" is vop3w0_sdst_raw=121 { export TTMP8_64; }
 vop3_sdst_64: "ttmp[10:11]" is vop3w0_sdst_raw=122 { export TTMP10_64; }
 vop3_sdst_64: "ttmp[10:11]" is vop3w0_sdst_raw=123 { export TTMP10_64; }
 vop3_sdst_64: "m0" is vop3w0_sdst_raw=124 { export 0:8; }
-vop3_sdst_64: "null" is vop3w0_sdst_raw=125 { export SGPR_NULL_64; }
+vop3_sdst_64: "null" is vop3w0_sdst_raw=125 { export null_64; }
 vop3_sdst_64: "exec" is vop3w0_sdst_raw=126 { export EXEC; }
 vop3_sdst_64: "exec_hi" is vop3w0_sdst_raw=127 { export 0:8; }
 
@@ -6121,7 +6121,7 @@ smem_sdata_64: "ttmp[8:9]" is smem_sdata_raw=121 { export TTMP8_64; }
 smem_sdata_64: "ttmp[10:11]" is smem_sdata_raw=122 { export TTMP10_64; }
 smem_sdata_64: "ttmp[10:11]" is smem_sdata_raw=123 { export TTMP10_64; }
 smem_sdata_64: "m0" is smem_sdata_raw=124 { export 0:8; }
-smem_sdata_64: "null" is smem_sdata_raw=125 { export SGPR_NULL_64; }
+smem_sdata_64: "null" is smem_sdata_raw=125 { export null_64; }
 smem_sdata_64: "exec" is smem_sdata_raw=126 { export EXEC; }
 smem_sdata_64: "exec_hi" is smem_sdata_raw=127 { export 0:8; }
 
@@ -6250,7 +6250,7 @@ flat_saddr_64: "ttmp[8:9]" is flat_saddr_raw=121 { export TTMP8_64; }
 flat_saddr_64: "ttmp[10:11]" is flat_saddr_raw=122 { export TTMP10_64; }
 flat_saddr_64: "ttmp[10:11]" is flat_saddr_raw=123 { export TTMP10_64; }
 flat_saddr_64: "m0" is flat_saddr_raw=124 { export 0:8; }
-flat_saddr_64: "null" is flat_saddr_raw=125 { export SGPR_NULL_64; }
+flat_saddr_64: "null" is flat_saddr_raw=125 { export null_64; }
 flat_saddr_64: "exec" is flat_saddr_raw=126 { export EXEC; }
 flat_saddr_64: "exec_hi" is flat_saddr_raw=127 { export 0:8; }
 

@@ -142,11 +142,11 @@ p3s_s1_64: salu_src1_64 is sop_ssrc1!=0xFF & salu_src1_64 { export salu_src1_64;
 p3s_s1_64: p3s_lit64    is sop_ssrc1=0xFF ; p3s_lit64     { export p3s_lit64; }
 
 # ---- SOPK scalar destination.  The attach list behind sopk_sdst names the
-#      null register SGPR_NULL; llvm calls it `null`, at index 124 here.
+#      null register null; llvm calls it `null`, at index 124 here.
 #      The constraint is written against sop2_sdst_raw, which covers the
 #      same bits (16,22) and carries no attach list: a field that is both
 #      the display operand and the constrained one shadows itself.
-p3s_ksdst: "null"    is sop2_sdst_raw=124 { export SGPR_NULL; }
+p3s_ksdst: "null"    is sop2_sdst_raw=124 { export null; }
 p3s_ksdst: sopk_sdst is sop2_sdst_raw!=124 & sopk_sdst { export sopk_sdst; }
 
 # ---- hwreg().  Three separate sub-tables, then concatenated: naming three

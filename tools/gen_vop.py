@@ -182,7 +182,7 @@ def scalar_table(name, field, gen, width, bits=7):
         if t is None:
             L.append(
                 f'{name}: "{v}" is {field}={v} '
-                f'{{ export {"SGPR_NULL" if width == 1 else "SGPR_NULL_64"}; }}'
+                f'{{ export {"null" if width == 1 else "null_64"}; }}'
             )
             continue
         if width == 1:
@@ -195,7 +195,7 @@ def scalar_table(name, field, gen, width, bits=7):
 def SREG(t):
     if re.fullmatch(r"s\d+", t):
         return "S" + t[1:]
-    return {"null": "SGPR_NULL"}.get(t, t.upper())
+    return {"null": "null"}.get(t, t.upper())
 
 
 def SREG64(t):
@@ -206,7 +206,7 @@ def SREG64(t):
     if m:
         return f"TTMP{m.group(1)}_64"
     return {
-        "null": "SGPR_NULL_64",
+        "null": "null_64",
         "vcc": "VCC",
         "exec": "EXEC",
         "flat_scratch": "FLAT_SCRATCH",
@@ -450,7 +450,7 @@ for _s in ("src0", "src1", "src2"):
     PREBUILT[("VOP3", _s, "src9", 2)] = f"vop3_{_s}_64"
 
 
-def operand(cls, slot, need, acc=False, extra=None):
+def operand(cls, slot, need, acc=False, extra=None, mn=None):
     """Name the sub-table that renders one slot, recording what must be emitted.
 
     `extra` collects any pattern constraint the chosen table depends on.
@@ -471,6 +471,10 @@ def operand(cls, slot, need, acc=False, extra=None):
         return t, (W1 if name in SRCBITS and c3 == "VOP3" else W0)
     pb = PREBUILT.get((c3, name, kind, w))
     if pb:
+        # A 16-bit integer operand spells the inline float constants as f16
+        # bit patterns; see src16i_table in gen_operands.py.
+        if w == 1 and mn in LIT16I and pb in I16_SRC:
+            pb = I16_SRC[pb]
         return pb, (W1 if name in SRCBITS and c3 == "VOP3" else W0)
     if name in ("vdst", "vsrc1"):
         f = FIELD[cls][name]
@@ -536,7 +540,7 @@ def sdst_attach(gen):
         for v in range(256):
             t = s_name(gen, v) if w == 1 else s_pair(gen, v)
             names.append(
-                ("SGPR_NULL" if w == 1 else "SGPR_NULL_64")
+                ("null" if w == 1 else "null_64")
                 if (v >= 128 or t is None)
                 else (SREG(t) if w == 1 else SREG64(t))
             )
@@ -674,6 +678,60 @@ def not_literal(src):
     return "(" + " | ".join(alts) + ")"
 
 
+# --------------------------------------------------------------------------
+# Literal rendering.
+#
+# llvm does not print a trailing literal as raw hex.  It prints the inline
+# constant the value equals when it equals one ("0", "-1.0", "0.15915494"),
+# and for an instruction whose source operand is 16 bits it prints only the
+# LOW HALF of the literal word: v_cvt_f32_f16 with 0x04120702 after it reads
+# `v_cvt_f32_f16_e32 v0, 0x702`, not `0x4120702`.  Both are rendering, not
+# semantics, and both were measured -- the 16-bit spelling table by sweeping
+# all 65536 values of the low half, the set of instructions it applies to by
+# feeding a literal to every literal-carrying constructor on every subtarget.
+# Which inline constants apply depends on how the instruction reads the
+# operand -- v_add_f16 prints a 16-bit 0x3C00 as `1.0` where v_add_u16 prints
+# it as `0x3c00`, and a 64-bit operand takes the literal as its high half, so
+# no 32-bit constant applies at all.  All of that was measured rather than
+# inferred: see tools/memtables/lit16.json and data/languages/amdgpu_base.sinc.
+_LIT = json.load(
+    open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "memtables", "lit16.json"
+        )
+    )
+)
+LIT16F = set(_LIT["float16"])  # 16-bit operand, read as a float
+LIT16I = set(_LIT["int16"])  # 16-bit operand, read as an integer
+LITWIDE = set(_LIT["wide32"])  # 64-bit operand: the literal is its high half
+
+# The source sub-table to use when the operand is a 16-bit integer.
+I16_SRC = {
+    "vop_src0": "vop_src0_i16",
+    "vop3_src0": "vop3_src0_i16",
+    "vop3_src1": "vop3_src1_i16",
+    "vop3_src2": "vop3_src2_i16",
+}
+
+
+def lit_table(cls, mn):
+    """The sub-table that renders this instruction's trailing literal."""
+    if cls not in ("VOP1", "VOP2", "VOPC"):
+        return "vopd_litx_imm32"
+    if mn in LIT16F:
+        return "p3v_lit16f"
+    if mn in LIT16I:
+        return "p3v_lit16i"
+    if mn in LITWIDE:
+        # A 64-bit operand takes the literal as its HIGH half, so none of the
+        # 32-bit inline constants apply: 0xBF800000 is -1.0 as an f32 and just
+        # a number as the top of an f64.  Printed raw, as it was before the
+        # literal tables existed.  The handful of values that do have a
+        # spelling there (0x3FF00000 is 1.0) are an open gap, not modelled.
+        return "ext_imm32u"
+    return "p3s_lit"
+
+
 def constructor(
     gen, cls, op, tpl, need, extra_w0=(), acc_slots=(), lit=None, litexcl=()
 ):
@@ -692,16 +750,14 @@ def constructor(
     abs_ = {v: k for k, v in tpl.get("abs", {}).items()}
     for i, slot in enumerate(tpl["slots"]):
         if lit and slot[0] == lit:
-            txt, seg = (
-                ("ext_imm32u", None)
-                if cls in ("VOP1", "VOP2", "VOPC")
-                else ("vopd_litx_imm32", None)
-            )
+            txt, seg = lit_table(cls, tpl["mn"]), None
             disp.append(txt)
             srcs.append("p2v_litval")
             continue
         pre_n = len(extra)
-        txt, seg = operand(cls, slot, need, acc=(i in acc_slots), extra=extra)
+        txt, seg = operand(
+            cls, slot, need, acc=(i in acc_slots), extra=extra, mn=tpl["mn"]
+        )
         sem = None
         for kind_, payload in extra[pre_n:]:
             if kind_ == "SEM":
@@ -749,6 +805,9 @@ def constructor(
         for t in modifier_tables(tpl, extra_w0):
             suf += "^" + t
             (w0 if SEG[t] == W0 else w1).append(t)
+        z0, z1 = modifier_zeros(tpl)
+        w0 += z0
+        w1 += z1
     for seg, c in extra:
         if seg == "SEM":
             continue
@@ -782,14 +841,15 @@ def constructor(
             full += " ; vopd_litx_imm32"
     else:
         full = seg0
-        if lit or tpl["nwords"] > 1:
+        if lit:
+            full += " ; " + lit_table(cls, tpl["mn"])
+        elif tpl["nwords"] > 1:
             full += " ; ext_imm32u"
     sem = pcode(tpl["mn"], dst, srcs, raw="p2v_litval" in srcs or bool(wide))
     for nm, base, fld, sz in wide:
         sem = f"local {nm}i:4 = {fld}; local {nm}:4 = {hex(base)} + {nm}i * 4; " + sem
     if "p2v_litval" in srcs:
-        fld = "ext_imm32u" if cls in ("VOP1", "VOP2", "VOPC") else "vopd_litx_imm32"
-        sem = f"local p2v_litval:4 = {fld}; " + sem
+        sem = f"local p2v_litval:4 = {lit_table(cls, tpl['mn'])}; " + sem
     if sdst:
         sem += f' {sdst} = {pcodeop_name(tpl["mn"])}_CARRY({", ".join(srcs)});'
     head = f':{mnem} {", ".join(body)}' if body else f":{mnem}"
@@ -802,6 +862,30 @@ def dedup(xs):
         if x not in out:
             out.append(x)
     return out
+
+
+# --------------------------------------------------------------------------
+# Corrections to the derived tables.
+#
+# tools/vop_tables.json is read off llvm one encoding at a time, and the
+# derivation cannot always tell which FIELD an operand comes from -- only that
+# an operand is printed there.  v_permlane16_b32's fourth operand was recorded
+# as the scalar destination, word0[14:8].  It is not: flipping every bit of the
+# word one at a time on llvm-objdump 18 shows the rendering follow word1[26:18]
+# (SRC2) and ignore word0[14:8] entirely.  Applied here rather than in the
+# table so that re-deriving the table does not silently undo it.
+SLOT_FIXUPS = {
+    ("v_permlane16_b32", 3): ["src2", "src9", 1],
+    ("v_permlanex16_b32", 3): ["src2", "src9", 1],
+}
+
+
+def fix_slots(tables):
+    for tbl in tables.values():
+        for tpl in tbl.values():
+            for (mn, i), slot in SLOT_FIXUPS.items():
+                if tpl.get("mn") == mn and len(tpl.get("slots", ())) > i:
+                    tpl["slots"][i] = list(slot)
 
 
 def modifier_tables(tpl, extra_w0):
@@ -824,6 +908,27 @@ def modifier_tables(tpl, extra_w0):
     if tpl.get("omod"):
         out.append("p2v_omod")
     return out
+
+
+def modifier_zeros(tpl):
+    """Pin the modifier bits this opcode does not have.
+
+    An opcode without a clamp bit does not merely not print one: llvm refuses
+    to decode the word at all when word0[15] is set.  Leaving the bit
+    unconstrained made the grammar answer confidently for an encoding the
+    vendor disassembler rejects.  Read off llvm-objdump 18 by flipping
+    word0[15] on v_permlane16_b32 among others.  VOP3P is excluded, where
+    that bit belongs to the op_sel_hi tables, and so is MAI.
+
+    word1[28:27] is deliberately NOT pinned the same way.  It is omod on most
+    VOP3 opcodes, but on CDNA it selects the accumulator register file, and
+    pinning it to zero stopped 7536 v_accvgpr_read/write instructions in the
+    test corpus from decoding at all.
+    """
+    if tpl.get("mai") or tpl.get("opselhi"):
+        return [], []
+    w0 = [] if tpl.get("clamp") else ["vop3w0_clamp=0"]
+    return w0, []
 
 
 VOPD_MNEM = {
@@ -1408,6 +1513,7 @@ FILES = [
 
 def main():
     tables = json.load(open(os.path.join(HERE, "vop_tables.json")))
+    fix_slots(tables)
     litcount = collections.Counter()
     weights = corpus_weight(litcount)
     # Every source position the corpus shows carrying a literal, not just the

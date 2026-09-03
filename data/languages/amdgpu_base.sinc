@@ -141,12 +141,16 @@ define register offset=0x0404 size=8 [
 # Special scalar operands.  The 32-bit halves and their 64-bit views are
 # laid out so that the pair overlays the two halves exactly, and are
 # named as llvm-objdump names them (vcc_lo / vcc, exec_lo / exec).
+# `null` really is the register's name, not a stand-in: llvm-objdump prints
+# the encoding above s105 that reads as zero as `null`, and Ghidra prints an
+# attach-variables entry under the register's own name, so the register has
+# to carry the spelling.
 define register offset=0x0600 size=4 [
     VCC_LO VCC_HI EXEC_LO EXEC_HI FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI
-    TBA_LO TBA_HI TMA_LO TMA_HI M0 SCC SGPR_NULL SGPR_NULL_HI
+    TBA_LO TBA_HI TMA_LO TMA_HI M0 SCC null null_hi
 ];
 define register offset=0x0600 size=8 [
-    VCC EXEC FLAT_SCRATCH XNACK_MASK TBA TMA _ SGPR_NULL_64
+    VCC EXEC FLAT_SCRATCH XNACK_MASK TBA TMA _ null_64
 ];
 
 # Trap temporaries.  GFX9 and later place ttmp0 at source encoding 108;
@@ -343,7 +347,11 @@ define token instr32(32)
     ds_offset16 = (0,15) dec
     ds_offset0  = (0,7) dec
     ds_offset1  = (8,15) dec
-    flat_offset_d = (0,12) signed dec
+    # NOT `signed`, deliberately.  These two carry an `attach names` list
+    # indexed by the RAW field value (0..4095 then -4096..-1), so declaring
+    # the field signed puts its whole upper half outside the list and every
+    # negative offset renders as nothing at all.  The sign is in the names.
+    flat_offset_d = (0,12) dec
     # Constraint-only aliases. These deliberately do NOT cover the same bit
     # range as the field they gate: a second declaration of an identical range
     # overrides the `dec` format and the offset comes out in hex.
@@ -426,7 +434,7 @@ define token instr32(32)
     # every MUBUF use 12 bits; GFX10/GFX11 FLAT (segment 0) is unsigned while
     # GLOBAL and SCRATCH are signed. Measured against llvm-18, not assumed.
     p2m_off12u  = (0,11)
-    p2m_off12s  = (0,11) signed
+    p2m_off12s  = (0,11)          # see flat_offset_d: attach index is raw
     p2m_off13u  = (0,12)
     # Constraint-only aliases for the "omit the offset when it is zero" test.
     # They deliberately do not span the same bits as the field they gate.
@@ -516,6 +524,11 @@ define token instr32ext(32)
     ext_full32  = (0,31)
     ext_imm32   = (0,31) signed
     ext_imm32u  = (0,31)
+    # The low half of a trailing literal.  Deliberately a separate
+    # field rather than a re-declaration of ext_imm32u's range: a
+    # second declaration of an identical range overrides the first's
+    # format.  See p3v_lit16 below.
+    p3v_lit16lo = (0,15)
 
     # --- VOPD second dword (gfx11 dual-issue):
     #   [31:24]=vdst_x (8-bit, direct VGPR# 0..255)
@@ -712,8 +725,213 @@ ds_off: " offset:"^ds_offset16 is ds_offhi=0 & ds_offlo!=0 & ds_offset16 { }
 ds_off2: " offset0:"^ds_offset0^" offset1:"^ds_offset1 is ds_offset0 & ds_offset1 { }
 
 flat_off:                          is flat_offlo=0 & flat_offhi=0 { }
-flat_off: " offset:"^flat_offset_d is flat_offhi!=0 & flat_offset_d { }
-flat_off: " offset:"^flat_offset_d is flat_offhi=0 & flat_offlo!=0 & flat_offset_d { }
+flat_off: " "^flat_offset_d is flat_offhi!=0 & flat_offset_d { }
+flat_off: " "^flat_offset_d is flat_offhi=0 & flat_offlo!=0 & flat_offset_d { }
+
+# ----------------------------------------------------------------------------
+# p3v_lit16f: a trailing literal read as a 16-bit float operand
+# ----------------------------------------------------------------------------
+#
+# An instruction whose source is 16 bits still carries a full 32-bit literal
+# word, but llvm prints only its low half -- v_cvt_f32_f16 with 0x04120702
+# after it reads `v_cvt_f32_f16_e32 v0, 0x702`, not 0x4120702.  Within that
+# half it spells the value as the inline constant it equals, and WHICH
+# constants those are depends on how the instruction reads the operand:
+# v_add_f16 prints 0x3c00 as `1.0`, v_add_u16 prints it as `0x3c00`.
+#
+# All 65536 values of the low half were swept through llvm-objdump 18 on
+# gfx900 and on gfx1100, which agreed on every one; every value not listed
+# printed as plain hex, which is what the unconstrained fallback prints.
+# tools/memtables/lit16.json records which instructions read which way.
+p3v_lit16f: "0" is p3v_lit16lo=0x0000 { export 0x0000:4; }
+p3v_lit16f: "1" is p3v_lit16lo=0x0001 { export 0x0001:4; }
+p3v_lit16f: "2" is p3v_lit16lo=0x0002 { export 0x0002:4; }
+p3v_lit16f: "3" is p3v_lit16lo=0x0003 { export 0x0003:4; }
+p3v_lit16f: "4" is p3v_lit16lo=0x0004 { export 0x0004:4; }
+p3v_lit16f: "5" is p3v_lit16lo=0x0005 { export 0x0005:4; }
+p3v_lit16f: "6" is p3v_lit16lo=0x0006 { export 0x0006:4; }
+p3v_lit16f: "7" is p3v_lit16lo=0x0007 { export 0x0007:4; }
+p3v_lit16f: "8" is p3v_lit16lo=0x0008 { export 0x0008:4; }
+p3v_lit16f: "9" is p3v_lit16lo=0x0009 { export 0x0009:4; }
+p3v_lit16f: "10" is p3v_lit16lo=0x000a { export 0x000a:4; }
+p3v_lit16f: "11" is p3v_lit16lo=0x000b { export 0x000b:4; }
+p3v_lit16f: "12" is p3v_lit16lo=0x000c { export 0x000c:4; }
+p3v_lit16f: "13" is p3v_lit16lo=0x000d { export 0x000d:4; }
+p3v_lit16f: "14" is p3v_lit16lo=0x000e { export 0x000e:4; }
+p3v_lit16f: "15" is p3v_lit16lo=0x000f { export 0x000f:4; }
+p3v_lit16f: "16" is p3v_lit16lo=0x0010 { export 0x0010:4; }
+p3v_lit16f: "17" is p3v_lit16lo=0x0011 { export 0x0011:4; }
+p3v_lit16f: "18" is p3v_lit16lo=0x0012 { export 0x0012:4; }
+p3v_lit16f: "19" is p3v_lit16lo=0x0013 { export 0x0013:4; }
+p3v_lit16f: "20" is p3v_lit16lo=0x0014 { export 0x0014:4; }
+p3v_lit16f: "21" is p3v_lit16lo=0x0015 { export 0x0015:4; }
+p3v_lit16f: "22" is p3v_lit16lo=0x0016 { export 0x0016:4; }
+p3v_lit16f: "23" is p3v_lit16lo=0x0017 { export 0x0017:4; }
+p3v_lit16f: "24" is p3v_lit16lo=0x0018 { export 0x0018:4; }
+p3v_lit16f: "25" is p3v_lit16lo=0x0019 { export 0x0019:4; }
+p3v_lit16f: "26" is p3v_lit16lo=0x001a { export 0x001a:4; }
+p3v_lit16f: "27" is p3v_lit16lo=0x001b { export 0x001b:4; }
+p3v_lit16f: "28" is p3v_lit16lo=0x001c { export 0x001c:4; }
+p3v_lit16f: "29" is p3v_lit16lo=0x001d { export 0x001d:4; }
+p3v_lit16f: "30" is p3v_lit16lo=0x001e { export 0x001e:4; }
+p3v_lit16f: "31" is p3v_lit16lo=0x001f { export 0x001f:4; }
+p3v_lit16f: "32" is p3v_lit16lo=0x0020 { export 0x0020:4; }
+p3v_lit16f: "33" is p3v_lit16lo=0x0021 { export 0x0021:4; }
+p3v_lit16f: "34" is p3v_lit16lo=0x0022 { export 0x0022:4; }
+p3v_lit16f: "35" is p3v_lit16lo=0x0023 { export 0x0023:4; }
+p3v_lit16f: "36" is p3v_lit16lo=0x0024 { export 0x0024:4; }
+p3v_lit16f: "37" is p3v_lit16lo=0x0025 { export 0x0025:4; }
+p3v_lit16f: "38" is p3v_lit16lo=0x0026 { export 0x0026:4; }
+p3v_lit16f: "39" is p3v_lit16lo=0x0027 { export 0x0027:4; }
+p3v_lit16f: "40" is p3v_lit16lo=0x0028 { export 0x0028:4; }
+p3v_lit16f: "41" is p3v_lit16lo=0x0029 { export 0x0029:4; }
+p3v_lit16f: "42" is p3v_lit16lo=0x002a { export 0x002a:4; }
+p3v_lit16f: "43" is p3v_lit16lo=0x002b { export 0x002b:4; }
+p3v_lit16f: "44" is p3v_lit16lo=0x002c { export 0x002c:4; }
+p3v_lit16f: "45" is p3v_lit16lo=0x002d { export 0x002d:4; }
+p3v_lit16f: "46" is p3v_lit16lo=0x002e { export 0x002e:4; }
+p3v_lit16f: "47" is p3v_lit16lo=0x002f { export 0x002f:4; }
+p3v_lit16f: "48" is p3v_lit16lo=0x0030 { export 0x0030:4; }
+p3v_lit16f: "49" is p3v_lit16lo=0x0031 { export 0x0031:4; }
+p3v_lit16f: "50" is p3v_lit16lo=0x0032 { export 0x0032:4; }
+p3v_lit16f: "51" is p3v_lit16lo=0x0033 { export 0x0033:4; }
+p3v_lit16f: "52" is p3v_lit16lo=0x0034 { export 0x0034:4; }
+p3v_lit16f: "53" is p3v_lit16lo=0x0035 { export 0x0035:4; }
+p3v_lit16f: "54" is p3v_lit16lo=0x0036 { export 0x0036:4; }
+p3v_lit16f: "55" is p3v_lit16lo=0x0037 { export 0x0037:4; }
+p3v_lit16f: "56" is p3v_lit16lo=0x0038 { export 0x0038:4; }
+p3v_lit16f: "57" is p3v_lit16lo=0x0039 { export 0x0039:4; }
+p3v_lit16f: "58" is p3v_lit16lo=0x003a { export 0x003a:4; }
+p3v_lit16f: "59" is p3v_lit16lo=0x003b { export 0x003b:4; }
+p3v_lit16f: "60" is p3v_lit16lo=0x003c { export 0x003c:4; }
+p3v_lit16f: "61" is p3v_lit16lo=0x003d { export 0x003d:4; }
+p3v_lit16f: "62" is p3v_lit16lo=0x003e { export 0x003e:4; }
+p3v_lit16f: "63" is p3v_lit16lo=0x003f { export 0x003f:4; }
+p3v_lit16f: "64" is p3v_lit16lo=0x0040 { export 0x0040:4; }
+p3v_lit16f: "0.15915494" is p3v_lit16lo=0x3118 { export 0x3118:4; }
+p3v_lit16f: "0.5" is p3v_lit16lo=0x3800 { export 0x3800:4; }
+p3v_lit16f: "1.0" is p3v_lit16lo=0x3c00 { export 0x3c00:4; }
+p3v_lit16f: "2.0" is p3v_lit16lo=0x4000 { export 0x4000:4; }
+p3v_lit16f: "4.0" is p3v_lit16lo=0x4400 { export 0x4400:4; }
+p3v_lit16f: "-0.5" is p3v_lit16lo=0xb800 { export 0xb800:4; }
+p3v_lit16f: "-1.0" is p3v_lit16lo=0xbc00 { export 0xbc00:4; }
+p3v_lit16f: "-2.0" is p3v_lit16lo=0xc000 { export 0xc000:4; }
+p3v_lit16f: "-4.0" is p3v_lit16lo=0xc400 { export 0xc400:4; }
+p3v_lit16f: "-16" is p3v_lit16lo=0xfff0 { export 0xfff0:4; }
+p3v_lit16f: "-15" is p3v_lit16lo=0xfff1 { export 0xfff1:4; }
+p3v_lit16f: "-14" is p3v_lit16lo=0xfff2 { export 0xfff2:4; }
+p3v_lit16f: "-13" is p3v_lit16lo=0xfff3 { export 0xfff3:4; }
+p3v_lit16f: "-12" is p3v_lit16lo=0xfff4 { export 0xfff4:4; }
+p3v_lit16f: "-11" is p3v_lit16lo=0xfff5 { export 0xfff5:4; }
+p3v_lit16f: "-10" is p3v_lit16lo=0xfff6 { export 0xfff6:4; }
+p3v_lit16f: "-9" is p3v_lit16lo=0xfff7 { export 0xfff7:4; }
+p3v_lit16f: "-8" is p3v_lit16lo=0xfff8 { export 0xfff8:4; }
+p3v_lit16f: "-7" is p3v_lit16lo=0xfff9 { export 0xfff9:4; }
+p3v_lit16f: "-6" is p3v_lit16lo=0xfffa { export 0xfffa:4; }
+p3v_lit16f: "-5" is p3v_lit16lo=0xfffb { export 0xfffb:4; }
+p3v_lit16f: "-4" is p3v_lit16lo=0xfffc { export 0xfffc:4; }
+p3v_lit16f: "-3" is p3v_lit16lo=0xfffd { export 0xfffd:4; }
+p3v_lit16f: "-2" is p3v_lit16lo=0xfffe { export 0xfffe:4; }
+p3v_lit16f: "-1" is p3v_lit16lo=0xffff { export 0xffff:4; }
+p3v_lit16f: p3v_lit16lo is p3v_lit16lo { export *[const]:4 p3v_lit16lo; }
+
+# ----------------------------------------------------------------------------
+# p3v_lit16i: a trailing literal read as a 16-bit integer operand
+# ----------------------------------------------------------------------------
+#
+# An instruction whose source is 16 bits still carries a full 32-bit literal
+# word, but llvm prints only its low half -- v_cvt_f32_f16 with 0x04120702
+# after it reads `v_cvt_f32_f16_e32 v0, 0x702`, not 0x4120702.  Within that
+# half it spells the value as the inline constant it equals, and WHICH
+# constants those are depends on how the instruction reads the operand:
+# v_add_f16 prints 0x3c00 as `1.0`, v_add_u16 prints it as `0x3c00`.
+#
+# All 65536 values of the low half were swept through llvm-objdump 18 on
+# gfx900 and on gfx1100, which agreed on every one; every value not listed
+# printed as plain hex, which is what the unconstrained fallback prints.
+# tools/memtables/lit16.json records which instructions read which way.
+p3v_lit16i: "0" is p3v_lit16lo=0x0000 { export 0x0000:4; }
+p3v_lit16i: "1" is p3v_lit16lo=0x0001 { export 0x0001:4; }
+p3v_lit16i: "2" is p3v_lit16lo=0x0002 { export 0x0002:4; }
+p3v_lit16i: "3" is p3v_lit16lo=0x0003 { export 0x0003:4; }
+p3v_lit16i: "4" is p3v_lit16lo=0x0004 { export 0x0004:4; }
+p3v_lit16i: "5" is p3v_lit16lo=0x0005 { export 0x0005:4; }
+p3v_lit16i: "6" is p3v_lit16lo=0x0006 { export 0x0006:4; }
+p3v_lit16i: "7" is p3v_lit16lo=0x0007 { export 0x0007:4; }
+p3v_lit16i: "8" is p3v_lit16lo=0x0008 { export 0x0008:4; }
+p3v_lit16i: "9" is p3v_lit16lo=0x0009 { export 0x0009:4; }
+p3v_lit16i: "10" is p3v_lit16lo=0x000a { export 0x000a:4; }
+p3v_lit16i: "11" is p3v_lit16lo=0x000b { export 0x000b:4; }
+p3v_lit16i: "12" is p3v_lit16lo=0x000c { export 0x000c:4; }
+p3v_lit16i: "13" is p3v_lit16lo=0x000d { export 0x000d:4; }
+p3v_lit16i: "14" is p3v_lit16lo=0x000e { export 0x000e:4; }
+p3v_lit16i: "15" is p3v_lit16lo=0x000f { export 0x000f:4; }
+p3v_lit16i: "16" is p3v_lit16lo=0x0010 { export 0x0010:4; }
+p3v_lit16i: "17" is p3v_lit16lo=0x0011 { export 0x0011:4; }
+p3v_lit16i: "18" is p3v_lit16lo=0x0012 { export 0x0012:4; }
+p3v_lit16i: "19" is p3v_lit16lo=0x0013 { export 0x0013:4; }
+p3v_lit16i: "20" is p3v_lit16lo=0x0014 { export 0x0014:4; }
+p3v_lit16i: "21" is p3v_lit16lo=0x0015 { export 0x0015:4; }
+p3v_lit16i: "22" is p3v_lit16lo=0x0016 { export 0x0016:4; }
+p3v_lit16i: "23" is p3v_lit16lo=0x0017 { export 0x0017:4; }
+p3v_lit16i: "24" is p3v_lit16lo=0x0018 { export 0x0018:4; }
+p3v_lit16i: "25" is p3v_lit16lo=0x0019 { export 0x0019:4; }
+p3v_lit16i: "26" is p3v_lit16lo=0x001a { export 0x001a:4; }
+p3v_lit16i: "27" is p3v_lit16lo=0x001b { export 0x001b:4; }
+p3v_lit16i: "28" is p3v_lit16lo=0x001c { export 0x001c:4; }
+p3v_lit16i: "29" is p3v_lit16lo=0x001d { export 0x001d:4; }
+p3v_lit16i: "30" is p3v_lit16lo=0x001e { export 0x001e:4; }
+p3v_lit16i: "31" is p3v_lit16lo=0x001f { export 0x001f:4; }
+p3v_lit16i: "32" is p3v_lit16lo=0x0020 { export 0x0020:4; }
+p3v_lit16i: "33" is p3v_lit16lo=0x0021 { export 0x0021:4; }
+p3v_lit16i: "34" is p3v_lit16lo=0x0022 { export 0x0022:4; }
+p3v_lit16i: "35" is p3v_lit16lo=0x0023 { export 0x0023:4; }
+p3v_lit16i: "36" is p3v_lit16lo=0x0024 { export 0x0024:4; }
+p3v_lit16i: "37" is p3v_lit16lo=0x0025 { export 0x0025:4; }
+p3v_lit16i: "38" is p3v_lit16lo=0x0026 { export 0x0026:4; }
+p3v_lit16i: "39" is p3v_lit16lo=0x0027 { export 0x0027:4; }
+p3v_lit16i: "40" is p3v_lit16lo=0x0028 { export 0x0028:4; }
+p3v_lit16i: "41" is p3v_lit16lo=0x0029 { export 0x0029:4; }
+p3v_lit16i: "42" is p3v_lit16lo=0x002a { export 0x002a:4; }
+p3v_lit16i: "43" is p3v_lit16lo=0x002b { export 0x002b:4; }
+p3v_lit16i: "44" is p3v_lit16lo=0x002c { export 0x002c:4; }
+p3v_lit16i: "45" is p3v_lit16lo=0x002d { export 0x002d:4; }
+p3v_lit16i: "46" is p3v_lit16lo=0x002e { export 0x002e:4; }
+p3v_lit16i: "47" is p3v_lit16lo=0x002f { export 0x002f:4; }
+p3v_lit16i: "48" is p3v_lit16lo=0x0030 { export 0x0030:4; }
+p3v_lit16i: "49" is p3v_lit16lo=0x0031 { export 0x0031:4; }
+p3v_lit16i: "50" is p3v_lit16lo=0x0032 { export 0x0032:4; }
+p3v_lit16i: "51" is p3v_lit16lo=0x0033 { export 0x0033:4; }
+p3v_lit16i: "52" is p3v_lit16lo=0x0034 { export 0x0034:4; }
+p3v_lit16i: "53" is p3v_lit16lo=0x0035 { export 0x0035:4; }
+p3v_lit16i: "54" is p3v_lit16lo=0x0036 { export 0x0036:4; }
+p3v_lit16i: "55" is p3v_lit16lo=0x0037 { export 0x0037:4; }
+p3v_lit16i: "56" is p3v_lit16lo=0x0038 { export 0x0038:4; }
+p3v_lit16i: "57" is p3v_lit16lo=0x0039 { export 0x0039:4; }
+p3v_lit16i: "58" is p3v_lit16lo=0x003a { export 0x003a:4; }
+p3v_lit16i: "59" is p3v_lit16lo=0x003b { export 0x003b:4; }
+p3v_lit16i: "60" is p3v_lit16lo=0x003c { export 0x003c:4; }
+p3v_lit16i: "61" is p3v_lit16lo=0x003d { export 0x003d:4; }
+p3v_lit16i: "62" is p3v_lit16lo=0x003e { export 0x003e:4; }
+p3v_lit16i: "63" is p3v_lit16lo=0x003f { export 0x003f:4; }
+p3v_lit16i: "64" is p3v_lit16lo=0x0040 { export 0x0040:4; }
+p3v_lit16i: "-16" is p3v_lit16lo=0xfff0 { export 0xfff0:4; }
+p3v_lit16i: "-15" is p3v_lit16lo=0xfff1 { export 0xfff1:4; }
+p3v_lit16i: "-14" is p3v_lit16lo=0xfff2 { export 0xfff2:4; }
+p3v_lit16i: "-13" is p3v_lit16lo=0xfff3 { export 0xfff3:4; }
+p3v_lit16i: "-12" is p3v_lit16lo=0xfff4 { export 0xfff4:4; }
+p3v_lit16i: "-11" is p3v_lit16lo=0xfff5 { export 0xfff5:4; }
+p3v_lit16i: "-10" is p3v_lit16lo=0xfff6 { export 0xfff6:4; }
+p3v_lit16i: "-9" is p3v_lit16lo=0xfff7 { export 0xfff7:4; }
+p3v_lit16i: "-8" is p3v_lit16lo=0xfff8 { export 0xfff8:4; }
+p3v_lit16i: "-7" is p3v_lit16lo=0xfff9 { export 0xfff9:4; }
+p3v_lit16i: "-6" is p3v_lit16lo=0xfffa { export 0xfffa:4; }
+p3v_lit16i: "-5" is p3v_lit16lo=0xfffb { export 0xfffb:4; }
+p3v_lit16i: "-4" is p3v_lit16lo=0xfffc { export 0xfffc:4; }
+p3v_lit16i: "-3" is p3v_lit16lo=0xfffd { export 0xfffd:4; }
+p3v_lit16i: "-2" is p3v_lit16lo=0xfffe { export 0xfffe:4; }
+p3v_lit16i: "-1" is p3v_lit16lo=0xffff { export 0xffff:4; }
+p3v_lit16i: p3v_lit16lo is p3v_lit16lo { export *[const]:4 p3v_lit16lo; }
 
 # ----------------------------------------------------------------------------
 # User-defined P-code Operations

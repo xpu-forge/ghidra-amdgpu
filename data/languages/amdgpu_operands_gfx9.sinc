@@ -14,7 +14,7 @@
 # covers the whole field and stays total.
 attach variables [ sop2_sdst sop1_sdst sopk_sdst smem_sdata smrd_sdst
                    vop3w0_sdst5 flat_saddr ] [
-    S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30 S31 S32 S33 S34 S35 S36 S37 S38 S39 S40 S41 S42 S43 S44 S45 S46 S47 S48 S49 S50 S51 S52 S53 S54 S55 S56 S57 S58 S59 S60 S61 S62 S63 S64 S65 S66 S67 S68 S69 S70 S71 S72 S73 S74 S75 S76 S77 S78 S79 S80 S81 S82 S83 S84 S85 S86 S87 S88 S89 S90 S91 S92 S93 S94 S95 S96 S97 S98 S99 S100 S101 FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI VCC_LO VCC_HI TTMP0 TTMP1 TTMP2 TTMP3 TTMP4 TTMP5 TTMP6 TTMP7 TTMP8 TTMP9 TTMP10 TTMP11 TTMP12 TTMP13 TTMP14 TTMP15 M0 SGPR_NULL EXEC_LO EXEC_HI
+    S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30 S31 S32 S33 S34 S35 S36 S37 S38 S39 S40 S41 S42 S43 S44 S45 S46 S47 S48 S49 S50 S51 S52 S53 S54 S55 S56 S57 S58 S59 S60 S61 S62 S63 S64 S65 S66 S67 S68 S69 S70 S71 S72 S73 S74 S75 S76 S77 S78 S79 S80 S81 S82 S83 S84 S85 S86 S87 S88 S89 S90 S91 S92 S93 S94 S95 S96 S97 S98 S99 S100 S101 FLAT_SCRATCH_LO FLAT_SCRATCH_HI XNACK_MASK_LO XNACK_MASK_HI VCC_LO VCC_HI TTMP0 TTMP1 TTMP2 TTMP3 TTMP4 TTMP5 TTMP6 TTMP7 TTMP8 TTMP9 TTMP10 TTMP11 TTMP12 TTMP13 TTMP14 TTMP15 M0 null EXEC_LO EXEC_HI
 ];
 
 # 32-bit VALU sources.
@@ -53,7 +53,7 @@ vop_src0: "ttmp13" is src0_is_vgpr=0 & src0_regidx=121 { export TTMP13; }
 vop_src0: "ttmp14" is src0_is_vgpr=0 & src0_regidx=122 { export TTMP14; }
 vop_src0: "ttmp15" is src0_is_vgpr=0 & src0_regidx=123 { export TTMP15; }
 vop_src0: "m0" is src0_is_vgpr=0 & src0_regidx=124 { export M0; }
-vop_src0: "null" is src0_is_vgpr=0 & src0_regidx=125 { export SGPR_NULL; }
+vop_src0: "null" is src0_is_vgpr=0 & src0_regidx=125 { export null; }
 vop_src0: "exec_lo" is src0_is_vgpr=0 & src0_regidx=126 { export EXEC_LO; }
 vop_src0: "exec_hi" is src0_is_vgpr=0 & src0_regidx=127 { export EXEC_HI; }
 vop_src0: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:4; }
@@ -155,35 +155,6 @@ vop_src0: "src_vccz" is src0_is_vgpr=0 & src0_regidx=251 { export 0:4; }
 vop_src0: "src_execz" is src0_is_vgpr=0 & src0_regidx=252 { export 0:4; }
 vop_src0: "src_scc" is src0_is_vgpr=0 & src0_regidx=253 { export 0:4; }
 vop_src0: "src_lds_direct" is src0_is_vgpr=0 & src0_regidx=254 { export 0:4; }
-vop_src0: "209" is src0_is_vgpr=0 & src0_regidx=209 { export 0:4; }
-vop_src0: "210" is src0_is_vgpr=0 & src0_regidx=210 { export 0:4; }
-vop_src0: "211" is src0_is_vgpr=0 & src0_regidx=211 { export 0:4; }
-vop_src0: "212" is src0_is_vgpr=0 & src0_regidx=212 { export 0:4; }
-vop_src0: "213" is src0_is_vgpr=0 & src0_regidx=213 { export 0:4; }
-vop_src0: "214" is src0_is_vgpr=0 & src0_regidx=214 { export 0:4; }
-vop_src0: "215" is src0_is_vgpr=0 & src0_regidx=215 { export 0:4; }
-vop_src0: "216" is src0_is_vgpr=0 & src0_regidx=216 { export 0:4; }
-vop_src0: "217" is src0_is_vgpr=0 & src0_regidx=217 { export 0:4; }
-vop_src0: "218" is src0_is_vgpr=0 & src0_regidx=218 { export 0:4; }
-vop_src0: "219" is src0_is_vgpr=0 & src0_regidx=219 { export 0:4; }
-vop_src0: "220" is src0_is_vgpr=0 & src0_regidx=220 { export 0:4; }
-vop_src0: "221" is src0_is_vgpr=0 & src0_regidx=221 { export 0:4; }
-vop_src0: "222" is src0_is_vgpr=0 & src0_regidx=222 { export 0:4; }
-vop_src0: "223" is src0_is_vgpr=0 & src0_regidx=223 { export 0:4; }
-vop_src0: "224" is src0_is_vgpr=0 & src0_regidx=224 { export 0:4; }
-vop_src0: "225" is src0_is_vgpr=0 & src0_regidx=225 { export 0:4; }
-vop_src0: "226" is src0_is_vgpr=0 & src0_regidx=226 { export 0:4; }
-vop_src0: "227" is src0_is_vgpr=0 & src0_regidx=227 { export 0:4; }
-vop_src0: "228" is src0_is_vgpr=0 & src0_regidx=228 { export 0:4; }
-vop_src0: "229" is src0_is_vgpr=0 & src0_regidx=229 { export 0:4; }
-vop_src0: "230" is src0_is_vgpr=0 & src0_regidx=230 { export 0:4; }
-vop_src0: "231" is src0_is_vgpr=0 & src0_regidx=231 { export 0:4; }
-vop_src0: "232" is src0_is_vgpr=0 & src0_regidx=232 { export 0:4; }
-vop_src0: "233" is src0_is_vgpr=0 & src0_regidx=233 { export 0:4; }
-vop_src0: "234" is src0_is_vgpr=0 & src0_regidx=234 { export 0:4; }
-vop_src0: "249" is src0_is_vgpr=0 & src0_regidx=249 { export 0:4; }
-vop_src0: "250" is src0_is_vgpr=0 & src0_regidx=250 { export 0:4; }
-vop_src0: "255" is src0_is_vgpr=0 & src0_regidx=255 { export 0:4; }
 
 # ---- vop_src0_64  (64-bit view of the 9-bit source field) ----
 vop_src0_64: "v[0:1]" is src0_is_vgpr=1 & src0_regidx=0 { export V0_64; }
@@ -545,11 +516,8 @@ vop_src0_64: "s[98:99]" is src0_is_vgpr=0 & src0_regidx=99 { export S98_64; }
 vop_src0_64: "s[100:101]" is src0_is_vgpr=0 & src0_regidx=100 { export S100_64; }
 vop_src0_64: "s[100:101]" is src0_is_vgpr=0 & src0_regidx=101 { export S100_64; }
 vop_src0_64: "flat_scratch" is src0_is_vgpr=0 & src0_regidx=102 { export FLAT_SCRATCH; }
-vop_src0_64: "flat_scratch_hi" is src0_is_vgpr=0 & src0_regidx=103 { export 0:8; }
 vop_src0_64: "xnack_mask" is src0_is_vgpr=0 & src0_regidx=104 { export XNACK_MASK; }
-vop_src0_64: "xnack_mask_hi" is src0_is_vgpr=0 & src0_regidx=105 { export 0:8; }
 vop_src0_64: "vcc" is src0_is_vgpr=0 & src0_regidx=106 { export VCC; }
-vop_src0_64: "vcc_hi" is src0_is_vgpr=0 & src0_regidx=107 { export 0:8; }
 vop_src0_64: "ttmp[0:1]" is src0_is_vgpr=0 & src0_regidx=108 { export TTMP0_64; }
 vop_src0_64: "ttmp[0:1]" is src0_is_vgpr=0 & src0_regidx=109 { export TTMP0_64; }
 vop_src0_64: "ttmp[2:3]" is src0_is_vgpr=0 & src0_regidx=110 { export TTMP2_64; }
@@ -566,10 +534,8 @@ vop_src0_64: "ttmp[12:13]" is src0_is_vgpr=0 & src0_regidx=120 { export TTMP12_6
 vop_src0_64: "ttmp[12:13]" is src0_is_vgpr=0 & src0_regidx=121 { export TTMP12_64; }
 vop_src0_64: "ttmp[14:15]" is src0_is_vgpr=0 & src0_regidx=122 { export TTMP14_64; }
 vop_src0_64: "ttmp[14:15]" is src0_is_vgpr=0 & src0_regidx=123 { export TTMP14_64; }
-vop_src0_64: "m0" is src0_is_vgpr=0 & src0_regidx=124 { export 0:8; }
-vop_src0_64: "null" is src0_is_vgpr=0 & src0_regidx=125 { export SGPR_NULL_64; }
+vop_src0_64: "null" is src0_is_vgpr=0 & src0_regidx=125 { export null_64; }
 vop_src0_64: "exec" is src0_is_vgpr=0 & src0_regidx=126 { export EXEC; }
-vop_src0_64: "exec_hi" is src0_is_vgpr=0 & src0_regidx=127 { export 0:8; }
 vop_src0_64: "0" is src0_is_vgpr=0 & src0_regidx=128 { export 0:8; }
 vop_src0_64: "1" is src0_is_vgpr=0 & src0_regidx=129 { export 1:8; }
 vop_src0_64: "2" is src0_is_vgpr=0 & src0_regidx=130 { export 2:8; }
@@ -669,35 +635,6 @@ vop_src0_64: "src_vccz" is src0_is_vgpr=0 & src0_regidx=251 { export 0:8; }
 vop_src0_64: "src_execz" is src0_is_vgpr=0 & src0_regidx=252 { export 0:8; }
 vop_src0_64: "src_scc" is src0_is_vgpr=0 & src0_regidx=253 { export 0:8; }
 vop_src0_64: "src_lds_direct" is src0_is_vgpr=0 & src0_regidx=254 { export 0:8; }
-vop_src0_64: "209" is src0_is_vgpr=0 & src0_regidx=209 { export 0:8; }
-vop_src0_64: "210" is src0_is_vgpr=0 & src0_regidx=210 { export 0:8; }
-vop_src0_64: "211" is src0_is_vgpr=0 & src0_regidx=211 { export 0:8; }
-vop_src0_64: "212" is src0_is_vgpr=0 & src0_regidx=212 { export 0:8; }
-vop_src0_64: "213" is src0_is_vgpr=0 & src0_regidx=213 { export 0:8; }
-vop_src0_64: "214" is src0_is_vgpr=0 & src0_regidx=214 { export 0:8; }
-vop_src0_64: "215" is src0_is_vgpr=0 & src0_regidx=215 { export 0:8; }
-vop_src0_64: "216" is src0_is_vgpr=0 & src0_regidx=216 { export 0:8; }
-vop_src0_64: "217" is src0_is_vgpr=0 & src0_regidx=217 { export 0:8; }
-vop_src0_64: "218" is src0_is_vgpr=0 & src0_regidx=218 { export 0:8; }
-vop_src0_64: "219" is src0_is_vgpr=0 & src0_regidx=219 { export 0:8; }
-vop_src0_64: "220" is src0_is_vgpr=0 & src0_regidx=220 { export 0:8; }
-vop_src0_64: "221" is src0_is_vgpr=0 & src0_regidx=221 { export 0:8; }
-vop_src0_64: "222" is src0_is_vgpr=0 & src0_regidx=222 { export 0:8; }
-vop_src0_64: "223" is src0_is_vgpr=0 & src0_regidx=223 { export 0:8; }
-vop_src0_64: "224" is src0_is_vgpr=0 & src0_regidx=224 { export 0:8; }
-vop_src0_64: "225" is src0_is_vgpr=0 & src0_regidx=225 { export 0:8; }
-vop_src0_64: "226" is src0_is_vgpr=0 & src0_regidx=226 { export 0:8; }
-vop_src0_64: "227" is src0_is_vgpr=0 & src0_regidx=227 { export 0:8; }
-vop_src0_64: "228" is src0_is_vgpr=0 & src0_regidx=228 { export 0:8; }
-vop_src0_64: "229" is src0_is_vgpr=0 & src0_regidx=229 { export 0:8; }
-vop_src0_64: "230" is src0_is_vgpr=0 & src0_regidx=230 { export 0:8; }
-vop_src0_64: "231" is src0_is_vgpr=0 & src0_regidx=231 { export 0:8; }
-vop_src0_64: "232" is src0_is_vgpr=0 & src0_regidx=232 { export 0:8; }
-vop_src0_64: "233" is src0_is_vgpr=0 & src0_regidx=233 { export 0:8; }
-vop_src0_64: "234" is src0_is_vgpr=0 & src0_regidx=234 { export 0:8; }
-vop_src0_64: "249" is src0_is_vgpr=0 & src0_regidx=249 { export 0:8; }
-vop_src0_64: "250" is src0_is_vgpr=0 & src0_regidx=250 { export 0:8; }
-vop_src0_64: "255" is src0_is_vgpr=0 & src0_regidx=255 { export 0:8; }
 
 # ---- vop3_src0  (32-bit view of the 9-bit source field) ----
 vop3_src0: vop3_s0_vgpr is vop3_s0_hi=1 & vop3_s0_vgpr { export vop3_s0_vgpr; }
@@ -725,7 +662,7 @@ vop3_src0: "ttmp13" is vop3_s0_hi=0 & vop3_s0_idx=121 { export TTMP13; }
 vop3_src0: "ttmp14" is vop3_s0_hi=0 & vop3_s0_idx=122 { export TTMP14; }
 vop3_src0: "ttmp15" is vop3_s0_hi=0 & vop3_s0_idx=123 { export TTMP15; }
 vop3_src0: "m0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export M0; }
-vop3_src0: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export SGPR_NULL; }
+vop3_src0: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export null; }
 vop3_src0: "exec_lo" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC_LO; }
 vop3_src0: "exec_hi" is vop3_s0_hi=0 & vop3_s0_idx=127 { export EXEC_HI; }
 vop3_src0: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:4; }
@@ -827,35 +764,6 @@ vop3_src0: "src_vccz" is vop3_s0_hi=0 & vop3_s0_idx=251 { export 0:4; }
 vop3_src0: "src_execz" is vop3_s0_hi=0 & vop3_s0_idx=252 { export 0:4; }
 vop3_src0: "src_scc" is vop3_s0_hi=0 & vop3_s0_idx=253 { export 0:4; }
 vop3_src0: "src_lds_direct" is vop3_s0_hi=0 & vop3_s0_idx=254 { export 0:4; }
-vop3_src0: "209" is vop3_s0_hi=0 & vop3_s0_idx=209 { export 0:4; }
-vop3_src0: "210" is vop3_s0_hi=0 & vop3_s0_idx=210 { export 0:4; }
-vop3_src0: "211" is vop3_s0_hi=0 & vop3_s0_idx=211 { export 0:4; }
-vop3_src0: "212" is vop3_s0_hi=0 & vop3_s0_idx=212 { export 0:4; }
-vop3_src0: "213" is vop3_s0_hi=0 & vop3_s0_idx=213 { export 0:4; }
-vop3_src0: "214" is vop3_s0_hi=0 & vop3_s0_idx=214 { export 0:4; }
-vop3_src0: "215" is vop3_s0_hi=0 & vop3_s0_idx=215 { export 0:4; }
-vop3_src0: "216" is vop3_s0_hi=0 & vop3_s0_idx=216 { export 0:4; }
-vop3_src0: "217" is vop3_s0_hi=0 & vop3_s0_idx=217 { export 0:4; }
-vop3_src0: "218" is vop3_s0_hi=0 & vop3_s0_idx=218 { export 0:4; }
-vop3_src0: "219" is vop3_s0_hi=0 & vop3_s0_idx=219 { export 0:4; }
-vop3_src0: "220" is vop3_s0_hi=0 & vop3_s0_idx=220 { export 0:4; }
-vop3_src0: "221" is vop3_s0_hi=0 & vop3_s0_idx=221 { export 0:4; }
-vop3_src0: "222" is vop3_s0_hi=0 & vop3_s0_idx=222 { export 0:4; }
-vop3_src0: "223" is vop3_s0_hi=0 & vop3_s0_idx=223 { export 0:4; }
-vop3_src0: "224" is vop3_s0_hi=0 & vop3_s0_idx=224 { export 0:4; }
-vop3_src0: "225" is vop3_s0_hi=0 & vop3_s0_idx=225 { export 0:4; }
-vop3_src0: "226" is vop3_s0_hi=0 & vop3_s0_idx=226 { export 0:4; }
-vop3_src0: "227" is vop3_s0_hi=0 & vop3_s0_idx=227 { export 0:4; }
-vop3_src0: "228" is vop3_s0_hi=0 & vop3_s0_idx=228 { export 0:4; }
-vop3_src0: "229" is vop3_s0_hi=0 & vop3_s0_idx=229 { export 0:4; }
-vop3_src0: "230" is vop3_s0_hi=0 & vop3_s0_idx=230 { export 0:4; }
-vop3_src0: "231" is vop3_s0_hi=0 & vop3_s0_idx=231 { export 0:4; }
-vop3_src0: "232" is vop3_s0_hi=0 & vop3_s0_idx=232 { export 0:4; }
-vop3_src0: "233" is vop3_s0_hi=0 & vop3_s0_idx=233 { export 0:4; }
-vop3_src0: "234" is vop3_s0_hi=0 & vop3_s0_idx=234 { export 0:4; }
-vop3_src0: "249" is vop3_s0_hi=0 & vop3_s0_idx=249 { export 0:4; }
-vop3_src0: "250" is vop3_s0_hi=0 & vop3_s0_idx=250 { export 0:4; }
-vop3_src0: "255" is vop3_s0_hi=0 & vop3_s0_idx=255 { export 0:4; }
 
 # ---- vop3_src0_64  (64-bit view of the 9-bit source field) ----
 vop3_src0_64: "v[0:1]" is vop3_s0_hi=1 & vop3_s0_idx=0 { export V0_64; }
@@ -1217,11 +1125,8 @@ vop3_src0_64: "s[98:99]" is vop3_s0_hi=0 & vop3_s0_idx=99 { export S98_64; }
 vop3_src0_64: "s[100:101]" is vop3_s0_hi=0 & vop3_s0_idx=100 { export S100_64; }
 vop3_src0_64: "s[100:101]" is vop3_s0_hi=0 & vop3_s0_idx=101 { export S100_64; }
 vop3_src0_64: "flat_scratch" is vop3_s0_hi=0 & vop3_s0_idx=102 { export FLAT_SCRATCH; }
-vop3_src0_64: "flat_scratch_hi" is vop3_s0_hi=0 & vop3_s0_idx=103 { export 0:8; }
 vop3_src0_64: "xnack_mask" is vop3_s0_hi=0 & vop3_s0_idx=104 { export XNACK_MASK; }
-vop3_src0_64: "xnack_mask_hi" is vop3_s0_hi=0 & vop3_s0_idx=105 { export 0:8; }
 vop3_src0_64: "vcc" is vop3_s0_hi=0 & vop3_s0_idx=106 { export VCC; }
-vop3_src0_64: "vcc_hi" is vop3_s0_hi=0 & vop3_s0_idx=107 { export 0:8; }
 vop3_src0_64: "ttmp[0:1]" is vop3_s0_hi=0 & vop3_s0_idx=108 { export TTMP0_64; }
 vop3_src0_64: "ttmp[0:1]" is vop3_s0_hi=0 & vop3_s0_idx=109 { export TTMP0_64; }
 vop3_src0_64: "ttmp[2:3]" is vop3_s0_hi=0 & vop3_s0_idx=110 { export TTMP2_64; }
@@ -1238,10 +1143,8 @@ vop3_src0_64: "ttmp[12:13]" is vop3_s0_hi=0 & vop3_s0_idx=120 { export TTMP12_64
 vop3_src0_64: "ttmp[12:13]" is vop3_s0_hi=0 & vop3_s0_idx=121 { export TTMP12_64; }
 vop3_src0_64: "ttmp[14:15]" is vop3_s0_hi=0 & vop3_s0_idx=122 { export TTMP14_64; }
 vop3_src0_64: "ttmp[14:15]" is vop3_s0_hi=0 & vop3_s0_idx=123 { export TTMP14_64; }
-vop3_src0_64: "m0" is vop3_s0_hi=0 & vop3_s0_idx=124 { export 0:8; }
-vop3_src0_64: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export SGPR_NULL_64; }
+vop3_src0_64: "null" is vop3_s0_hi=0 & vop3_s0_idx=125 { export null_64; }
 vop3_src0_64: "exec" is vop3_s0_hi=0 & vop3_s0_idx=126 { export EXEC; }
-vop3_src0_64: "exec_hi" is vop3_s0_hi=0 & vop3_s0_idx=127 { export 0:8; }
 vop3_src0_64: "0" is vop3_s0_hi=0 & vop3_s0_idx=128 { export 0:8; }
 vop3_src0_64: "1" is vop3_s0_hi=0 & vop3_s0_idx=129 { export 1:8; }
 vop3_src0_64: "2" is vop3_s0_hi=0 & vop3_s0_idx=130 { export 2:8; }
@@ -1341,35 +1244,6 @@ vop3_src0_64: "src_vccz" is vop3_s0_hi=0 & vop3_s0_idx=251 { export 0:8; }
 vop3_src0_64: "src_execz" is vop3_s0_hi=0 & vop3_s0_idx=252 { export 0:8; }
 vop3_src0_64: "src_scc" is vop3_s0_hi=0 & vop3_s0_idx=253 { export 0:8; }
 vop3_src0_64: "src_lds_direct" is vop3_s0_hi=0 & vop3_s0_idx=254 { export 0:8; }
-vop3_src0_64: "209" is vop3_s0_hi=0 & vop3_s0_idx=209 { export 0:8; }
-vop3_src0_64: "210" is vop3_s0_hi=0 & vop3_s0_idx=210 { export 0:8; }
-vop3_src0_64: "211" is vop3_s0_hi=0 & vop3_s0_idx=211 { export 0:8; }
-vop3_src0_64: "212" is vop3_s0_hi=0 & vop3_s0_idx=212 { export 0:8; }
-vop3_src0_64: "213" is vop3_s0_hi=0 & vop3_s0_idx=213 { export 0:8; }
-vop3_src0_64: "214" is vop3_s0_hi=0 & vop3_s0_idx=214 { export 0:8; }
-vop3_src0_64: "215" is vop3_s0_hi=0 & vop3_s0_idx=215 { export 0:8; }
-vop3_src0_64: "216" is vop3_s0_hi=0 & vop3_s0_idx=216 { export 0:8; }
-vop3_src0_64: "217" is vop3_s0_hi=0 & vop3_s0_idx=217 { export 0:8; }
-vop3_src0_64: "218" is vop3_s0_hi=0 & vop3_s0_idx=218 { export 0:8; }
-vop3_src0_64: "219" is vop3_s0_hi=0 & vop3_s0_idx=219 { export 0:8; }
-vop3_src0_64: "220" is vop3_s0_hi=0 & vop3_s0_idx=220 { export 0:8; }
-vop3_src0_64: "221" is vop3_s0_hi=0 & vop3_s0_idx=221 { export 0:8; }
-vop3_src0_64: "222" is vop3_s0_hi=0 & vop3_s0_idx=222 { export 0:8; }
-vop3_src0_64: "223" is vop3_s0_hi=0 & vop3_s0_idx=223 { export 0:8; }
-vop3_src0_64: "224" is vop3_s0_hi=0 & vop3_s0_idx=224 { export 0:8; }
-vop3_src0_64: "225" is vop3_s0_hi=0 & vop3_s0_idx=225 { export 0:8; }
-vop3_src0_64: "226" is vop3_s0_hi=0 & vop3_s0_idx=226 { export 0:8; }
-vop3_src0_64: "227" is vop3_s0_hi=0 & vop3_s0_idx=227 { export 0:8; }
-vop3_src0_64: "228" is vop3_s0_hi=0 & vop3_s0_idx=228 { export 0:8; }
-vop3_src0_64: "229" is vop3_s0_hi=0 & vop3_s0_idx=229 { export 0:8; }
-vop3_src0_64: "230" is vop3_s0_hi=0 & vop3_s0_idx=230 { export 0:8; }
-vop3_src0_64: "231" is vop3_s0_hi=0 & vop3_s0_idx=231 { export 0:8; }
-vop3_src0_64: "232" is vop3_s0_hi=0 & vop3_s0_idx=232 { export 0:8; }
-vop3_src0_64: "233" is vop3_s0_hi=0 & vop3_s0_idx=233 { export 0:8; }
-vop3_src0_64: "234" is vop3_s0_hi=0 & vop3_s0_idx=234 { export 0:8; }
-vop3_src0_64: "249" is vop3_s0_hi=0 & vop3_s0_idx=249 { export 0:8; }
-vop3_src0_64: "250" is vop3_s0_hi=0 & vop3_s0_idx=250 { export 0:8; }
-vop3_src0_64: "255" is vop3_s0_hi=0 & vop3_s0_idx=255 { export 0:8; }
 
 # ---- vop3_src1  (32-bit view of the 9-bit source field) ----
 vop3_src1: vop3_s1_vgpr is vop3_s1_hi=1 & vop3_s1_vgpr { export vop3_s1_vgpr; }
@@ -1397,7 +1271,7 @@ vop3_src1: "ttmp13" is vop3_s1_hi=0 & vop3_s1_idx=121 { export TTMP13; }
 vop3_src1: "ttmp14" is vop3_s1_hi=0 & vop3_s1_idx=122 { export TTMP14; }
 vop3_src1: "ttmp15" is vop3_s1_hi=0 & vop3_s1_idx=123 { export TTMP15; }
 vop3_src1: "m0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export M0; }
-vop3_src1: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export SGPR_NULL; }
+vop3_src1: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export null; }
 vop3_src1: "exec_lo" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC_LO; }
 vop3_src1: "exec_hi" is vop3_s1_hi=0 & vop3_s1_idx=127 { export EXEC_HI; }
 vop3_src1: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:4; }
@@ -1499,35 +1373,6 @@ vop3_src1: "src_vccz" is vop3_s1_hi=0 & vop3_s1_idx=251 { export 0:4; }
 vop3_src1: "src_execz" is vop3_s1_hi=0 & vop3_s1_idx=252 { export 0:4; }
 vop3_src1: "src_scc" is vop3_s1_hi=0 & vop3_s1_idx=253 { export 0:4; }
 vop3_src1: "src_lds_direct" is vop3_s1_hi=0 & vop3_s1_idx=254 { export 0:4; }
-vop3_src1: "209" is vop3_s1_hi=0 & vop3_s1_idx=209 { export 0:4; }
-vop3_src1: "210" is vop3_s1_hi=0 & vop3_s1_idx=210 { export 0:4; }
-vop3_src1: "211" is vop3_s1_hi=0 & vop3_s1_idx=211 { export 0:4; }
-vop3_src1: "212" is vop3_s1_hi=0 & vop3_s1_idx=212 { export 0:4; }
-vop3_src1: "213" is vop3_s1_hi=0 & vop3_s1_idx=213 { export 0:4; }
-vop3_src1: "214" is vop3_s1_hi=0 & vop3_s1_idx=214 { export 0:4; }
-vop3_src1: "215" is vop3_s1_hi=0 & vop3_s1_idx=215 { export 0:4; }
-vop3_src1: "216" is vop3_s1_hi=0 & vop3_s1_idx=216 { export 0:4; }
-vop3_src1: "217" is vop3_s1_hi=0 & vop3_s1_idx=217 { export 0:4; }
-vop3_src1: "218" is vop3_s1_hi=0 & vop3_s1_idx=218 { export 0:4; }
-vop3_src1: "219" is vop3_s1_hi=0 & vop3_s1_idx=219 { export 0:4; }
-vop3_src1: "220" is vop3_s1_hi=0 & vop3_s1_idx=220 { export 0:4; }
-vop3_src1: "221" is vop3_s1_hi=0 & vop3_s1_idx=221 { export 0:4; }
-vop3_src1: "222" is vop3_s1_hi=0 & vop3_s1_idx=222 { export 0:4; }
-vop3_src1: "223" is vop3_s1_hi=0 & vop3_s1_idx=223 { export 0:4; }
-vop3_src1: "224" is vop3_s1_hi=0 & vop3_s1_idx=224 { export 0:4; }
-vop3_src1: "225" is vop3_s1_hi=0 & vop3_s1_idx=225 { export 0:4; }
-vop3_src1: "226" is vop3_s1_hi=0 & vop3_s1_idx=226 { export 0:4; }
-vop3_src1: "227" is vop3_s1_hi=0 & vop3_s1_idx=227 { export 0:4; }
-vop3_src1: "228" is vop3_s1_hi=0 & vop3_s1_idx=228 { export 0:4; }
-vop3_src1: "229" is vop3_s1_hi=0 & vop3_s1_idx=229 { export 0:4; }
-vop3_src1: "230" is vop3_s1_hi=0 & vop3_s1_idx=230 { export 0:4; }
-vop3_src1: "231" is vop3_s1_hi=0 & vop3_s1_idx=231 { export 0:4; }
-vop3_src1: "232" is vop3_s1_hi=0 & vop3_s1_idx=232 { export 0:4; }
-vop3_src1: "233" is vop3_s1_hi=0 & vop3_s1_idx=233 { export 0:4; }
-vop3_src1: "234" is vop3_s1_hi=0 & vop3_s1_idx=234 { export 0:4; }
-vop3_src1: "249" is vop3_s1_hi=0 & vop3_s1_idx=249 { export 0:4; }
-vop3_src1: "250" is vop3_s1_hi=0 & vop3_s1_idx=250 { export 0:4; }
-vop3_src1: "255" is vop3_s1_hi=0 & vop3_s1_idx=255 { export 0:4; }
 
 # ---- vop3_src1_64  (64-bit view of the 9-bit source field) ----
 vop3_src1_64: "v[0:1]" is vop3_s1_hi=1 & vop3_s1_idx=0 { export V0_64; }
@@ -1889,11 +1734,8 @@ vop3_src1_64: "s[98:99]" is vop3_s1_hi=0 & vop3_s1_idx=99 { export S98_64; }
 vop3_src1_64: "s[100:101]" is vop3_s1_hi=0 & vop3_s1_idx=100 { export S100_64; }
 vop3_src1_64: "s[100:101]" is vop3_s1_hi=0 & vop3_s1_idx=101 { export S100_64; }
 vop3_src1_64: "flat_scratch" is vop3_s1_hi=0 & vop3_s1_idx=102 { export FLAT_SCRATCH; }
-vop3_src1_64: "flat_scratch_hi" is vop3_s1_hi=0 & vop3_s1_idx=103 { export 0:8; }
 vop3_src1_64: "xnack_mask" is vop3_s1_hi=0 & vop3_s1_idx=104 { export XNACK_MASK; }
-vop3_src1_64: "xnack_mask_hi" is vop3_s1_hi=0 & vop3_s1_idx=105 { export 0:8; }
 vop3_src1_64: "vcc" is vop3_s1_hi=0 & vop3_s1_idx=106 { export VCC; }
-vop3_src1_64: "vcc_hi" is vop3_s1_hi=0 & vop3_s1_idx=107 { export 0:8; }
 vop3_src1_64: "ttmp[0:1]" is vop3_s1_hi=0 & vop3_s1_idx=108 { export TTMP0_64; }
 vop3_src1_64: "ttmp[0:1]" is vop3_s1_hi=0 & vop3_s1_idx=109 { export TTMP0_64; }
 vop3_src1_64: "ttmp[2:3]" is vop3_s1_hi=0 & vop3_s1_idx=110 { export TTMP2_64; }
@@ -1910,10 +1752,8 @@ vop3_src1_64: "ttmp[12:13]" is vop3_s1_hi=0 & vop3_s1_idx=120 { export TTMP12_64
 vop3_src1_64: "ttmp[12:13]" is vop3_s1_hi=0 & vop3_s1_idx=121 { export TTMP12_64; }
 vop3_src1_64: "ttmp[14:15]" is vop3_s1_hi=0 & vop3_s1_idx=122 { export TTMP14_64; }
 vop3_src1_64: "ttmp[14:15]" is vop3_s1_hi=0 & vop3_s1_idx=123 { export TTMP14_64; }
-vop3_src1_64: "m0" is vop3_s1_hi=0 & vop3_s1_idx=124 { export 0:8; }
-vop3_src1_64: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export SGPR_NULL_64; }
+vop3_src1_64: "null" is vop3_s1_hi=0 & vop3_s1_idx=125 { export null_64; }
 vop3_src1_64: "exec" is vop3_s1_hi=0 & vop3_s1_idx=126 { export EXEC; }
-vop3_src1_64: "exec_hi" is vop3_s1_hi=0 & vop3_s1_idx=127 { export 0:8; }
 vop3_src1_64: "0" is vop3_s1_hi=0 & vop3_s1_idx=128 { export 0:8; }
 vop3_src1_64: "1" is vop3_s1_hi=0 & vop3_s1_idx=129 { export 1:8; }
 vop3_src1_64: "2" is vop3_s1_hi=0 & vop3_s1_idx=130 { export 2:8; }
@@ -2013,35 +1853,6 @@ vop3_src1_64: "src_vccz" is vop3_s1_hi=0 & vop3_s1_idx=251 { export 0:8; }
 vop3_src1_64: "src_execz" is vop3_s1_hi=0 & vop3_s1_idx=252 { export 0:8; }
 vop3_src1_64: "src_scc" is vop3_s1_hi=0 & vop3_s1_idx=253 { export 0:8; }
 vop3_src1_64: "src_lds_direct" is vop3_s1_hi=0 & vop3_s1_idx=254 { export 0:8; }
-vop3_src1_64: "209" is vop3_s1_hi=0 & vop3_s1_idx=209 { export 0:8; }
-vop3_src1_64: "210" is vop3_s1_hi=0 & vop3_s1_idx=210 { export 0:8; }
-vop3_src1_64: "211" is vop3_s1_hi=0 & vop3_s1_idx=211 { export 0:8; }
-vop3_src1_64: "212" is vop3_s1_hi=0 & vop3_s1_idx=212 { export 0:8; }
-vop3_src1_64: "213" is vop3_s1_hi=0 & vop3_s1_idx=213 { export 0:8; }
-vop3_src1_64: "214" is vop3_s1_hi=0 & vop3_s1_idx=214 { export 0:8; }
-vop3_src1_64: "215" is vop3_s1_hi=0 & vop3_s1_idx=215 { export 0:8; }
-vop3_src1_64: "216" is vop3_s1_hi=0 & vop3_s1_idx=216 { export 0:8; }
-vop3_src1_64: "217" is vop3_s1_hi=0 & vop3_s1_idx=217 { export 0:8; }
-vop3_src1_64: "218" is vop3_s1_hi=0 & vop3_s1_idx=218 { export 0:8; }
-vop3_src1_64: "219" is vop3_s1_hi=0 & vop3_s1_idx=219 { export 0:8; }
-vop3_src1_64: "220" is vop3_s1_hi=0 & vop3_s1_idx=220 { export 0:8; }
-vop3_src1_64: "221" is vop3_s1_hi=0 & vop3_s1_idx=221 { export 0:8; }
-vop3_src1_64: "222" is vop3_s1_hi=0 & vop3_s1_idx=222 { export 0:8; }
-vop3_src1_64: "223" is vop3_s1_hi=0 & vop3_s1_idx=223 { export 0:8; }
-vop3_src1_64: "224" is vop3_s1_hi=0 & vop3_s1_idx=224 { export 0:8; }
-vop3_src1_64: "225" is vop3_s1_hi=0 & vop3_s1_idx=225 { export 0:8; }
-vop3_src1_64: "226" is vop3_s1_hi=0 & vop3_s1_idx=226 { export 0:8; }
-vop3_src1_64: "227" is vop3_s1_hi=0 & vop3_s1_idx=227 { export 0:8; }
-vop3_src1_64: "228" is vop3_s1_hi=0 & vop3_s1_idx=228 { export 0:8; }
-vop3_src1_64: "229" is vop3_s1_hi=0 & vop3_s1_idx=229 { export 0:8; }
-vop3_src1_64: "230" is vop3_s1_hi=0 & vop3_s1_idx=230 { export 0:8; }
-vop3_src1_64: "231" is vop3_s1_hi=0 & vop3_s1_idx=231 { export 0:8; }
-vop3_src1_64: "232" is vop3_s1_hi=0 & vop3_s1_idx=232 { export 0:8; }
-vop3_src1_64: "233" is vop3_s1_hi=0 & vop3_s1_idx=233 { export 0:8; }
-vop3_src1_64: "234" is vop3_s1_hi=0 & vop3_s1_idx=234 { export 0:8; }
-vop3_src1_64: "249" is vop3_s1_hi=0 & vop3_s1_idx=249 { export 0:8; }
-vop3_src1_64: "250" is vop3_s1_hi=0 & vop3_s1_idx=250 { export 0:8; }
-vop3_src1_64: "255" is vop3_s1_hi=0 & vop3_s1_idx=255 { export 0:8; }
 
 # ---- vop3_src2  (32-bit view of the 9-bit source field) ----
 vop3_src2: vop3_s2_vgpr is vop3_s2_hi=1 & vop3_s2_vgpr { export vop3_s2_vgpr; }
@@ -2069,7 +1880,7 @@ vop3_src2: "ttmp13" is vop3_s2_hi=0 & vop3_s2_idx=121 { export TTMP13; }
 vop3_src2: "ttmp14" is vop3_s2_hi=0 & vop3_s2_idx=122 { export TTMP14; }
 vop3_src2: "ttmp15" is vop3_s2_hi=0 & vop3_s2_idx=123 { export TTMP15; }
 vop3_src2: "m0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export M0; }
-vop3_src2: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export SGPR_NULL; }
+vop3_src2: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export null; }
 vop3_src2: "exec_lo" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC_LO; }
 vop3_src2: "exec_hi" is vop3_s2_hi=0 & vop3_s2_idx=127 { export EXEC_HI; }
 vop3_src2: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:4; }
@@ -2171,35 +1982,6 @@ vop3_src2: "src_vccz" is vop3_s2_hi=0 & vop3_s2_idx=251 { export 0:4; }
 vop3_src2: "src_execz" is vop3_s2_hi=0 & vop3_s2_idx=252 { export 0:4; }
 vop3_src2: "src_scc" is vop3_s2_hi=0 & vop3_s2_idx=253 { export 0:4; }
 vop3_src2: "src_lds_direct" is vop3_s2_hi=0 & vop3_s2_idx=254 { export 0:4; }
-vop3_src2: "209" is vop3_s2_hi=0 & vop3_s2_idx=209 { export 0:4; }
-vop3_src2: "210" is vop3_s2_hi=0 & vop3_s2_idx=210 { export 0:4; }
-vop3_src2: "211" is vop3_s2_hi=0 & vop3_s2_idx=211 { export 0:4; }
-vop3_src2: "212" is vop3_s2_hi=0 & vop3_s2_idx=212 { export 0:4; }
-vop3_src2: "213" is vop3_s2_hi=0 & vop3_s2_idx=213 { export 0:4; }
-vop3_src2: "214" is vop3_s2_hi=0 & vop3_s2_idx=214 { export 0:4; }
-vop3_src2: "215" is vop3_s2_hi=0 & vop3_s2_idx=215 { export 0:4; }
-vop3_src2: "216" is vop3_s2_hi=0 & vop3_s2_idx=216 { export 0:4; }
-vop3_src2: "217" is vop3_s2_hi=0 & vop3_s2_idx=217 { export 0:4; }
-vop3_src2: "218" is vop3_s2_hi=0 & vop3_s2_idx=218 { export 0:4; }
-vop3_src2: "219" is vop3_s2_hi=0 & vop3_s2_idx=219 { export 0:4; }
-vop3_src2: "220" is vop3_s2_hi=0 & vop3_s2_idx=220 { export 0:4; }
-vop3_src2: "221" is vop3_s2_hi=0 & vop3_s2_idx=221 { export 0:4; }
-vop3_src2: "222" is vop3_s2_hi=0 & vop3_s2_idx=222 { export 0:4; }
-vop3_src2: "223" is vop3_s2_hi=0 & vop3_s2_idx=223 { export 0:4; }
-vop3_src2: "224" is vop3_s2_hi=0 & vop3_s2_idx=224 { export 0:4; }
-vop3_src2: "225" is vop3_s2_hi=0 & vop3_s2_idx=225 { export 0:4; }
-vop3_src2: "226" is vop3_s2_hi=0 & vop3_s2_idx=226 { export 0:4; }
-vop3_src2: "227" is vop3_s2_hi=0 & vop3_s2_idx=227 { export 0:4; }
-vop3_src2: "228" is vop3_s2_hi=0 & vop3_s2_idx=228 { export 0:4; }
-vop3_src2: "229" is vop3_s2_hi=0 & vop3_s2_idx=229 { export 0:4; }
-vop3_src2: "230" is vop3_s2_hi=0 & vop3_s2_idx=230 { export 0:4; }
-vop3_src2: "231" is vop3_s2_hi=0 & vop3_s2_idx=231 { export 0:4; }
-vop3_src2: "232" is vop3_s2_hi=0 & vop3_s2_idx=232 { export 0:4; }
-vop3_src2: "233" is vop3_s2_hi=0 & vop3_s2_idx=233 { export 0:4; }
-vop3_src2: "234" is vop3_s2_hi=0 & vop3_s2_idx=234 { export 0:4; }
-vop3_src2: "249" is vop3_s2_hi=0 & vop3_s2_idx=249 { export 0:4; }
-vop3_src2: "250" is vop3_s2_hi=0 & vop3_s2_idx=250 { export 0:4; }
-vop3_src2: "255" is vop3_s2_hi=0 & vop3_s2_idx=255 { export 0:4; }
 
 # ---- vop3_src2_64  (64-bit view of the 9-bit source field) ----
 vop3_src2_64: "v[0:1]" is vop3_s2_hi=1 & vop3_s2_idx=0 { export V0_64; }
@@ -2561,11 +2343,8 @@ vop3_src2_64: "s[98:99]" is vop3_s2_hi=0 & vop3_s2_idx=99 { export S98_64; }
 vop3_src2_64: "s[100:101]" is vop3_s2_hi=0 & vop3_s2_idx=100 { export S100_64; }
 vop3_src2_64: "s[100:101]" is vop3_s2_hi=0 & vop3_s2_idx=101 { export S100_64; }
 vop3_src2_64: "flat_scratch" is vop3_s2_hi=0 & vop3_s2_idx=102 { export FLAT_SCRATCH; }
-vop3_src2_64: "flat_scratch_hi" is vop3_s2_hi=0 & vop3_s2_idx=103 { export 0:8; }
 vop3_src2_64: "xnack_mask" is vop3_s2_hi=0 & vop3_s2_idx=104 { export XNACK_MASK; }
-vop3_src2_64: "xnack_mask_hi" is vop3_s2_hi=0 & vop3_s2_idx=105 { export 0:8; }
 vop3_src2_64: "vcc" is vop3_s2_hi=0 & vop3_s2_idx=106 { export VCC; }
-vop3_src2_64: "vcc_hi" is vop3_s2_hi=0 & vop3_s2_idx=107 { export 0:8; }
 vop3_src2_64: "ttmp[0:1]" is vop3_s2_hi=0 & vop3_s2_idx=108 { export TTMP0_64; }
 vop3_src2_64: "ttmp[0:1]" is vop3_s2_hi=0 & vop3_s2_idx=109 { export TTMP0_64; }
 vop3_src2_64: "ttmp[2:3]" is vop3_s2_hi=0 & vop3_s2_idx=110 { export TTMP2_64; }
@@ -2582,10 +2361,8 @@ vop3_src2_64: "ttmp[12:13]" is vop3_s2_hi=0 & vop3_s2_idx=120 { export TTMP12_64
 vop3_src2_64: "ttmp[12:13]" is vop3_s2_hi=0 & vop3_s2_idx=121 { export TTMP12_64; }
 vop3_src2_64: "ttmp[14:15]" is vop3_s2_hi=0 & vop3_s2_idx=122 { export TTMP14_64; }
 vop3_src2_64: "ttmp[14:15]" is vop3_s2_hi=0 & vop3_s2_idx=123 { export TTMP14_64; }
-vop3_src2_64: "m0" is vop3_s2_hi=0 & vop3_s2_idx=124 { export 0:8; }
-vop3_src2_64: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export SGPR_NULL_64; }
+vop3_src2_64: "null" is vop3_s2_hi=0 & vop3_s2_idx=125 { export null_64; }
 vop3_src2_64: "exec" is vop3_s2_hi=0 & vop3_s2_idx=126 { export EXEC; }
-vop3_src2_64: "exec_hi" is vop3_s2_hi=0 & vop3_s2_idx=127 { export 0:8; }
 vop3_src2_64: "0" is vop3_s2_hi=0 & vop3_s2_idx=128 { export 0:8; }
 vop3_src2_64: "1" is vop3_s2_hi=0 & vop3_s2_idx=129 { export 1:8; }
 vop3_src2_64: "2" is vop3_s2_hi=0 & vop3_s2_idx=130 { export 2:8; }
@@ -2685,35 +2462,6 @@ vop3_src2_64: "src_vccz" is vop3_s2_hi=0 & vop3_s2_idx=251 { export 0:8; }
 vop3_src2_64: "src_execz" is vop3_s2_hi=0 & vop3_s2_idx=252 { export 0:8; }
 vop3_src2_64: "src_scc" is vop3_s2_hi=0 & vop3_s2_idx=253 { export 0:8; }
 vop3_src2_64: "src_lds_direct" is vop3_s2_hi=0 & vop3_s2_idx=254 { export 0:8; }
-vop3_src2_64: "209" is vop3_s2_hi=0 & vop3_s2_idx=209 { export 0:8; }
-vop3_src2_64: "210" is vop3_s2_hi=0 & vop3_s2_idx=210 { export 0:8; }
-vop3_src2_64: "211" is vop3_s2_hi=0 & vop3_s2_idx=211 { export 0:8; }
-vop3_src2_64: "212" is vop3_s2_hi=0 & vop3_s2_idx=212 { export 0:8; }
-vop3_src2_64: "213" is vop3_s2_hi=0 & vop3_s2_idx=213 { export 0:8; }
-vop3_src2_64: "214" is vop3_s2_hi=0 & vop3_s2_idx=214 { export 0:8; }
-vop3_src2_64: "215" is vop3_s2_hi=0 & vop3_s2_idx=215 { export 0:8; }
-vop3_src2_64: "216" is vop3_s2_hi=0 & vop3_s2_idx=216 { export 0:8; }
-vop3_src2_64: "217" is vop3_s2_hi=0 & vop3_s2_idx=217 { export 0:8; }
-vop3_src2_64: "218" is vop3_s2_hi=0 & vop3_s2_idx=218 { export 0:8; }
-vop3_src2_64: "219" is vop3_s2_hi=0 & vop3_s2_idx=219 { export 0:8; }
-vop3_src2_64: "220" is vop3_s2_hi=0 & vop3_s2_idx=220 { export 0:8; }
-vop3_src2_64: "221" is vop3_s2_hi=0 & vop3_s2_idx=221 { export 0:8; }
-vop3_src2_64: "222" is vop3_s2_hi=0 & vop3_s2_idx=222 { export 0:8; }
-vop3_src2_64: "223" is vop3_s2_hi=0 & vop3_s2_idx=223 { export 0:8; }
-vop3_src2_64: "224" is vop3_s2_hi=0 & vop3_s2_idx=224 { export 0:8; }
-vop3_src2_64: "225" is vop3_s2_hi=0 & vop3_s2_idx=225 { export 0:8; }
-vop3_src2_64: "226" is vop3_s2_hi=0 & vop3_s2_idx=226 { export 0:8; }
-vop3_src2_64: "227" is vop3_s2_hi=0 & vop3_s2_idx=227 { export 0:8; }
-vop3_src2_64: "228" is vop3_s2_hi=0 & vop3_s2_idx=228 { export 0:8; }
-vop3_src2_64: "229" is vop3_s2_hi=0 & vop3_s2_idx=229 { export 0:8; }
-vop3_src2_64: "230" is vop3_s2_hi=0 & vop3_s2_idx=230 { export 0:8; }
-vop3_src2_64: "231" is vop3_s2_hi=0 & vop3_s2_idx=231 { export 0:8; }
-vop3_src2_64: "232" is vop3_s2_hi=0 & vop3_s2_idx=232 { export 0:8; }
-vop3_src2_64: "233" is vop3_s2_hi=0 & vop3_s2_idx=233 { export 0:8; }
-vop3_src2_64: "234" is vop3_s2_hi=0 & vop3_s2_idx=234 { export 0:8; }
-vop3_src2_64: "249" is vop3_s2_hi=0 & vop3_s2_idx=249 { export 0:8; }
-vop3_src2_64: "250" is vop3_s2_hi=0 & vop3_s2_idx=250 { export 0:8; }
-vop3_src2_64: "255" is vop3_s2_hi=0 & vop3_s2_idx=255 { export 0:8; }
 
 # ---- salu_src0  (32-bit view of the 8-bit SALU source) ----
 salu_src0: sop_ssrc0_r is sop_ssrc0 <= 101 & sop_ssrc0_r { export sop_ssrc0_r; }
@@ -2740,7 +2488,7 @@ salu_src0: "ttmp13" is sop_ssrc0=121 { export TTMP13; }
 salu_src0: "ttmp14" is sop_ssrc0=122 { export TTMP14; }
 salu_src0: "ttmp15" is sop_ssrc0=123 { export TTMP15; }
 salu_src0: "m0" is sop_ssrc0=124 { export M0; }
-salu_src0: "null" is sop_ssrc0=125 { export SGPR_NULL; }
+salu_src0: "null" is sop_ssrc0=125 { export null; }
 salu_src0: "exec_lo" is sop_ssrc0=126 { export EXEC_LO; }
 salu_src0: "exec_hi" is sop_ssrc0=127 { export EXEC_HI; }
 salu_src0: "0" is sop_ssrc0=128 { export 0:4; }
@@ -2842,35 +2590,6 @@ salu_src0: "src_vccz" is sop_ssrc0=251 { export 0:4; }
 salu_src0: "src_execz" is sop_ssrc0=252 { export 0:4; }
 salu_src0: "src_scc" is sop_ssrc0=253 { export 0:4; }
 salu_src0: "src_lds_direct" is sop_ssrc0=254 { export 0:4; }
-salu_src0: "209" is sop_ssrc0=209 { export 0:4; }
-salu_src0: "210" is sop_ssrc0=210 { export 0:4; }
-salu_src0: "211" is sop_ssrc0=211 { export 0:4; }
-salu_src0: "212" is sop_ssrc0=212 { export 0:4; }
-salu_src0: "213" is sop_ssrc0=213 { export 0:4; }
-salu_src0: "214" is sop_ssrc0=214 { export 0:4; }
-salu_src0: "215" is sop_ssrc0=215 { export 0:4; }
-salu_src0: "216" is sop_ssrc0=216 { export 0:4; }
-salu_src0: "217" is sop_ssrc0=217 { export 0:4; }
-salu_src0: "218" is sop_ssrc0=218 { export 0:4; }
-salu_src0: "219" is sop_ssrc0=219 { export 0:4; }
-salu_src0: "220" is sop_ssrc0=220 { export 0:4; }
-salu_src0: "221" is sop_ssrc0=221 { export 0:4; }
-salu_src0: "222" is sop_ssrc0=222 { export 0:4; }
-salu_src0: "223" is sop_ssrc0=223 { export 0:4; }
-salu_src0: "224" is sop_ssrc0=224 { export 0:4; }
-salu_src0: "225" is sop_ssrc0=225 { export 0:4; }
-salu_src0: "226" is sop_ssrc0=226 { export 0:4; }
-salu_src0: "227" is sop_ssrc0=227 { export 0:4; }
-salu_src0: "228" is sop_ssrc0=228 { export 0:4; }
-salu_src0: "229" is sop_ssrc0=229 { export 0:4; }
-salu_src0: "230" is sop_ssrc0=230 { export 0:4; }
-salu_src0: "231" is sop_ssrc0=231 { export 0:4; }
-salu_src0: "232" is sop_ssrc0=232 { export 0:4; }
-salu_src0: "233" is sop_ssrc0=233 { export 0:4; }
-salu_src0: "234" is sop_ssrc0=234 { export 0:4; }
-salu_src0: "249" is sop_ssrc0=249 { export 0:4; }
-salu_src0: "250" is sop_ssrc0=250 { export 0:4; }
-salu_src0: "255" is sop_ssrc0=255 { export 0:4; }
 
 # ---- salu_src0_64  (64-bit view of the 8-bit SALU source) ----
 salu_src0_64: "s[0:1]" is sop_ssrc0=0 { export S0_64; }
@@ -2976,11 +2695,8 @@ salu_src0_64: "s[98:99]" is sop_ssrc0=99 { export S98_64; }
 salu_src0_64: "s[100:101]" is sop_ssrc0=100 { export S100_64; }
 salu_src0_64: "s[100:101]" is sop_ssrc0=101 { export S100_64; }
 salu_src0_64: "flat_scratch" is sop_ssrc0=102 { export FLAT_SCRATCH; }
-salu_src0_64: "flat_scratch_hi" is sop_ssrc0=103 { export 0:8; }
 salu_src0_64: "xnack_mask" is sop_ssrc0=104 { export XNACK_MASK; }
-salu_src0_64: "xnack_mask_hi" is sop_ssrc0=105 { export 0:8; }
 salu_src0_64: "vcc" is sop_ssrc0=106 { export VCC; }
-salu_src0_64: "vcc_hi" is sop_ssrc0=107 { export 0:8; }
 salu_src0_64: "ttmp[0:1]" is sop_ssrc0=108 { export TTMP0_64; }
 salu_src0_64: "ttmp[0:1]" is sop_ssrc0=109 { export TTMP0_64; }
 salu_src0_64: "ttmp[2:3]" is sop_ssrc0=110 { export TTMP2_64; }
@@ -2997,10 +2713,8 @@ salu_src0_64: "ttmp[12:13]" is sop_ssrc0=120 { export TTMP12_64; }
 salu_src0_64: "ttmp[12:13]" is sop_ssrc0=121 { export TTMP12_64; }
 salu_src0_64: "ttmp[14:15]" is sop_ssrc0=122 { export TTMP14_64; }
 salu_src0_64: "ttmp[14:15]" is sop_ssrc0=123 { export TTMP14_64; }
-salu_src0_64: "m0" is sop_ssrc0=124 { export 0:8; }
-salu_src0_64: "null" is sop_ssrc0=125 { export SGPR_NULL_64; }
+salu_src0_64: "null" is sop_ssrc0=125 { export null_64; }
 salu_src0_64: "exec" is sop_ssrc0=126 { export EXEC; }
-salu_src0_64: "exec_hi" is sop_ssrc0=127 { export 0:8; }
 salu_src0_64: "0" is sop_ssrc0=128 { export 0:8; }
 salu_src0_64: "1" is sop_ssrc0=129 { export 1:8; }
 salu_src0_64: "2" is sop_ssrc0=130 { export 2:8; }
@@ -3100,35 +2814,6 @@ salu_src0_64: "src_vccz" is sop_ssrc0=251 { export 0:8; }
 salu_src0_64: "src_execz" is sop_ssrc0=252 { export 0:8; }
 salu_src0_64: "src_scc" is sop_ssrc0=253 { export 0:8; }
 salu_src0_64: "src_lds_direct" is sop_ssrc0=254 { export 0:8; }
-salu_src0_64: "209" is sop_ssrc0=209 { export 0:8; }
-salu_src0_64: "210" is sop_ssrc0=210 { export 0:8; }
-salu_src0_64: "211" is sop_ssrc0=211 { export 0:8; }
-salu_src0_64: "212" is sop_ssrc0=212 { export 0:8; }
-salu_src0_64: "213" is sop_ssrc0=213 { export 0:8; }
-salu_src0_64: "214" is sop_ssrc0=214 { export 0:8; }
-salu_src0_64: "215" is sop_ssrc0=215 { export 0:8; }
-salu_src0_64: "216" is sop_ssrc0=216 { export 0:8; }
-salu_src0_64: "217" is sop_ssrc0=217 { export 0:8; }
-salu_src0_64: "218" is sop_ssrc0=218 { export 0:8; }
-salu_src0_64: "219" is sop_ssrc0=219 { export 0:8; }
-salu_src0_64: "220" is sop_ssrc0=220 { export 0:8; }
-salu_src0_64: "221" is sop_ssrc0=221 { export 0:8; }
-salu_src0_64: "222" is sop_ssrc0=222 { export 0:8; }
-salu_src0_64: "223" is sop_ssrc0=223 { export 0:8; }
-salu_src0_64: "224" is sop_ssrc0=224 { export 0:8; }
-salu_src0_64: "225" is sop_ssrc0=225 { export 0:8; }
-salu_src0_64: "226" is sop_ssrc0=226 { export 0:8; }
-salu_src0_64: "227" is sop_ssrc0=227 { export 0:8; }
-salu_src0_64: "228" is sop_ssrc0=228 { export 0:8; }
-salu_src0_64: "229" is sop_ssrc0=229 { export 0:8; }
-salu_src0_64: "230" is sop_ssrc0=230 { export 0:8; }
-salu_src0_64: "231" is sop_ssrc0=231 { export 0:8; }
-salu_src0_64: "232" is sop_ssrc0=232 { export 0:8; }
-salu_src0_64: "233" is sop_ssrc0=233 { export 0:8; }
-salu_src0_64: "234" is sop_ssrc0=234 { export 0:8; }
-salu_src0_64: "249" is sop_ssrc0=249 { export 0:8; }
-salu_src0_64: "250" is sop_ssrc0=250 { export 0:8; }
-salu_src0_64: "255" is sop_ssrc0=255 { export 0:8; }
 
 # ---- salu_src1  (32-bit view of the 8-bit SALU source) ----
 salu_src1: sop_ssrc1_r is sop_ssrc1 <= 101 & sop_ssrc1_r { export sop_ssrc1_r; }
@@ -3155,7 +2840,7 @@ salu_src1: "ttmp13" is sop_ssrc1=121 { export TTMP13; }
 salu_src1: "ttmp14" is sop_ssrc1=122 { export TTMP14; }
 salu_src1: "ttmp15" is sop_ssrc1=123 { export TTMP15; }
 salu_src1: "m0" is sop_ssrc1=124 { export M0; }
-salu_src1: "null" is sop_ssrc1=125 { export SGPR_NULL; }
+salu_src1: "null" is sop_ssrc1=125 { export null; }
 salu_src1: "exec_lo" is sop_ssrc1=126 { export EXEC_LO; }
 salu_src1: "exec_hi" is sop_ssrc1=127 { export EXEC_HI; }
 salu_src1: "0" is sop_ssrc1=128 { export 0:4; }
@@ -3257,35 +2942,6 @@ salu_src1: "src_vccz" is sop_ssrc1=251 { export 0:4; }
 salu_src1: "src_execz" is sop_ssrc1=252 { export 0:4; }
 salu_src1: "src_scc" is sop_ssrc1=253 { export 0:4; }
 salu_src1: "src_lds_direct" is sop_ssrc1=254 { export 0:4; }
-salu_src1: "209" is sop_ssrc1=209 { export 0:4; }
-salu_src1: "210" is sop_ssrc1=210 { export 0:4; }
-salu_src1: "211" is sop_ssrc1=211 { export 0:4; }
-salu_src1: "212" is sop_ssrc1=212 { export 0:4; }
-salu_src1: "213" is sop_ssrc1=213 { export 0:4; }
-salu_src1: "214" is sop_ssrc1=214 { export 0:4; }
-salu_src1: "215" is sop_ssrc1=215 { export 0:4; }
-salu_src1: "216" is sop_ssrc1=216 { export 0:4; }
-salu_src1: "217" is sop_ssrc1=217 { export 0:4; }
-salu_src1: "218" is sop_ssrc1=218 { export 0:4; }
-salu_src1: "219" is sop_ssrc1=219 { export 0:4; }
-salu_src1: "220" is sop_ssrc1=220 { export 0:4; }
-salu_src1: "221" is sop_ssrc1=221 { export 0:4; }
-salu_src1: "222" is sop_ssrc1=222 { export 0:4; }
-salu_src1: "223" is sop_ssrc1=223 { export 0:4; }
-salu_src1: "224" is sop_ssrc1=224 { export 0:4; }
-salu_src1: "225" is sop_ssrc1=225 { export 0:4; }
-salu_src1: "226" is sop_ssrc1=226 { export 0:4; }
-salu_src1: "227" is sop_ssrc1=227 { export 0:4; }
-salu_src1: "228" is sop_ssrc1=228 { export 0:4; }
-salu_src1: "229" is sop_ssrc1=229 { export 0:4; }
-salu_src1: "230" is sop_ssrc1=230 { export 0:4; }
-salu_src1: "231" is sop_ssrc1=231 { export 0:4; }
-salu_src1: "232" is sop_ssrc1=232 { export 0:4; }
-salu_src1: "233" is sop_ssrc1=233 { export 0:4; }
-salu_src1: "234" is sop_ssrc1=234 { export 0:4; }
-salu_src1: "249" is sop_ssrc1=249 { export 0:4; }
-salu_src1: "250" is sop_ssrc1=250 { export 0:4; }
-salu_src1: "255" is sop_ssrc1=255 { export 0:4; }
 
 # ---- salu_src1_64  (64-bit view of the 8-bit SALU source) ----
 salu_src1_64: "s[0:1]" is sop_ssrc1=0 { export S0_64; }
@@ -3391,11 +3047,8 @@ salu_src1_64: "s[98:99]" is sop_ssrc1=99 { export S98_64; }
 salu_src1_64: "s[100:101]" is sop_ssrc1=100 { export S100_64; }
 salu_src1_64: "s[100:101]" is sop_ssrc1=101 { export S100_64; }
 salu_src1_64: "flat_scratch" is sop_ssrc1=102 { export FLAT_SCRATCH; }
-salu_src1_64: "flat_scratch_hi" is sop_ssrc1=103 { export 0:8; }
 salu_src1_64: "xnack_mask" is sop_ssrc1=104 { export XNACK_MASK; }
-salu_src1_64: "xnack_mask_hi" is sop_ssrc1=105 { export 0:8; }
 salu_src1_64: "vcc" is sop_ssrc1=106 { export VCC; }
-salu_src1_64: "vcc_hi" is sop_ssrc1=107 { export 0:8; }
 salu_src1_64: "ttmp[0:1]" is sop_ssrc1=108 { export TTMP0_64; }
 salu_src1_64: "ttmp[0:1]" is sop_ssrc1=109 { export TTMP0_64; }
 salu_src1_64: "ttmp[2:3]" is sop_ssrc1=110 { export TTMP2_64; }
@@ -3412,10 +3065,8 @@ salu_src1_64: "ttmp[12:13]" is sop_ssrc1=120 { export TTMP12_64; }
 salu_src1_64: "ttmp[12:13]" is sop_ssrc1=121 { export TTMP12_64; }
 salu_src1_64: "ttmp[14:15]" is sop_ssrc1=122 { export TTMP14_64; }
 salu_src1_64: "ttmp[14:15]" is sop_ssrc1=123 { export TTMP14_64; }
-salu_src1_64: "m0" is sop_ssrc1=124 { export 0:8; }
-salu_src1_64: "null" is sop_ssrc1=125 { export SGPR_NULL_64; }
+salu_src1_64: "null" is sop_ssrc1=125 { export null_64; }
 salu_src1_64: "exec" is sop_ssrc1=126 { export EXEC; }
-salu_src1_64: "exec_hi" is sop_ssrc1=127 { export 0:8; }
 salu_src1_64: "0" is sop_ssrc1=128 { export 0:8; }
 salu_src1_64: "1" is sop_ssrc1=129 { export 1:8; }
 salu_src1_64: "2" is sop_ssrc1=130 { export 2:8; }
@@ -3515,35 +3166,6 @@ salu_src1_64: "src_vccz" is sop_ssrc1=251 { export 0:8; }
 salu_src1_64: "src_execz" is sop_ssrc1=252 { export 0:8; }
 salu_src1_64: "src_scc" is sop_ssrc1=253 { export 0:8; }
 salu_src1_64: "src_lds_direct" is sop_ssrc1=254 { export 0:8; }
-salu_src1_64: "209" is sop_ssrc1=209 { export 0:8; }
-salu_src1_64: "210" is sop_ssrc1=210 { export 0:8; }
-salu_src1_64: "211" is sop_ssrc1=211 { export 0:8; }
-salu_src1_64: "212" is sop_ssrc1=212 { export 0:8; }
-salu_src1_64: "213" is sop_ssrc1=213 { export 0:8; }
-salu_src1_64: "214" is sop_ssrc1=214 { export 0:8; }
-salu_src1_64: "215" is sop_ssrc1=215 { export 0:8; }
-salu_src1_64: "216" is sop_ssrc1=216 { export 0:8; }
-salu_src1_64: "217" is sop_ssrc1=217 { export 0:8; }
-salu_src1_64: "218" is sop_ssrc1=218 { export 0:8; }
-salu_src1_64: "219" is sop_ssrc1=219 { export 0:8; }
-salu_src1_64: "220" is sop_ssrc1=220 { export 0:8; }
-salu_src1_64: "221" is sop_ssrc1=221 { export 0:8; }
-salu_src1_64: "222" is sop_ssrc1=222 { export 0:8; }
-salu_src1_64: "223" is sop_ssrc1=223 { export 0:8; }
-salu_src1_64: "224" is sop_ssrc1=224 { export 0:8; }
-salu_src1_64: "225" is sop_ssrc1=225 { export 0:8; }
-salu_src1_64: "226" is sop_ssrc1=226 { export 0:8; }
-salu_src1_64: "227" is sop_ssrc1=227 { export 0:8; }
-salu_src1_64: "228" is sop_ssrc1=228 { export 0:8; }
-salu_src1_64: "229" is sop_ssrc1=229 { export 0:8; }
-salu_src1_64: "230" is sop_ssrc1=230 { export 0:8; }
-salu_src1_64: "231" is sop_ssrc1=231 { export 0:8; }
-salu_src1_64: "232" is sop_ssrc1=232 { export 0:8; }
-salu_src1_64: "233" is sop_ssrc1=233 { export 0:8; }
-salu_src1_64: "234" is sop_ssrc1=234 { export 0:8; }
-salu_src1_64: "249" is sop_ssrc1=249 { export 0:8; }
-salu_src1_64: "250" is sop_ssrc1=250 { export 0:8; }
-salu_src1_64: "255" is sop_ssrc1=255 { export 0:8; }
 
 # ---- vop2_vdst_64  (64-bit view of vop2_vdst_raw) ----
 vop2_vdst_64: "v[0:1]" is vop2_vdst_raw=0 { export V0_64; }
@@ -5712,11 +5334,8 @@ sop1_sdst_64: "s[98:99]" is sop1_sdst_raw=99 { export S98_64; }
 sop1_sdst_64: "s[100:101]" is sop1_sdst_raw=100 { export S100_64; }
 sop1_sdst_64: "s[100:101]" is sop1_sdst_raw=101 { export S100_64; }
 sop1_sdst_64: "flat_scratch" is sop1_sdst_raw=102 { export FLAT_SCRATCH; }
-sop1_sdst_64: "flat_scratch_hi" is sop1_sdst_raw=103 { export 0:8; }
 sop1_sdst_64: "xnack_mask" is sop1_sdst_raw=104 { export XNACK_MASK; }
-sop1_sdst_64: "xnack_mask_hi" is sop1_sdst_raw=105 { export 0:8; }
 sop1_sdst_64: "vcc" is sop1_sdst_raw=106 { export VCC; }
-sop1_sdst_64: "vcc_hi" is sop1_sdst_raw=107 { export 0:8; }
 sop1_sdst_64: "ttmp[0:1]" is sop1_sdst_raw=108 { export TTMP0_64; }
 sop1_sdst_64: "ttmp[0:1]" is sop1_sdst_raw=109 { export TTMP0_64; }
 sop1_sdst_64: "ttmp[2:3]" is sop1_sdst_raw=110 { export TTMP2_64; }
@@ -5733,10 +5352,8 @@ sop1_sdst_64: "ttmp[12:13]" is sop1_sdst_raw=120 { export TTMP12_64; }
 sop1_sdst_64: "ttmp[12:13]" is sop1_sdst_raw=121 { export TTMP12_64; }
 sop1_sdst_64: "ttmp[14:15]" is sop1_sdst_raw=122 { export TTMP14_64; }
 sop1_sdst_64: "ttmp[14:15]" is sop1_sdst_raw=123 { export TTMP14_64; }
-sop1_sdst_64: "m0" is sop1_sdst_raw=124 { export 0:8; }
-sop1_sdst_64: "null" is sop1_sdst_raw=125 { export SGPR_NULL_64; }
+sop1_sdst_64: "null" is sop1_sdst_raw=125 { export null_64; }
 sop1_sdst_64: "exec" is sop1_sdst_raw=126 { export EXEC; }
-sop1_sdst_64: "exec_hi" is sop1_sdst_raw=127 { export 0:8; }
 
 sop2_sdst_64: "s[0:1]" is sop2_sdst_raw=0 { export S0_64; }
 sop2_sdst_64: "s[0:1]" is sop2_sdst_raw=1 { export S0_64; }
@@ -5841,11 +5458,8 @@ sop2_sdst_64: "s[98:99]" is sop2_sdst_raw=99 { export S98_64; }
 sop2_sdst_64: "s[100:101]" is sop2_sdst_raw=100 { export S100_64; }
 sop2_sdst_64: "s[100:101]" is sop2_sdst_raw=101 { export S100_64; }
 sop2_sdst_64: "flat_scratch" is sop2_sdst_raw=102 { export FLAT_SCRATCH; }
-sop2_sdst_64: "flat_scratch_hi" is sop2_sdst_raw=103 { export 0:8; }
 sop2_sdst_64: "xnack_mask" is sop2_sdst_raw=104 { export XNACK_MASK; }
-sop2_sdst_64: "xnack_mask_hi" is sop2_sdst_raw=105 { export 0:8; }
 sop2_sdst_64: "vcc" is sop2_sdst_raw=106 { export VCC; }
-sop2_sdst_64: "vcc_hi" is sop2_sdst_raw=107 { export 0:8; }
 sop2_sdst_64: "ttmp[0:1]" is sop2_sdst_raw=108 { export TTMP0_64; }
 sop2_sdst_64: "ttmp[0:1]" is sop2_sdst_raw=109 { export TTMP0_64; }
 sop2_sdst_64: "ttmp[2:3]" is sop2_sdst_raw=110 { export TTMP2_64; }
@@ -5862,10 +5476,8 @@ sop2_sdst_64: "ttmp[12:13]" is sop2_sdst_raw=120 { export TTMP12_64; }
 sop2_sdst_64: "ttmp[12:13]" is sop2_sdst_raw=121 { export TTMP12_64; }
 sop2_sdst_64: "ttmp[14:15]" is sop2_sdst_raw=122 { export TTMP14_64; }
 sop2_sdst_64: "ttmp[14:15]" is sop2_sdst_raw=123 { export TTMP14_64; }
-sop2_sdst_64: "m0" is sop2_sdst_raw=124 { export 0:8; }
-sop2_sdst_64: "null" is sop2_sdst_raw=125 { export SGPR_NULL_64; }
+sop2_sdst_64: "null" is sop2_sdst_raw=125 { export null_64; }
 sop2_sdst_64: "exec" is sop2_sdst_raw=126 { export EXEC; }
-sop2_sdst_64: "exec_hi" is sop2_sdst_raw=127 { export 0:8; }
 
 vop3_sdst_64: "s[0:1]" is vop3w0_sdst_raw=0 { export S0_64; }
 vop3_sdst_64: "s[0:1]" is vop3w0_sdst_raw=1 { export S0_64; }
@@ -5970,11 +5582,8 @@ vop3_sdst_64: "s[98:99]" is vop3w0_sdst_raw=99 { export S98_64; }
 vop3_sdst_64: "s[100:101]" is vop3w0_sdst_raw=100 { export S100_64; }
 vop3_sdst_64: "s[100:101]" is vop3w0_sdst_raw=101 { export S100_64; }
 vop3_sdst_64: "flat_scratch" is vop3w0_sdst_raw=102 { export FLAT_SCRATCH; }
-vop3_sdst_64: "flat_scratch_hi" is vop3w0_sdst_raw=103 { export 0:8; }
 vop3_sdst_64: "xnack_mask" is vop3w0_sdst_raw=104 { export XNACK_MASK; }
-vop3_sdst_64: "xnack_mask_hi" is vop3w0_sdst_raw=105 { export 0:8; }
 vop3_sdst_64: "vcc" is vop3w0_sdst_raw=106 { export VCC; }
-vop3_sdst_64: "vcc_hi" is vop3w0_sdst_raw=107 { export 0:8; }
 vop3_sdst_64: "ttmp[0:1]" is vop3w0_sdst_raw=108 { export TTMP0_64; }
 vop3_sdst_64: "ttmp[0:1]" is vop3w0_sdst_raw=109 { export TTMP0_64; }
 vop3_sdst_64: "ttmp[2:3]" is vop3w0_sdst_raw=110 { export TTMP2_64; }
@@ -5991,10 +5600,8 @@ vop3_sdst_64: "ttmp[12:13]" is vop3w0_sdst_raw=120 { export TTMP12_64; }
 vop3_sdst_64: "ttmp[12:13]" is vop3w0_sdst_raw=121 { export TTMP12_64; }
 vop3_sdst_64: "ttmp[14:15]" is vop3w0_sdst_raw=122 { export TTMP14_64; }
 vop3_sdst_64: "ttmp[14:15]" is vop3w0_sdst_raw=123 { export TTMP14_64; }
-vop3_sdst_64: "m0" is vop3w0_sdst_raw=124 { export 0:8; }
-vop3_sdst_64: "null" is vop3w0_sdst_raw=125 { export SGPR_NULL_64; }
+vop3_sdst_64: "null" is vop3w0_sdst_raw=125 { export null_64; }
 vop3_sdst_64: "exec" is vop3w0_sdst_raw=126 { export EXEC; }
-vop3_sdst_64: "exec_hi" is vop3w0_sdst_raw=127 { export 0:8; }
 
 smem_sdata_64: "s[0:1]" is smem_sdata_raw=0 { export S0_64; }
 smem_sdata_64: "s[0:1]" is smem_sdata_raw=1 { export S0_64; }
@@ -6099,11 +5706,8 @@ smem_sdata_64: "s[98:99]" is smem_sdata_raw=99 { export S98_64; }
 smem_sdata_64: "s[100:101]" is smem_sdata_raw=100 { export S100_64; }
 smem_sdata_64: "s[100:101]" is smem_sdata_raw=101 { export S100_64; }
 smem_sdata_64: "flat_scratch" is smem_sdata_raw=102 { export FLAT_SCRATCH; }
-smem_sdata_64: "flat_scratch_hi" is smem_sdata_raw=103 { export 0:8; }
 smem_sdata_64: "xnack_mask" is smem_sdata_raw=104 { export XNACK_MASK; }
-smem_sdata_64: "xnack_mask_hi" is smem_sdata_raw=105 { export 0:8; }
 smem_sdata_64: "vcc" is smem_sdata_raw=106 { export VCC; }
-smem_sdata_64: "vcc_hi" is smem_sdata_raw=107 { export 0:8; }
 smem_sdata_64: "ttmp[0:1]" is smem_sdata_raw=108 { export TTMP0_64; }
 smem_sdata_64: "ttmp[0:1]" is smem_sdata_raw=109 { export TTMP0_64; }
 smem_sdata_64: "ttmp[2:3]" is smem_sdata_raw=110 { export TTMP2_64; }
@@ -6120,10 +5724,8 @@ smem_sdata_64: "ttmp[12:13]" is smem_sdata_raw=120 { export TTMP12_64; }
 smem_sdata_64: "ttmp[12:13]" is smem_sdata_raw=121 { export TTMP12_64; }
 smem_sdata_64: "ttmp[14:15]" is smem_sdata_raw=122 { export TTMP14_64; }
 smem_sdata_64: "ttmp[14:15]" is smem_sdata_raw=123 { export TTMP14_64; }
-smem_sdata_64: "m0" is smem_sdata_raw=124 { export 0:8; }
-smem_sdata_64: "null" is smem_sdata_raw=125 { export SGPR_NULL_64; }
+smem_sdata_64: "null" is smem_sdata_raw=125 { export null_64; }
 smem_sdata_64: "exec" is smem_sdata_raw=126 { export EXEC; }
-smem_sdata_64: "exec_hi" is smem_sdata_raw=127 { export 0:8; }
 
 flat_saddr_64: "s[0:1]" is flat_saddr_raw=0 { export S0_64; }
 flat_saddr_64: "s[0:1]" is flat_saddr_raw=1 { export S0_64; }
@@ -6228,11 +5830,8 @@ flat_saddr_64: "s[98:99]" is flat_saddr_raw=99 { export S98_64; }
 flat_saddr_64: "s[100:101]" is flat_saddr_raw=100 { export S100_64; }
 flat_saddr_64: "s[100:101]" is flat_saddr_raw=101 { export S100_64; }
 flat_saddr_64: "flat_scratch" is flat_saddr_raw=102 { export FLAT_SCRATCH; }
-flat_saddr_64: "flat_scratch_hi" is flat_saddr_raw=103 { export 0:8; }
 flat_saddr_64: "xnack_mask" is flat_saddr_raw=104 { export XNACK_MASK; }
-flat_saddr_64: "xnack_mask_hi" is flat_saddr_raw=105 { export 0:8; }
 flat_saddr_64: "vcc" is flat_saddr_raw=106 { export VCC; }
-flat_saddr_64: "vcc_hi" is flat_saddr_raw=107 { export 0:8; }
 flat_saddr_64: "ttmp[0:1]" is flat_saddr_raw=108 { export TTMP0_64; }
 flat_saddr_64: "ttmp[0:1]" is flat_saddr_raw=109 { export TTMP0_64; }
 flat_saddr_64: "ttmp[2:3]" is flat_saddr_raw=110 { export TTMP2_64; }
@@ -6249,400 +5848,376 @@ flat_saddr_64: "ttmp[12:13]" is flat_saddr_raw=120 { export TTMP12_64; }
 flat_saddr_64: "ttmp[12:13]" is flat_saddr_raw=121 { export TTMP12_64; }
 flat_saddr_64: "ttmp[14:15]" is flat_saddr_raw=122 { export TTMP14_64; }
 flat_saddr_64: "ttmp[14:15]" is flat_saddr_raw=123 { export TTMP14_64; }
-flat_saddr_64: "m0" is flat_saddr_raw=124 { export 0:8; }
-flat_saddr_64: "null" is flat_saddr_raw=125 { export SGPR_NULL_64; }
+flat_saddr_64: "null" is flat_saddr_raw=125 { export null_64; }
 flat_saddr_64: "exec" is flat_saddr_raw=126 { export EXEC; }
-flat_saddr_64: "exec_hi" is flat_saddr_raw=127 { export 0:8; }
 
 # ---- smem_sdata_x4  (4-dword view of smem_sdata_raw) ----
-smem_sdata_x4: "s[0:3]" is smem_sdata_raw=0 { local o:4 = 1024 + 0 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[1:4]" is smem_sdata_raw=1 { local o:4 = 1024 + 1 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[2:5]" is smem_sdata_raw=2 { local o:4 = 1024 + 2 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[3:6]" is smem_sdata_raw=3 { local o:4 = 1024 + 3 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[4:7]" is smem_sdata_raw=4 { local o:4 = 1024 + 4 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[5:8]" is smem_sdata_raw=5 { local o:4 = 1024 + 5 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[6:9]" is smem_sdata_raw=6 { local o:4 = 1024 + 6 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[7:10]" is smem_sdata_raw=7 { local o:4 = 1024 + 7 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[8:11]" is smem_sdata_raw=8 { local o:4 = 1024 + 8 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[9:12]" is smem_sdata_raw=9 { local o:4 = 1024 + 9 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[10:13]" is smem_sdata_raw=10 { local o:4 = 1024 + 10 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[11:14]" is smem_sdata_raw=11 { local o:4 = 1024 + 11 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[12:15]" is smem_sdata_raw=12 { local o:4 = 1024 + 12 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[13:16]" is smem_sdata_raw=13 { local o:4 = 1024 + 13 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[14:17]" is smem_sdata_raw=14 { local o:4 = 1024 + 14 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[15:18]" is smem_sdata_raw=15 { local o:4 = 1024 + 15 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[16:19]" is smem_sdata_raw=16 { local o:4 = 1024 + 16 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[17:20]" is smem_sdata_raw=17 { local o:4 = 1024 + 17 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[18:21]" is smem_sdata_raw=18 { local o:4 = 1024 + 18 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[19:22]" is smem_sdata_raw=19 { local o:4 = 1024 + 19 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[20:23]" is smem_sdata_raw=20 { local o:4 = 1024 + 20 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[21:24]" is smem_sdata_raw=21 { local o:4 = 1024 + 21 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[22:25]" is smem_sdata_raw=22 { local o:4 = 1024 + 22 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[23:26]" is smem_sdata_raw=23 { local o:4 = 1024 + 23 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[24:27]" is smem_sdata_raw=24 { local o:4 = 1024 + 24 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[25:28]" is smem_sdata_raw=25 { local o:4 = 1024 + 25 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[26:29]" is smem_sdata_raw=26 { local o:4 = 1024 + 26 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[27:30]" is smem_sdata_raw=27 { local o:4 = 1024 + 27 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[28:31]" is smem_sdata_raw=28 { local o:4 = 1024 + 28 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[29:32]" is smem_sdata_raw=29 { local o:4 = 1024 + 29 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[30:33]" is smem_sdata_raw=30 { local o:4 = 1024 + 30 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[31:34]" is smem_sdata_raw=31 { local o:4 = 1024 + 31 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[32:35]" is smem_sdata_raw=32 { local o:4 = 1024 + 32 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[33:36]" is smem_sdata_raw=33 { local o:4 = 1024 + 33 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[34:37]" is smem_sdata_raw=34 { local o:4 = 1024 + 34 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[35:38]" is smem_sdata_raw=35 { local o:4 = 1024 + 35 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[36:39]" is smem_sdata_raw=36 { local o:4 = 1024 + 36 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[37:40]" is smem_sdata_raw=37 { local o:4 = 1024 + 37 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[38:41]" is smem_sdata_raw=38 { local o:4 = 1024 + 38 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[39:42]" is smem_sdata_raw=39 { local o:4 = 1024 + 39 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[40:43]" is smem_sdata_raw=40 { local o:4 = 1024 + 40 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[41:44]" is smem_sdata_raw=41 { local o:4 = 1024 + 41 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[42:45]" is smem_sdata_raw=42 { local o:4 = 1024 + 42 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[43:46]" is smem_sdata_raw=43 { local o:4 = 1024 + 43 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[44:47]" is smem_sdata_raw=44 { local o:4 = 1024 + 44 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[45:48]" is smem_sdata_raw=45 { local o:4 = 1024 + 45 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[46:49]" is smem_sdata_raw=46 { local o:4 = 1024 + 46 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[47:50]" is smem_sdata_raw=47 { local o:4 = 1024 + 47 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[48:51]" is smem_sdata_raw=48 { local o:4 = 1024 + 48 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[49:52]" is smem_sdata_raw=49 { local o:4 = 1024 + 49 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[50:53]" is smem_sdata_raw=50 { local o:4 = 1024 + 50 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[51:54]" is smem_sdata_raw=51 { local o:4 = 1024 + 51 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[52:55]" is smem_sdata_raw=52 { local o:4 = 1024 + 52 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[53:56]" is smem_sdata_raw=53 { local o:4 = 1024 + 53 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[54:57]" is smem_sdata_raw=54 { local o:4 = 1024 + 54 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[55:58]" is smem_sdata_raw=55 { local o:4 = 1024 + 55 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[56:59]" is smem_sdata_raw=56 { local o:4 = 1024 + 56 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[57:60]" is smem_sdata_raw=57 { local o:4 = 1024 + 57 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[58:61]" is smem_sdata_raw=58 { local o:4 = 1024 + 58 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[59:62]" is smem_sdata_raw=59 { local o:4 = 1024 + 59 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[60:63]" is smem_sdata_raw=60 { local o:4 = 1024 + 60 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[61:64]" is smem_sdata_raw=61 { local o:4 = 1024 + 61 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[62:65]" is smem_sdata_raw=62 { local o:4 = 1024 + 62 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[63:66]" is smem_sdata_raw=63 { local o:4 = 1024 + 63 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[64:67]" is smem_sdata_raw=64 { local o:4 = 1024 + 64 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[65:68]" is smem_sdata_raw=65 { local o:4 = 1024 + 65 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[66:69]" is smem_sdata_raw=66 { local o:4 = 1024 + 66 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[67:70]" is smem_sdata_raw=67 { local o:4 = 1024 + 67 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[68:71]" is smem_sdata_raw=68 { local o:4 = 1024 + 68 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[69:72]" is smem_sdata_raw=69 { local o:4 = 1024 + 69 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[70:73]" is smem_sdata_raw=70 { local o:4 = 1024 + 70 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[71:74]" is smem_sdata_raw=71 { local o:4 = 1024 + 71 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[72:75]" is smem_sdata_raw=72 { local o:4 = 1024 + 72 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[73:76]" is smem_sdata_raw=73 { local o:4 = 1024 + 73 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[74:77]" is smem_sdata_raw=74 { local o:4 = 1024 + 74 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[75:78]" is smem_sdata_raw=75 { local o:4 = 1024 + 75 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[76:79]" is smem_sdata_raw=76 { local o:4 = 1024 + 76 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[77:80]" is smem_sdata_raw=77 { local o:4 = 1024 + 77 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[78:81]" is smem_sdata_raw=78 { local o:4 = 1024 + 78 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[79:82]" is smem_sdata_raw=79 { local o:4 = 1024 + 79 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[80:83]" is smem_sdata_raw=80 { local o:4 = 1024 + 80 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[81:84]" is smem_sdata_raw=81 { local o:4 = 1024 + 81 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[82:85]" is smem_sdata_raw=82 { local o:4 = 1024 + 82 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[83:86]" is smem_sdata_raw=83 { local o:4 = 1024 + 83 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[84:87]" is smem_sdata_raw=84 { local o:4 = 1024 + 84 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[85:88]" is smem_sdata_raw=85 { local o:4 = 1024 + 85 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[86:89]" is smem_sdata_raw=86 { local o:4 = 1024 + 86 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[87:90]" is smem_sdata_raw=87 { local o:4 = 1024 + 87 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[88:91]" is smem_sdata_raw=88 { local o:4 = 1024 + 88 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[89:92]" is smem_sdata_raw=89 { local o:4 = 1024 + 89 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[90:93]" is smem_sdata_raw=90 { local o:4 = 1024 + 90 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[91:94]" is smem_sdata_raw=91 { local o:4 = 1024 + 91 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[92:95]" is smem_sdata_raw=92 { local o:4 = 1024 + 92 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[93:96]" is smem_sdata_raw=93 { local o:4 = 1024 + 93 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[94:97]" is smem_sdata_raw=94 { local o:4 = 1024 + 94 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[95:98]" is smem_sdata_raw=95 { local o:4 = 1024 + 95 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[96:99]" is smem_sdata_raw=96 { local o:4 = 1024 + 96 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[97:100]" is smem_sdata_raw=97 { local o:4 = 1024 + 97 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[98:101]" is smem_sdata_raw=98 { local o:4 = 1024 + 98 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[99:102]" is smem_sdata_raw=99 { local o:4 = 1024 + 99 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[100:103]" is smem_sdata_raw=100 { local o:4 = 1024 + 100 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[101:104]" is smem_sdata_raw=101 { local o:4 = 1024 + 101 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[102:105]" is smem_sdata_raw=102 { local o:4 = 1024 + 102 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[103:106]" is smem_sdata_raw=103 { local o:4 = 1024 + 103 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[104:107]" is smem_sdata_raw=104 { local o:4 = 1024 + 104 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[105:108]" is smem_sdata_raw=105 { local o:4 = 1024 + 105 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[106:109]" is smem_sdata_raw=106 { local o:4 = 1024 + 106 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[107:110]" is smem_sdata_raw=107 { local o:4 = 1024 + 107 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[108:111]" is smem_sdata_raw=108 { local o:4 = 1024 + 108 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[109:112]" is smem_sdata_raw=109 { local o:4 = 1024 + 109 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[110:113]" is smem_sdata_raw=110 { local o:4 = 1024 + 110 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[111:114]" is smem_sdata_raw=111 { local o:4 = 1024 + 111 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[112:115]" is smem_sdata_raw=112 { local o:4 = 1024 + 112 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[113:116]" is smem_sdata_raw=113 { local o:4 = 1024 + 113 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[114:117]" is smem_sdata_raw=114 { local o:4 = 1024 + 114 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[115:118]" is smem_sdata_raw=115 { local o:4 = 1024 + 115 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[116:119]" is smem_sdata_raw=116 { local o:4 = 1024 + 116 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[117:120]" is smem_sdata_raw=117 { local o:4 = 1024 + 117 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[118:121]" is smem_sdata_raw=118 { local o:4 = 1024 + 118 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[119:122]" is smem_sdata_raw=119 { local o:4 = 1024 + 119 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[120:123]" is smem_sdata_raw=120 { local o:4 = 1024 + 120 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[121:124]" is smem_sdata_raw=121 { local o:4 = 1024 + 121 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[122:125]" is smem_sdata_raw=122 { local o:4 = 1024 + 122 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[123:126]" is smem_sdata_raw=123 { local o:4 = 1024 + 123 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[124:127]" is smem_sdata_raw=124 { local o:4 = 1024 + 124 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[125:128]" is smem_sdata_raw=125 { local o:4 = 1024 + 125 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[126:129]" is smem_sdata_raw=126 { local o:4 = 1024 + 126 * 4; export *[register]:16 o; }
-smem_sdata_x4: "s[127:130]" is smem_sdata_raw=127 { local o:4 = 1024 + 127 * 4; export *[register]:16 o; }
+# The index is rounded DOWN to the operand's alignment and the block of
+# special encodings above s101 has its own names -- both read off
+# llvm-objdump 18 by sweeping the field, not assumed (see
+# tools/memtables/wide_sgpr.json).  Values llvm rejects, because the
+# operand would run past s105 or off the end of the ttmp block, get no
+# constructor: the grammar declines to decode them rather than naming a
+# register that does not exist.
+smem_sdata_x4: "s[0:3]" is smem_sdata_raw=0 { local o:4 = 0x400; export *[register]:16 o; }
+smem_sdata_x4: "s[0:3]" is smem_sdata_raw=1 { local o:4 = 0x400; export *[register]:16 o; }
+smem_sdata_x4: "s[0:3]" is smem_sdata_raw=2 { local o:4 = 0x400; export *[register]:16 o; }
+smem_sdata_x4: "s[0:3]" is smem_sdata_raw=3 { local o:4 = 0x400; export *[register]:16 o; }
+smem_sdata_x4: "s[4:7]" is smem_sdata_raw=4 { local o:4 = 0x410; export *[register]:16 o; }
+smem_sdata_x4: "s[4:7]" is smem_sdata_raw=5 { local o:4 = 0x410; export *[register]:16 o; }
+smem_sdata_x4: "s[4:7]" is smem_sdata_raw=6 { local o:4 = 0x410; export *[register]:16 o; }
+smem_sdata_x4: "s[4:7]" is smem_sdata_raw=7 { local o:4 = 0x410; export *[register]:16 o; }
+smem_sdata_x4: "s[8:11]" is smem_sdata_raw=8 { local o:4 = 0x420; export *[register]:16 o; }
+smem_sdata_x4: "s[8:11]" is smem_sdata_raw=9 { local o:4 = 0x420; export *[register]:16 o; }
+smem_sdata_x4: "s[8:11]" is smem_sdata_raw=10 { local o:4 = 0x420; export *[register]:16 o; }
+smem_sdata_x4: "s[8:11]" is smem_sdata_raw=11 { local o:4 = 0x420; export *[register]:16 o; }
+smem_sdata_x4: "s[12:15]" is smem_sdata_raw=12 { local o:4 = 0x430; export *[register]:16 o; }
+smem_sdata_x4: "s[12:15]" is smem_sdata_raw=13 { local o:4 = 0x430; export *[register]:16 o; }
+smem_sdata_x4: "s[12:15]" is smem_sdata_raw=14 { local o:4 = 0x430; export *[register]:16 o; }
+smem_sdata_x4: "s[12:15]" is smem_sdata_raw=15 { local o:4 = 0x430; export *[register]:16 o; }
+smem_sdata_x4: "s[16:19]" is smem_sdata_raw=16 { local o:4 = 0x440; export *[register]:16 o; }
+smem_sdata_x4: "s[16:19]" is smem_sdata_raw=17 { local o:4 = 0x440; export *[register]:16 o; }
+smem_sdata_x4: "s[16:19]" is smem_sdata_raw=18 { local o:4 = 0x440; export *[register]:16 o; }
+smem_sdata_x4: "s[16:19]" is smem_sdata_raw=19 { local o:4 = 0x440; export *[register]:16 o; }
+smem_sdata_x4: "s[20:23]" is smem_sdata_raw=20 { local o:4 = 0x450; export *[register]:16 o; }
+smem_sdata_x4: "s[20:23]" is smem_sdata_raw=21 { local o:4 = 0x450; export *[register]:16 o; }
+smem_sdata_x4: "s[20:23]" is smem_sdata_raw=22 { local o:4 = 0x450; export *[register]:16 o; }
+smem_sdata_x4: "s[20:23]" is smem_sdata_raw=23 { local o:4 = 0x450; export *[register]:16 o; }
+smem_sdata_x4: "s[24:27]" is smem_sdata_raw=24 { local o:4 = 0x460; export *[register]:16 o; }
+smem_sdata_x4: "s[24:27]" is smem_sdata_raw=25 { local o:4 = 0x460; export *[register]:16 o; }
+smem_sdata_x4: "s[24:27]" is smem_sdata_raw=26 { local o:4 = 0x460; export *[register]:16 o; }
+smem_sdata_x4: "s[24:27]" is smem_sdata_raw=27 { local o:4 = 0x460; export *[register]:16 o; }
+smem_sdata_x4: "s[28:31]" is smem_sdata_raw=28 { local o:4 = 0x470; export *[register]:16 o; }
+smem_sdata_x4: "s[28:31]" is smem_sdata_raw=29 { local o:4 = 0x470; export *[register]:16 o; }
+smem_sdata_x4: "s[28:31]" is smem_sdata_raw=30 { local o:4 = 0x470; export *[register]:16 o; }
+smem_sdata_x4: "s[28:31]" is smem_sdata_raw=31 { local o:4 = 0x470; export *[register]:16 o; }
+smem_sdata_x4: "s[32:35]" is smem_sdata_raw=32 { local o:4 = 0x480; export *[register]:16 o; }
+smem_sdata_x4: "s[32:35]" is smem_sdata_raw=33 { local o:4 = 0x480; export *[register]:16 o; }
+smem_sdata_x4: "s[32:35]" is smem_sdata_raw=34 { local o:4 = 0x480; export *[register]:16 o; }
+smem_sdata_x4: "s[32:35]" is smem_sdata_raw=35 { local o:4 = 0x480; export *[register]:16 o; }
+smem_sdata_x4: "s[36:39]" is smem_sdata_raw=36 { local o:4 = 0x490; export *[register]:16 o; }
+smem_sdata_x4: "s[36:39]" is smem_sdata_raw=37 { local o:4 = 0x490; export *[register]:16 o; }
+smem_sdata_x4: "s[36:39]" is smem_sdata_raw=38 { local o:4 = 0x490; export *[register]:16 o; }
+smem_sdata_x4: "s[36:39]" is smem_sdata_raw=39 { local o:4 = 0x490; export *[register]:16 o; }
+smem_sdata_x4: "s[40:43]" is smem_sdata_raw=40 { local o:4 = 0x4a0; export *[register]:16 o; }
+smem_sdata_x4: "s[40:43]" is smem_sdata_raw=41 { local o:4 = 0x4a0; export *[register]:16 o; }
+smem_sdata_x4: "s[40:43]" is smem_sdata_raw=42 { local o:4 = 0x4a0; export *[register]:16 o; }
+smem_sdata_x4: "s[40:43]" is smem_sdata_raw=43 { local o:4 = 0x4a0; export *[register]:16 o; }
+smem_sdata_x4: "s[44:47]" is smem_sdata_raw=44 { local o:4 = 0x4b0; export *[register]:16 o; }
+smem_sdata_x4: "s[44:47]" is smem_sdata_raw=45 { local o:4 = 0x4b0; export *[register]:16 o; }
+smem_sdata_x4: "s[44:47]" is smem_sdata_raw=46 { local o:4 = 0x4b0; export *[register]:16 o; }
+smem_sdata_x4: "s[44:47]" is smem_sdata_raw=47 { local o:4 = 0x4b0; export *[register]:16 o; }
+smem_sdata_x4: "s[48:51]" is smem_sdata_raw=48 { local o:4 = 0x4c0; export *[register]:16 o; }
+smem_sdata_x4: "s[48:51]" is smem_sdata_raw=49 { local o:4 = 0x4c0; export *[register]:16 o; }
+smem_sdata_x4: "s[48:51]" is smem_sdata_raw=50 { local o:4 = 0x4c0; export *[register]:16 o; }
+smem_sdata_x4: "s[48:51]" is smem_sdata_raw=51 { local o:4 = 0x4c0; export *[register]:16 o; }
+smem_sdata_x4: "s[52:55]" is smem_sdata_raw=52 { local o:4 = 0x4d0; export *[register]:16 o; }
+smem_sdata_x4: "s[52:55]" is smem_sdata_raw=53 { local o:4 = 0x4d0; export *[register]:16 o; }
+smem_sdata_x4: "s[52:55]" is smem_sdata_raw=54 { local o:4 = 0x4d0; export *[register]:16 o; }
+smem_sdata_x4: "s[52:55]" is smem_sdata_raw=55 { local o:4 = 0x4d0; export *[register]:16 o; }
+smem_sdata_x4: "s[56:59]" is smem_sdata_raw=56 { local o:4 = 0x4e0; export *[register]:16 o; }
+smem_sdata_x4: "s[56:59]" is smem_sdata_raw=57 { local o:4 = 0x4e0; export *[register]:16 o; }
+smem_sdata_x4: "s[56:59]" is smem_sdata_raw=58 { local o:4 = 0x4e0; export *[register]:16 o; }
+smem_sdata_x4: "s[56:59]" is smem_sdata_raw=59 { local o:4 = 0x4e0; export *[register]:16 o; }
+smem_sdata_x4: "s[60:63]" is smem_sdata_raw=60 { local o:4 = 0x4f0; export *[register]:16 o; }
+smem_sdata_x4: "s[60:63]" is smem_sdata_raw=61 { local o:4 = 0x4f0; export *[register]:16 o; }
+smem_sdata_x4: "s[60:63]" is smem_sdata_raw=62 { local o:4 = 0x4f0; export *[register]:16 o; }
+smem_sdata_x4: "s[60:63]" is smem_sdata_raw=63 { local o:4 = 0x4f0; export *[register]:16 o; }
+smem_sdata_x4: "s[64:67]" is smem_sdata_raw=64 { local o:4 = 0x500; export *[register]:16 o; }
+smem_sdata_x4: "s[64:67]" is smem_sdata_raw=65 { local o:4 = 0x500; export *[register]:16 o; }
+smem_sdata_x4: "s[64:67]" is smem_sdata_raw=66 { local o:4 = 0x500; export *[register]:16 o; }
+smem_sdata_x4: "s[64:67]" is smem_sdata_raw=67 { local o:4 = 0x500; export *[register]:16 o; }
+smem_sdata_x4: "s[68:71]" is smem_sdata_raw=68 { local o:4 = 0x510; export *[register]:16 o; }
+smem_sdata_x4: "s[68:71]" is smem_sdata_raw=69 { local o:4 = 0x510; export *[register]:16 o; }
+smem_sdata_x4: "s[68:71]" is smem_sdata_raw=70 { local o:4 = 0x510; export *[register]:16 o; }
+smem_sdata_x4: "s[68:71]" is smem_sdata_raw=71 { local o:4 = 0x510; export *[register]:16 o; }
+smem_sdata_x4: "s[72:75]" is smem_sdata_raw=72 { local o:4 = 0x520; export *[register]:16 o; }
+smem_sdata_x4: "s[72:75]" is smem_sdata_raw=73 { local o:4 = 0x520; export *[register]:16 o; }
+smem_sdata_x4: "s[72:75]" is smem_sdata_raw=74 { local o:4 = 0x520; export *[register]:16 o; }
+smem_sdata_x4: "s[72:75]" is smem_sdata_raw=75 { local o:4 = 0x520; export *[register]:16 o; }
+smem_sdata_x4: "s[76:79]" is smem_sdata_raw=76 { local o:4 = 0x530; export *[register]:16 o; }
+smem_sdata_x4: "s[76:79]" is smem_sdata_raw=77 { local o:4 = 0x530; export *[register]:16 o; }
+smem_sdata_x4: "s[76:79]" is smem_sdata_raw=78 { local o:4 = 0x530; export *[register]:16 o; }
+smem_sdata_x4: "s[76:79]" is smem_sdata_raw=79 { local o:4 = 0x530; export *[register]:16 o; }
+smem_sdata_x4: "s[80:83]" is smem_sdata_raw=80 { local o:4 = 0x540; export *[register]:16 o; }
+smem_sdata_x4: "s[80:83]" is smem_sdata_raw=81 { local o:4 = 0x540; export *[register]:16 o; }
+smem_sdata_x4: "s[80:83]" is smem_sdata_raw=82 { local o:4 = 0x540; export *[register]:16 o; }
+smem_sdata_x4: "s[80:83]" is smem_sdata_raw=83 { local o:4 = 0x540; export *[register]:16 o; }
+smem_sdata_x4: "s[84:87]" is smem_sdata_raw=84 { local o:4 = 0x550; export *[register]:16 o; }
+smem_sdata_x4: "s[84:87]" is smem_sdata_raw=85 { local o:4 = 0x550; export *[register]:16 o; }
+smem_sdata_x4: "s[84:87]" is smem_sdata_raw=86 { local o:4 = 0x550; export *[register]:16 o; }
+smem_sdata_x4: "s[84:87]" is smem_sdata_raw=87 { local o:4 = 0x550; export *[register]:16 o; }
+smem_sdata_x4: "s[88:91]" is smem_sdata_raw=88 { local o:4 = 0x560; export *[register]:16 o; }
+smem_sdata_x4: "s[88:91]" is smem_sdata_raw=89 { local o:4 = 0x560; export *[register]:16 o; }
+smem_sdata_x4: "s[88:91]" is smem_sdata_raw=90 { local o:4 = 0x560; export *[register]:16 o; }
+smem_sdata_x4: "s[88:91]" is smem_sdata_raw=91 { local o:4 = 0x560; export *[register]:16 o; }
+smem_sdata_x4: "s[92:95]" is smem_sdata_raw=92 { local o:4 = 0x570; export *[register]:16 o; }
+smem_sdata_x4: "s[92:95]" is smem_sdata_raw=93 { local o:4 = 0x570; export *[register]:16 o; }
+smem_sdata_x4: "s[92:95]" is smem_sdata_raw=94 { local o:4 = 0x570; export *[register]:16 o; }
+smem_sdata_x4: "s[92:95]" is smem_sdata_raw=95 { local o:4 = 0x570; export *[register]:16 o; }
+smem_sdata_x4: "s[96:99]" is smem_sdata_raw=96 { local o:4 = 0x580; export *[register]:16 o; }
+smem_sdata_x4: "s[96:99]" is smem_sdata_raw=97 { local o:4 = 0x580; export *[register]:16 o; }
+smem_sdata_x4: "s[96:99]" is smem_sdata_raw=98 { local o:4 = 0x580; export *[register]:16 o; }
+smem_sdata_x4: "s[96:99]" is smem_sdata_raw=99 { local o:4 = 0x580; export *[register]:16 o; }
+smem_sdata_x4: "s[100:103]" is smem_sdata_raw=100 { local o:4 = 0x590; export *[register]:16 o; }
+smem_sdata_x4: "s[100:103]" is smem_sdata_raw=101 { local o:4 = 0x590; export *[register]:16 o; }
+smem_sdata_x4: "flat_scratch" is smem_sdata_raw=102 { local o:4 = 0x610; export *[register]:16 o; }
+smem_sdata_x4: "xnack_mask" is smem_sdata_raw=104 { local o:4 = 0x618; export *[register]:16 o; }
+smem_sdata_x4: "vcc" is smem_sdata_raw=106 { local o:4 = 0x600; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[0:3]" is smem_sdata_raw=108 { local o:4 = 0x700; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[0:3]" is smem_sdata_raw=109 { local o:4 = 0x700; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[0:3]" is smem_sdata_raw=110 { local o:4 = 0x700; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[0:3]" is smem_sdata_raw=111 { local o:4 = 0x700; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[4:7]" is smem_sdata_raw=112 { local o:4 = 0x710; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[4:7]" is smem_sdata_raw=113 { local o:4 = 0x710; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[4:7]" is smem_sdata_raw=114 { local o:4 = 0x710; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[4:7]" is smem_sdata_raw=115 { local o:4 = 0x710; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[8:11]" is smem_sdata_raw=116 { local o:4 = 0x720; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[8:11]" is smem_sdata_raw=117 { local o:4 = 0x720; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[8:11]" is smem_sdata_raw=118 { local o:4 = 0x720; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[8:11]" is smem_sdata_raw=119 { local o:4 = 0x720; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[12:15]" is smem_sdata_raw=120 { local o:4 = 0x730; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[12:15]" is smem_sdata_raw=121 { local o:4 = 0x730; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[12:15]" is smem_sdata_raw=122 { local o:4 = 0x730; export *[register]:16 o; }
+smem_sdata_x4: "ttmp[12:15]" is smem_sdata_raw=123 { local o:4 = 0x730; export *[register]:16 o; }
+smem_sdata_x4: "null" is smem_sdata_raw=125 { local o:4 = 0x638; export *[register]:16 o; }
+smem_sdata_x4: "exec" is smem_sdata_raw=126 { local o:4 = 0x608; export *[register]:16 o; }
 
 # ---- smem_sdata_x8  (8-dword view of smem_sdata_raw) ----
-smem_sdata_x8: "s[0:7]" is smem_sdata_raw=0 { local o:4 = 1024 + 0 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[1:8]" is smem_sdata_raw=1 { local o:4 = 1024 + 1 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[2:9]" is smem_sdata_raw=2 { local o:4 = 1024 + 2 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[3:10]" is smem_sdata_raw=3 { local o:4 = 1024 + 3 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[4:11]" is smem_sdata_raw=4 { local o:4 = 1024 + 4 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[5:12]" is smem_sdata_raw=5 { local o:4 = 1024 + 5 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[6:13]" is smem_sdata_raw=6 { local o:4 = 1024 + 6 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[7:14]" is smem_sdata_raw=7 { local o:4 = 1024 + 7 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[8:15]" is smem_sdata_raw=8 { local o:4 = 1024 + 8 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[9:16]" is smem_sdata_raw=9 { local o:4 = 1024 + 9 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[10:17]" is smem_sdata_raw=10 { local o:4 = 1024 + 10 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[11:18]" is smem_sdata_raw=11 { local o:4 = 1024 + 11 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[12:19]" is smem_sdata_raw=12 { local o:4 = 1024 + 12 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[13:20]" is smem_sdata_raw=13 { local o:4 = 1024 + 13 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[14:21]" is smem_sdata_raw=14 { local o:4 = 1024 + 14 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[15:22]" is smem_sdata_raw=15 { local o:4 = 1024 + 15 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[16:23]" is smem_sdata_raw=16 { local o:4 = 1024 + 16 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[17:24]" is smem_sdata_raw=17 { local o:4 = 1024 + 17 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[18:25]" is smem_sdata_raw=18 { local o:4 = 1024 + 18 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[19:26]" is smem_sdata_raw=19 { local o:4 = 1024 + 19 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[20:27]" is smem_sdata_raw=20 { local o:4 = 1024 + 20 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[21:28]" is smem_sdata_raw=21 { local o:4 = 1024 + 21 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[22:29]" is smem_sdata_raw=22 { local o:4 = 1024 + 22 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[23:30]" is smem_sdata_raw=23 { local o:4 = 1024 + 23 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[24:31]" is smem_sdata_raw=24 { local o:4 = 1024 + 24 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[25:32]" is smem_sdata_raw=25 { local o:4 = 1024 + 25 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[26:33]" is smem_sdata_raw=26 { local o:4 = 1024 + 26 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[27:34]" is smem_sdata_raw=27 { local o:4 = 1024 + 27 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[28:35]" is smem_sdata_raw=28 { local o:4 = 1024 + 28 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[29:36]" is smem_sdata_raw=29 { local o:4 = 1024 + 29 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[30:37]" is smem_sdata_raw=30 { local o:4 = 1024 + 30 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[31:38]" is smem_sdata_raw=31 { local o:4 = 1024 + 31 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[32:39]" is smem_sdata_raw=32 { local o:4 = 1024 + 32 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[33:40]" is smem_sdata_raw=33 { local o:4 = 1024 + 33 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[34:41]" is smem_sdata_raw=34 { local o:4 = 1024 + 34 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[35:42]" is smem_sdata_raw=35 { local o:4 = 1024 + 35 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[36:43]" is smem_sdata_raw=36 { local o:4 = 1024 + 36 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[37:44]" is smem_sdata_raw=37 { local o:4 = 1024 + 37 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[38:45]" is smem_sdata_raw=38 { local o:4 = 1024 + 38 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[39:46]" is smem_sdata_raw=39 { local o:4 = 1024 + 39 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[40:47]" is smem_sdata_raw=40 { local o:4 = 1024 + 40 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[41:48]" is smem_sdata_raw=41 { local o:4 = 1024 + 41 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[42:49]" is smem_sdata_raw=42 { local o:4 = 1024 + 42 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[43:50]" is smem_sdata_raw=43 { local o:4 = 1024 + 43 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[44:51]" is smem_sdata_raw=44 { local o:4 = 1024 + 44 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[45:52]" is smem_sdata_raw=45 { local o:4 = 1024 + 45 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[46:53]" is smem_sdata_raw=46 { local o:4 = 1024 + 46 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[47:54]" is smem_sdata_raw=47 { local o:4 = 1024 + 47 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[48:55]" is smem_sdata_raw=48 { local o:4 = 1024 + 48 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[49:56]" is smem_sdata_raw=49 { local o:4 = 1024 + 49 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[50:57]" is smem_sdata_raw=50 { local o:4 = 1024 + 50 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[51:58]" is smem_sdata_raw=51 { local o:4 = 1024 + 51 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[52:59]" is smem_sdata_raw=52 { local o:4 = 1024 + 52 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[53:60]" is smem_sdata_raw=53 { local o:4 = 1024 + 53 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[54:61]" is smem_sdata_raw=54 { local o:4 = 1024 + 54 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[55:62]" is smem_sdata_raw=55 { local o:4 = 1024 + 55 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[56:63]" is smem_sdata_raw=56 { local o:4 = 1024 + 56 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[57:64]" is smem_sdata_raw=57 { local o:4 = 1024 + 57 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[58:65]" is smem_sdata_raw=58 { local o:4 = 1024 + 58 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[59:66]" is smem_sdata_raw=59 { local o:4 = 1024 + 59 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[60:67]" is smem_sdata_raw=60 { local o:4 = 1024 + 60 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[61:68]" is smem_sdata_raw=61 { local o:4 = 1024 + 61 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[62:69]" is smem_sdata_raw=62 { local o:4 = 1024 + 62 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[63:70]" is smem_sdata_raw=63 { local o:4 = 1024 + 63 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[64:71]" is smem_sdata_raw=64 { local o:4 = 1024 + 64 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[65:72]" is smem_sdata_raw=65 { local o:4 = 1024 + 65 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[66:73]" is smem_sdata_raw=66 { local o:4 = 1024 + 66 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[67:74]" is smem_sdata_raw=67 { local o:4 = 1024 + 67 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[68:75]" is smem_sdata_raw=68 { local o:4 = 1024 + 68 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[69:76]" is smem_sdata_raw=69 { local o:4 = 1024 + 69 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[70:77]" is smem_sdata_raw=70 { local o:4 = 1024 + 70 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[71:78]" is smem_sdata_raw=71 { local o:4 = 1024 + 71 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[72:79]" is smem_sdata_raw=72 { local o:4 = 1024 + 72 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[73:80]" is smem_sdata_raw=73 { local o:4 = 1024 + 73 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[74:81]" is smem_sdata_raw=74 { local o:4 = 1024 + 74 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[75:82]" is smem_sdata_raw=75 { local o:4 = 1024 + 75 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[76:83]" is smem_sdata_raw=76 { local o:4 = 1024 + 76 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[77:84]" is smem_sdata_raw=77 { local o:4 = 1024 + 77 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[78:85]" is smem_sdata_raw=78 { local o:4 = 1024 + 78 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[79:86]" is smem_sdata_raw=79 { local o:4 = 1024 + 79 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[80:87]" is smem_sdata_raw=80 { local o:4 = 1024 + 80 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[81:88]" is smem_sdata_raw=81 { local o:4 = 1024 + 81 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[82:89]" is smem_sdata_raw=82 { local o:4 = 1024 + 82 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[83:90]" is smem_sdata_raw=83 { local o:4 = 1024 + 83 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[84:91]" is smem_sdata_raw=84 { local o:4 = 1024 + 84 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[85:92]" is smem_sdata_raw=85 { local o:4 = 1024 + 85 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[86:93]" is smem_sdata_raw=86 { local o:4 = 1024 + 86 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[87:94]" is smem_sdata_raw=87 { local o:4 = 1024 + 87 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[88:95]" is smem_sdata_raw=88 { local o:4 = 1024 + 88 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[89:96]" is smem_sdata_raw=89 { local o:4 = 1024 + 89 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[90:97]" is smem_sdata_raw=90 { local o:4 = 1024 + 90 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[91:98]" is smem_sdata_raw=91 { local o:4 = 1024 + 91 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[92:99]" is smem_sdata_raw=92 { local o:4 = 1024 + 92 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[93:100]" is smem_sdata_raw=93 { local o:4 = 1024 + 93 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[94:101]" is smem_sdata_raw=94 { local o:4 = 1024 + 94 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[95:102]" is smem_sdata_raw=95 { local o:4 = 1024 + 95 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[96:103]" is smem_sdata_raw=96 { local o:4 = 1024 + 96 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[97:104]" is smem_sdata_raw=97 { local o:4 = 1024 + 97 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[98:105]" is smem_sdata_raw=98 { local o:4 = 1024 + 98 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[99:106]" is smem_sdata_raw=99 { local o:4 = 1024 + 99 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[100:107]" is smem_sdata_raw=100 { local o:4 = 1024 + 100 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[101:108]" is smem_sdata_raw=101 { local o:4 = 1024 + 101 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[102:109]" is smem_sdata_raw=102 { local o:4 = 1024 + 102 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[103:110]" is smem_sdata_raw=103 { local o:4 = 1024 + 103 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[104:111]" is smem_sdata_raw=104 { local o:4 = 1024 + 104 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[105:112]" is smem_sdata_raw=105 { local o:4 = 1024 + 105 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[106:113]" is smem_sdata_raw=106 { local o:4 = 1024 + 106 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[107:114]" is smem_sdata_raw=107 { local o:4 = 1024 + 107 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[108:115]" is smem_sdata_raw=108 { local o:4 = 1024 + 108 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[109:116]" is smem_sdata_raw=109 { local o:4 = 1024 + 109 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[110:117]" is smem_sdata_raw=110 { local o:4 = 1024 + 110 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[111:118]" is smem_sdata_raw=111 { local o:4 = 1024 + 111 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[112:119]" is smem_sdata_raw=112 { local o:4 = 1024 + 112 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[113:120]" is smem_sdata_raw=113 { local o:4 = 1024 + 113 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[114:121]" is smem_sdata_raw=114 { local o:4 = 1024 + 114 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[115:122]" is smem_sdata_raw=115 { local o:4 = 1024 + 115 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[116:123]" is smem_sdata_raw=116 { local o:4 = 1024 + 116 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[117:124]" is smem_sdata_raw=117 { local o:4 = 1024 + 117 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[118:125]" is smem_sdata_raw=118 { local o:4 = 1024 + 118 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[119:126]" is smem_sdata_raw=119 { local o:4 = 1024 + 119 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[120:127]" is smem_sdata_raw=120 { local o:4 = 1024 + 120 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[121:128]" is smem_sdata_raw=121 { local o:4 = 1024 + 121 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[122:129]" is smem_sdata_raw=122 { local o:4 = 1024 + 122 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[123:130]" is smem_sdata_raw=123 { local o:4 = 1024 + 123 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[124:131]" is smem_sdata_raw=124 { local o:4 = 1024 + 124 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[125:132]" is smem_sdata_raw=125 { local o:4 = 1024 + 125 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[126:133]" is smem_sdata_raw=126 { local o:4 = 1024 + 126 * 4; export *[register]:32 o; }
-smem_sdata_x8: "s[127:134]" is smem_sdata_raw=127 { local o:4 = 1024 + 127 * 4; export *[register]:32 o; }
+# The index is rounded DOWN to the operand's alignment and the block of
+# special encodings above s101 has its own names -- both read off
+# llvm-objdump 18 by sweeping the field, not assumed (see
+# tools/memtables/wide_sgpr.json).  Values llvm rejects, because the
+# operand would run past s105 or off the end of the ttmp block, get no
+# constructor: the grammar declines to decode them rather than naming a
+# register that does not exist.
+smem_sdata_x8: "s[0:7]" is smem_sdata_raw=0 { local o:4 = 0x400; export *[register]:32 o; }
+smem_sdata_x8: "s[0:7]" is smem_sdata_raw=1 { local o:4 = 0x400; export *[register]:32 o; }
+smem_sdata_x8: "s[0:7]" is smem_sdata_raw=2 { local o:4 = 0x400; export *[register]:32 o; }
+smem_sdata_x8: "s[0:7]" is smem_sdata_raw=3 { local o:4 = 0x400; export *[register]:32 o; }
+smem_sdata_x8: "s[4:11]" is smem_sdata_raw=4 { local o:4 = 0x410; export *[register]:32 o; }
+smem_sdata_x8: "s[4:11]" is smem_sdata_raw=5 { local o:4 = 0x410; export *[register]:32 o; }
+smem_sdata_x8: "s[4:11]" is smem_sdata_raw=6 { local o:4 = 0x410; export *[register]:32 o; }
+smem_sdata_x8: "s[4:11]" is smem_sdata_raw=7 { local o:4 = 0x410; export *[register]:32 o; }
+smem_sdata_x8: "s[8:15]" is smem_sdata_raw=8 { local o:4 = 0x420; export *[register]:32 o; }
+smem_sdata_x8: "s[8:15]" is smem_sdata_raw=9 { local o:4 = 0x420; export *[register]:32 o; }
+smem_sdata_x8: "s[8:15]" is smem_sdata_raw=10 { local o:4 = 0x420; export *[register]:32 o; }
+smem_sdata_x8: "s[8:15]" is smem_sdata_raw=11 { local o:4 = 0x420; export *[register]:32 o; }
+smem_sdata_x8: "s[12:19]" is smem_sdata_raw=12 { local o:4 = 0x430; export *[register]:32 o; }
+smem_sdata_x8: "s[12:19]" is smem_sdata_raw=13 { local o:4 = 0x430; export *[register]:32 o; }
+smem_sdata_x8: "s[12:19]" is smem_sdata_raw=14 { local o:4 = 0x430; export *[register]:32 o; }
+smem_sdata_x8: "s[12:19]" is smem_sdata_raw=15 { local o:4 = 0x430; export *[register]:32 o; }
+smem_sdata_x8: "s[16:23]" is smem_sdata_raw=16 { local o:4 = 0x440; export *[register]:32 o; }
+smem_sdata_x8: "s[16:23]" is smem_sdata_raw=17 { local o:4 = 0x440; export *[register]:32 o; }
+smem_sdata_x8: "s[16:23]" is smem_sdata_raw=18 { local o:4 = 0x440; export *[register]:32 o; }
+smem_sdata_x8: "s[16:23]" is smem_sdata_raw=19 { local o:4 = 0x440; export *[register]:32 o; }
+smem_sdata_x8: "s[20:27]" is smem_sdata_raw=20 { local o:4 = 0x450; export *[register]:32 o; }
+smem_sdata_x8: "s[20:27]" is smem_sdata_raw=21 { local o:4 = 0x450; export *[register]:32 o; }
+smem_sdata_x8: "s[20:27]" is smem_sdata_raw=22 { local o:4 = 0x450; export *[register]:32 o; }
+smem_sdata_x8: "s[20:27]" is smem_sdata_raw=23 { local o:4 = 0x450; export *[register]:32 o; }
+smem_sdata_x8: "s[24:31]" is smem_sdata_raw=24 { local o:4 = 0x460; export *[register]:32 o; }
+smem_sdata_x8: "s[24:31]" is smem_sdata_raw=25 { local o:4 = 0x460; export *[register]:32 o; }
+smem_sdata_x8: "s[24:31]" is smem_sdata_raw=26 { local o:4 = 0x460; export *[register]:32 o; }
+smem_sdata_x8: "s[24:31]" is smem_sdata_raw=27 { local o:4 = 0x460; export *[register]:32 o; }
+smem_sdata_x8: "s[28:35]" is smem_sdata_raw=28 { local o:4 = 0x470; export *[register]:32 o; }
+smem_sdata_x8: "s[28:35]" is smem_sdata_raw=29 { local o:4 = 0x470; export *[register]:32 o; }
+smem_sdata_x8: "s[28:35]" is smem_sdata_raw=30 { local o:4 = 0x470; export *[register]:32 o; }
+smem_sdata_x8: "s[28:35]" is smem_sdata_raw=31 { local o:4 = 0x470; export *[register]:32 o; }
+smem_sdata_x8: "s[32:39]" is smem_sdata_raw=32 { local o:4 = 0x480; export *[register]:32 o; }
+smem_sdata_x8: "s[32:39]" is smem_sdata_raw=33 { local o:4 = 0x480; export *[register]:32 o; }
+smem_sdata_x8: "s[32:39]" is smem_sdata_raw=34 { local o:4 = 0x480; export *[register]:32 o; }
+smem_sdata_x8: "s[32:39]" is smem_sdata_raw=35 { local o:4 = 0x480; export *[register]:32 o; }
+smem_sdata_x8: "s[36:43]" is smem_sdata_raw=36 { local o:4 = 0x490; export *[register]:32 o; }
+smem_sdata_x8: "s[36:43]" is smem_sdata_raw=37 { local o:4 = 0x490; export *[register]:32 o; }
+smem_sdata_x8: "s[36:43]" is smem_sdata_raw=38 { local o:4 = 0x490; export *[register]:32 o; }
+smem_sdata_x8: "s[36:43]" is smem_sdata_raw=39 { local o:4 = 0x490; export *[register]:32 o; }
+smem_sdata_x8: "s[40:47]" is smem_sdata_raw=40 { local o:4 = 0x4a0; export *[register]:32 o; }
+smem_sdata_x8: "s[40:47]" is smem_sdata_raw=41 { local o:4 = 0x4a0; export *[register]:32 o; }
+smem_sdata_x8: "s[40:47]" is smem_sdata_raw=42 { local o:4 = 0x4a0; export *[register]:32 o; }
+smem_sdata_x8: "s[40:47]" is smem_sdata_raw=43 { local o:4 = 0x4a0; export *[register]:32 o; }
+smem_sdata_x8: "s[44:51]" is smem_sdata_raw=44 { local o:4 = 0x4b0; export *[register]:32 o; }
+smem_sdata_x8: "s[44:51]" is smem_sdata_raw=45 { local o:4 = 0x4b0; export *[register]:32 o; }
+smem_sdata_x8: "s[44:51]" is smem_sdata_raw=46 { local o:4 = 0x4b0; export *[register]:32 o; }
+smem_sdata_x8: "s[44:51]" is smem_sdata_raw=47 { local o:4 = 0x4b0; export *[register]:32 o; }
+smem_sdata_x8: "s[48:55]" is smem_sdata_raw=48 { local o:4 = 0x4c0; export *[register]:32 o; }
+smem_sdata_x8: "s[48:55]" is smem_sdata_raw=49 { local o:4 = 0x4c0; export *[register]:32 o; }
+smem_sdata_x8: "s[48:55]" is smem_sdata_raw=50 { local o:4 = 0x4c0; export *[register]:32 o; }
+smem_sdata_x8: "s[48:55]" is smem_sdata_raw=51 { local o:4 = 0x4c0; export *[register]:32 o; }
+smem_sdata_x8: "s[52:59]" is smem_sdata_raw=52 { local o:4 = 0x4d0; export *[register]:32 o; }
+smem_sdata_x8: "s[52:59]" is smem_sdata_raw=53 { local o:4 = 0x4d0; export *[register]:32 o; }
+smem_sdata_x8: "s[52:59]" is smem_sdata_raw=54 { local o:4 = 0x4d0; export *[register]:32 o; }
+smem_sdata_x8: "s[52:59]" is smem_sdata_raw=55 { local o:4 = 0x4d0; export *[register]:32 o; }
+smem_sdata_x8: "s[56:63]" is smem_sdata_raw=56 { local o:4 = 0x4e0; export *[register]:32 o; }
+smem_sdata_x8: "s[56:63]" is smem_sdata_raw=57 { local o:4 = 0x4e0; export *[register]:32 o; }
+smem_sdata_x8: "s[56:63]" is smem_sdata_raw=58 { local o:4 = 0x4e0; export *[register]:32 o; }
+smem_sdata_x8: "s[56:63]" is smem_sdata_raw=59 { local o:4 = 0x4e0; export *[register]:32 o; }
+smem_sdata_x8: "s[60:67]" is smem_sdata_raw=60 { local o:4 = 0x4f0; export *[register]:32 o; }
+smem_sdata_x8: "s[60:67]" is smem_sdata_raw=61 { local o:4 = 0x4f0; export *[register]:32 o; }
+smem_sdata_x8: "s[60:67]" is smem_sdata_raw=62 { local o:4 = 0x4f0; export *[register]:32 o; }
+smem_sdata_x8: "s[60:67]" is smem_sdata_raw=63 { local o:4 = 0x4f0; export *[register]:32 o; }
+smem_sdata_x8: "s[64:71]" is smem_sdata_raw=64 { local o:4 = 0x500; export *[register]:32 o; }
+smem_sdata_x8: "s[64:71]" is smem_sdata_raw=65 { local o:4 = 0x500; export *[register]:32 o; }
+smem_sdata_x8: "s[64:71]" is smem_sdata_raw=66 { local o:4 = 0x500; export *[register]:32 o; }
+smem_sdata_x8: "s[64:71]" is smem_sdata_raw=67 { local o:4 = 0x500; export *[register]:32 o; }
+smem_sdata_x8: "s[68:75]" is smem_sdata_raw=68 { local o:4 = 0x510; export *[register]:32 o; }
+smem_sdata_x8: "s[68:75]" is smem_sdata_raw=69 { local o:4 = 0x510; export *[register]:32 o; }
+smem_sdata_x8: "s[68:75]" is smem_sdata_raw=70 { local o:4 = 0x510; export *[register]:32 o; }
+smem_sdata_x8: "s[68:75]" is smem_sdata_raw=71 { local o:4 = 0x510; export *[register]:32 o; }
+smem_sdata_x8: "s[72:79]" is smem_sdata_raw=72 { local o:4 = 0x520; export *[register]:32 o; }
+smem_sdata_x8: "s[72:79]" is smem_sdata_raw=73 { local o:4 = 0x520; export *[register]:32 o; }
+smem_sdata_x8: "s[72:79]" is smem_sdata_raw=74 { local o:4 = 0x520; export *[register]:32 o; }
+smem_sdata_x8: "s[72:79]" is smem_sdata_raw=75 { local o:4 = 0x520; export *[register]:32 o; }
+smem_sdata_x8: "s[76:83]" is smem_sdata_raw=76 { local o:4 = 0x530; export *[register]:32 o; }
+smem_sdata_x8: "s[76:83]" is smem_sdata_raw=77 { local o:4 = 0x530; export *[register]:32 o; }
+smem_sdata_x8: "s[76:83]" is smem_sdata_raw=78 { local o:4 = 0x530; export *[register]:32 o; }
+smem_sdata_x8: "s[76:83]" is smem_sdata_raw=79 { local o:4 = 0x530; export *[register]:32 o; }
+smem_sdata_x8: "s[80:87]" is smem_sdata_raw=80 { local o:4 = 0x540; export *[register]:32 o; }
+smem_sdata_x8: "s[80:87]" is smem_sdata_raw=81 { local o:4 = 0x540; export *[register]:32 o; }
+smem_sdata_x8: "s[80:87]" is smem_sdata_raw=82 { local o:4 = 0x540; export *[register]:32 o; }
+smem_sdata_x8: "s[80:87]" is smem_sdata_raw=83 { local o:4 = 0x540; export *[register]:32 o; }
+smem_sdata_x8: "s[84:91]" is smem_sdata_raw=84 { local o:4 = 0x550; export *[register]:32 o; }
+smem_sdata_x8: "s[84:91]" is smem_sdata_raw=85 { local o:4 = 0x550; export *[register]:32 o; }
+smem_sdata_x8: "s[84:91]" is smem_sdata_raw=86 { local o:4 = 0x550; export *[register]:32 o; }
+smem_sdata_x8: "s[84:91]" is smem_sdata_raw=87 { local o:4 = 0x550; export *[register]:32 o; }
+smem_sdata_x8: "s[88:95]" is smem_sdata_raw=88 { local o:4 = 0x560; export *[register]:32 o; }
+smem_sdata_x8: "s[88:95]" is smem_sdata_raw=89 { local o:4 = 0x560; export *[register]:32 o; }
+smem_sdata_x8: "s[88:95]" is smem_sdata_raw=90 { local o:4 = 0x560; export *[register]:32 o; }
+smem_sdata_x8: "s[88:95]" is smem_sdata_raw=91 { local o:4 = 0x560; export *[register]:32 o; }
+smem_sdata_x8: "s[92:99]" is smem_sdata_raw=92 { local o:4 = 0x570; export *[register]:32 o; }
+smem_sdata_x8: "s[92:99]" is smem_sdata_raw=93 { local o:4 = 0x570; export *[register]:32 o; }
+smem_sdata_x8: "s[92:99]" is smem_sdata_raw=94 { local o:4 = 0x570; export *[register]:32 o; }
+smem_sdata_x8: "s[92:99]" is smem_sdata_raw=95 { local o:4 = 0x570; export *[register]:32 o; }
+smem_sdata_x8: "s[96:103]" is smem_sdata_raw=96 { local o:4 = 0x580; export *[register]:32 o; }
+smem_sdata_x8: "s[96:103]" is smem_sdata_raw=97 { local o:4 = 0x580; export *[register]:32 o; }
+smem_sdata_x8: "s[96:103]" is smem_sdata_raw=98 { local o:4 = 0x580; export *[register]:32 o; }
+smem_sdata_x8: "s[96:103]" is smem_sdata_raw=99 { local o:4 = 0x580; export *[register]:32 o; }
+smem_sdata_x8: "flat_scratch" is smem_sdata_raw=102 { local o:4 = 0x610; export *[register]:32 o; }
+smem_sdata_x8: "xnack_mask" is smem_sdata_raw=104 { local o:4 = 0x618; export *[register]:32 o; }
+smem_sdata_x8: "vcc" is smem_sdata_raw=106 { local o:4 = 0x600; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[0:7]" is smem_sdata_raw=108 { local o:4 = 0x700; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[0:7]" is smem_sdata_raw=109 { local o:4 = 0x700; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[0:7]" is smem_sdata_raw=110 { local o:4 = 0x700; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[0:7]" is smem_sdata_raw=111 { local o:4 = 0x700; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[4:11]" is smem_sdata_raw=112 { local o:4 = 0x710; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[4:11]" is smem_sdata_raw=113 { local o:4 = 0x710; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[4:11]" is smem_sdata_raw=114 { local o:4 = 0x710; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[4:11]" is smem_sdata_raw=115 { local o:4 = 0x710; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[8:15]" is smem_sdata_raw=116 { local o:4 = 0x720; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[8:15]" is smem_sdata_raw=117 { local o:4 = 0x720; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[8:15]" is smem_sdata_raw=118 { local o:4 = 0x720; export *[register]:32 o; }
+smem_sdata_x8: "ttmp[8:15]" is smem_sdata_raw=119 { local o:4 = 0x720; export *[register]:32 o; }
+smem_sdata_x8: "null" is smem_sdata_raw=125 { local o:4 = 0x638; export *[register]:32 o; }
+smem_sdata_x8: "exec" is smem_sdata_raw=126 { local o:4 = 0x608; export *[register]:32 o; }
 
 # ---- smem_sdata_x16  (16-dword view of smem_sdata_raw) ----
-smem_sdata_x16: "s[0:15]" is smem_sdata_raw=0 { local o:4 = 1024 + 0 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[1:16]" is smem_sdata_raw=1 { local o:4 = 1024 + 1 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[2:17]" is smem_sdata_raw=2 { local o:4 = 1024 + 2 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[3:18]" is smem_sdata_raw=3 { local o:4 = 1024 + 3 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[4:19]" is smem_sdata_raw=4 { local o:4 = 1024 + 4 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[5:20]" is smem_sdata_raw=5 { local o:4 = 1024 + 5 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[6:21]" is smem_sdata_raw=6 { local o:4 = 1024 + 6 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[7:22]" is smem_sdata_raw=7 { local o:4 = 1024 + 7 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[8:23]" is smem_sdata_raw=8 { local o:4 = 1024 + 8 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[9:24]" is smem_sdata_raw=9 { local o:4 = 1024 + 9 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[10:25]" is smem_sdata_raw=10 { local o:4 = 1024 + 10 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[11:26]" is smem_sdata_raw=11 { local o:4 = 1024 + 11 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[12:27]" is smem_sdata_raw=12 { local o:4 = 1024 + 12 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[13:28]" is smem_sdata_raw=13 { local o:4 = 1024 + 13 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[14:29]" is smem_sdata_raw=14 { local o:4 = 1024 + 14 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[15:30]" is smem_sdata_raw=15 { local o:4 = 1024 + 15 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[16:31]" is smem_sdata_raw=16 { local o:4 = 1024 + 16 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[17:32]" is smem_sdata_raw=17 { local o:4 = 1024 + 17 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[18:33]" is smem_sdata_raw=18 { local o:4 = 1024 + 18 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[19:34]" is smem_sdata_raw=19 { local o:4 = 1024 + 19 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[20:35]" is smem_sdata_raw=20 { local o:4 = 1024 + 20 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[21:36]" is smem_sdata_raw=21 { local o:4 = 1024 + 21 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[22:37]" is smem_sdata_raw=22 { local o:4 = 1024 + 22 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[23:38]" is smem_sdata_raw=23 { local o:4 = 1024 + 23 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[24:39]" is smem_sdata_raw=24 { local o:4 = 1024 + 24 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[25:40]" is smem_sdata_raw=25 { local o:4 = 1024 + 25 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[26:41]" is smem_sdata_raw=26 { local o:4 = 1024 + 26 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[27:42]" is smem_sdata_raw=27 { local o:4 = 1024 + 27 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[28:43]" is smem_sdata_raw=28 { local o:4 = 1024 + 28 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[29:44]" is smem_sdata_raw=29 { local o:4 = 1024 + 29 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[30:45]" is smem_sdata_raw=30 { local o:4 = 1024 + 30 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[31:46]" is smem_sdata_raw=31 { local o:4 = 1024 + 31 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[32:47]" is smem_sdata_raw=32 { local o:4 = 1024 + 32 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[33:48]" is smem_sdata_raw=33 { local o:4 = 1024 + 33 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[34:49]" is smem_sdata_raw=34 { local o:4 = 1024 + 34 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[35:50]" is smem_sdata_raw=35 { local o:4 = 1024 + 35 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[36:51]" is smem_sdata_raw=36 { local o:4 = 1024 + 36 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[37:52]" is smem_sdata_raw=37 { local o:4 = 1024 + 37 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[38:53]" is smem_sdata_raw=38 { local o:4 = 1024 + 38 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[39:54]" is smem_sdata_raw=39 { local o:4 = 1024 + 39 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[40:55]" is smem_sdata_raw=40 { local o:4 = 1024 + 40 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[41:56]" is smem_sdata_raw=41 { local o:4 = 1024 + 41 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[42:57]" is smem_sdata_raw=42 { local o:4 = 1024 + 42 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[43:58]" is smem_sdata_raw=43 { local o:4 = 1024 + 43 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[44:59]" is smem_sdata_raw=44 { local o:4 = 1024 + 44 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[45:60]" is smem_sdata_raw=45 { local o:4 = 1024 + 45 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[46:61]" is smem_sdata_raw=46 { local o:4 = 1024 + 46 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[47:62]" is smem_sdata_raw=47 { local o:4 = 1024 + 47 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[48:63]" is smem_sdata_raw=48 { local o:4 = 1024 + 48 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[49:64]" is smem_sdata_raw=49 { local o:4 = 1024 + 49 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[50:65]" is smem_sdata_raw=50 { local o:4 = 1024 + 50 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[51:66]" is smem_sdata_raw=51 { local o:4 = 1024 + 51 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[52:67]" is smem_sdata_raw=52 { local o:4 = 1024 + 52 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[53:68]" is smem_sdata_raw=53 { local o:4 = 1024 + 53 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[54:69]" is smem_sdata_raw=54 { local o:4 = 1024 + 54 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[55:70]" is smem_sdata_raw=55 { local o:4 = 1024 + 55 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[56:71]" is smem_sdata_raw=56 { local o:4 = 1024 + 56 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[57:72]" is smem_sdata_raw=57 { local o:4 = 1024 + 57 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[58:73]" is smem_sdata_raw=58 { local o:4 = 1024 + 58 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[59:74]" is smem_sdata_raw=59 { local o:4 = 1024 + 59 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[60:75]" is smem_sdata_raw=60 { local o:4 = 1024 + 60 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[61:76]" is smem_sdata_raw=61 { local o:4 = 1024 + 61 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[62:77]" is smem_sdata_raw=62 { local o:4 = 1024 + 62 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[63:78]" is smem_sdata_raw=63 { local o:4 = 1024 + 63 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[64:79]" is smem_sdata_raw=64 { local o:4 = 1024 + 64 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[65:80]" is smem_sdata_raw=65 { local o:4 = 1024 + 65 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[66:81]" is smem_sdata_raw=66 { local o:4 = 1024 + 66 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[67:82]" is smem_sdata_raw=67 { local o:4 = 1024 + 67 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[68:83]" is smem_sdata_raw=68 { local o:4 = 1024 + 68 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[69:84]" is smem_sdata_raw=69 { local o:4 = 1024 + 69 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[70:85]" is smem_sdata_raw=70 { local o:4 = 1024 + 70 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[71:86]" is smem_sdata_raw=71 { local o:4 = 1024 + 71 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[72:87]" is smem_sdata_raw=72 { local o:4 = 1024 + 72 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[73:88]" is smem_sdata_raw=73 { local o:4 = 1024 + 73 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[74:89]" is smem_sdata_raw=74 { local o:4 = 1024 + 74 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[75:90]" is smem_sdata_raw=75 { local o:4 = 1024 + 75 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[76:91]" is smem_sdata_raw=76 { local o:4 = 1024 + 76 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[77:92]" is smem_sdata_raw=77 { local o:4 = 1024 + 77 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[78:93]" is smem_sdata_raw=78 { local o:4 = 1024 + 78 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[79:94]" is smem_sdata_raw=79 { local o:4 = 1024 + 79 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[80:95]" is smem_sdata_raw=80 { local o:4 = 1024 + 80 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[81:96]" is smem_sdata_raw=81 { local o:4 = 1024 + 81 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[82:97]" is smem_sdata_raw=82 { local o:4 = 1024 + 82 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[83:98]" is smem_sdata_raw=83 { local o:4 = 1024 + 83 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[84:99]" is smem_sdata_raw=84 { local o:4 = 1024 + 84 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[85:100]" is smem_sdata_raw=85 { local o:4 = 1024 + 85 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[86:101]" is smem_sdata_raw=86 { local o:4 = 1024 + 86 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[87:102]" is smem_sdata_raw=87 { local o:4 = 1024 + 87 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[88:103]" is smem_sdata_raw=88 { local o:4 = 1024 + 88 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[89:104]" is smem_sdata_raw=89 { local o:4 = 1024 + 89 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[90:105]" is smem_sdata_raw=90 { local o:4 = 1024 + 90 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[91:106]" is smem_sdata_raw=91 { local o:4 = 1024 + 91 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[92:107]" is smem_sdata_raw=92 { local o:4 = 1024 + 92 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[93:108]" is smem_sdata_raw=93 { local o:4 = 1024 + 93 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[94:109]" is smem_sdata_raw=94 { local o:4 = 1024 + 94 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[95:110]" is smem_sdata_raw=95 { local o:4 = 1024 + 95 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[96:111]" is smem_sdata_raw=96 { local o:4 = 1024 + 96 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[97:112]" is smem_sdata_raw=97 { local o:4 = 1024 + 97 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[98:113]" is smem_sdata_raw=98 { local o:4 = 1024 + 98 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[99:114]" is smem_sdata_raw=99 { local o:4 = 1024 + 99 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[100:115]" is smem_sdata_raw=100 { local o:4 = 1024 + 100 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[101:116]" is smem_sdata_raw=101 { local o:4 = 1024 + 101 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[102:117]" is smem_sdata_raw=102 { local o:4 = 1024 + 102 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[103:118]" is smem_sdata_raw=103 { local o:4 = 1024 + 103 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[104:119]" is smem_sdata_raw=104 { local o:4 = 1024 + 104 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[105:120]" is smem_sdata_raw=105 { local o:4 = 1024 + 105 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[106:121]" is smem_sdata_raw=106 { local o:4 = 1024 + 106 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[107:122]" is smem_sdata_raw=107 { local o:4 = 1024 + 107 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[108:123]" is smem_sdata_raw=108 { local o:4 = 1024 + 108 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[109:124]" is smem_sdata_raw=109 { local o:4 = 1024 + 109 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[110:125]" is smem_sdata_raw=110 { local o:4 = 1024 + 110 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[111:126]" is smem_sdata_raw=111 { local o:4 = 1024 + 111 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[112:127]" is smem_sdata_raw=112 { local o:4 = 1024 + 112 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[113:128]" is smem_sdata_raw=113 { local o:4 = 1024 + 113 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[114:129]" is smem_sdata_raw=114 { local o:4 = 1024 + 114 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[115:130]" is smem_sdata_raw=115 { local o:4 = 1024 + 115 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[116:131]" is smem_sdata_raw=116 { local o:4 = 1024 + 116 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[117:132]" is smem_sdata_raw=117 { local o:4 = 1024 + 117 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[118:133]" is smem_sdata_raw=118 { local o:4 = 1024 + 118 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[119:134]" is smem_sdata_raw=119 { local o:4 = 1024 + 119 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[120:135]" is smem_sdata_raw=120 { local o:4 = 1024 + 120 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[121:136]" is smem_sdata_raw=121 { local o:4 = 1024 + 121 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[122:137]" is smem_sdata_raw=122 { local o:4 = 1024 + 122 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[123:138]" is smem_sdata_raw=123 { local o:4 = 1024 + 123 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[124:139]" is smem_sdata_raw=124 { local o:4 = 1024 + 124 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[125:140]" is smem_sdata_raw=125 { local o:4 = 1024 + 125 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[126:141]" is smem_sdata_raw=126 { local o:4 = 1024 + 126 * 4; export *[register]:64 o; }
-smem_sdata_x16: "s[127:142]" is smem_sdata_raw=127 { local o:4 = 1024 + 127 * 4; export *[register]:64 o; }
+# The index is rounded DOWN to the operand's alignment and the block of
+# special encodings above s101 has its own names -- both read off
+# llvm-objdump 18 by sweeping the field, not assumed (see
+# tools/memtables/wide_sgpr.json).  Values llvm rejects, because the
+# operand would run past s105 or off the end of the ttmp block, get no
+# constructor: the grammar declines to decode them rather than naming a
+# register that does not exist.
+smem_sdata_x16: "s[0:15]" is smem_sdata_raw=0 { local o:4 = 0x400; export *[register]:64 o; }
+smem_sdata_x16: "s[0:15]" is smem_sdata_raw=1 { local o:4 = 0x400; export *[register]:64 o; }
+smem_sdata_x16: "s[0:15]" is smem_sdata_raw=2 { local o:4 = 0x400; export *[register]:64 o; }
+smem_sdata_x16: "s[0:15]" is smem_sdata_raw=3 { local o:4 = 0x400; export *[register]:64 o; }
+smem_sdata_x16: "s[4:19]" is smem_sdata_raw=4 { local o:4 = 0x410; export *[register]:64 o; }
+smem_sdata_x16: "s[4:19]" is smem_sdata_raw=5 { local o:4 = 0x410; export *[register]:64 o; }
+smem_sdata_x16: "s[4:19]" is smem_sdata_raw=6 { local o:4 = 0x410; export *[register]:64 o; }
+smem_sdata_x16: "s[4:19]" is smem_sdata_raw=7 { local o:4 = 0x410; export *[register]:64 o; }
+smem_sdata_x16: "s[8:23]" is smem_sdata_raw=8 { local o:4 = 0x420; export *[register]:64 o; }
+smem_sdata_x16: "s[8:23]" is smem_sdata_raw=9 { local o:4 = 0x420; export *[register]:64 o; }
+smem_sdata_x16: "s[8:23]" is smem_sdata_raw=10 { local o:4 = 0x420; export *[register]:64 o; }
+smem_sdata_x16: "s[8:23]" is smem_sdata_raw=11 { local o:4 = 0x420; export *[register]:64 o; }
+smem_sdata_x16: "s[12:27]" is smem_sdata_raw=12 { local o:4 = 0x430; export *[register]:64 o; }
+smem_sdata_x16: "s[12:27]" is smem_sdata_raw=13 { local o:4 = 0x430; export *[register]:64 o; }
+smem_sdata_x16: "s[12:27]" is smem_sdata_raw=14 { local o:4 = 0x430; export *[register]:64 o; }
+smem_sdata_x16: "s[12:27]" is smem_sdata_raw=15 { local o:4 = 0x430; export *[register]:64 o; }
+smem_sdata_x16: "s[16:31]" is smem_sdata_raw=16 { local o:4 = 0x440; export *[register]:64 o; }
+smem_sdata_x16: "s[16:31]" is smem_sdata_raw=17 { local o:4 = 0x440; export *[register]:64 o; }
+smem_sdata_x16: "s[16:31]" is smem_sdata_raw=18 { local o:4 = 0x440; export *[register]:64 o; }
+smem_sdata_x16: "s[16:31]" is smem_sdata_raw=19 { local o:4 = 0x440; export *[register]:64 o; }
+smem_sdata_x16: "s[20:35]" is smem_sdata_raw=20 { local o:4 = 0x450; export *[register]:64 o; }
+smem_sdata_x16: "s[20:35]" is smem_sdata_raw=21 { local o:4 = 0x450; export *[register]:64 o; }
+smem_sdata_x16: "s[20:35]" is smem_sdata_raw=22 { local o:4 = 0x450; export *[register]:64 o; }
+smem_sdata_x16: "s[20:35]" is smem_sdata_raw=23 { local o:4 = 0x450; export *[register]:64 o; }
+smem_sdata_x16: "s[24:39]" is smem_sdata_raw=24 { local o:4 = 0x460; export *[register]:64 o; }
+smem_sdata_x16: "s[24:39]" is smem_sdata_raw=25 { local o:4 = 0x460; export *[register]:64 o; }
+smem_sdata_x16: "s[24:39]" is smem_sdata_raw=26 { local o:4 = 0x460; export *[register]:64 o; }
+smem_sdata_x16: "s[24:39]" is smem_sdata_raw=27 { local o:4 = 0x460; export *[register]:64 o; }
+smem_sdata_x16: "s[28:43]" is smem_sdata_raw=28 { local o:4 = 0x470; export *[register]:64 o; }
+smem_sdata_x16: "s[28:43]" is smem_sdata_raw=29 { local o:4 = 0x470; export *[register]:64 o; }
+smem_sdata_x16: "s[28:43]" is smem_sdata_raw=30 { local o:4 = 0x470; export *[register]:64 o; }
+smem_sdata_x16: "s[28:43]" is smem_sdata_raw=31 { local o:4 = 0x470; export *[register]:64 o; }
+smem_sdata_x16: "s[32:47]" is smem_sdata_raw=32 { local o:4 = 0x480; export *[register]:64 o; }
+smem_sdata_x16: "s[32:47]" is smem_sdata_raw=33 { local o:4 = 0x480; export *[register]:64 o; }
+smem_sdata_x16: "s[32:47]" is smem_sdata_raw=34 { local o:4 = 0x480; export *[register]:64 o; }
+smem_sdata_x16: "s[32:47]" is smem_sdata_raw=35 { local o:4 = 0x480; export *[register]:64 o; }
+smem_sdata_x16: "s[36:51]" is smem_sdata_raw=36 { local o:4 = 0x490; export *[register]:64 o; }
+smem_sdata_x16: "s[36:51]" is smem_sdata_raw=37 { local o:4 = 0x490; export *[register]:64 o; }
+smem_sdata_x16: "s[36:51]" is smem_sdata_raw=38 { local o:4 = 0x490; export *[register]:64 o; }
+smem_sdata_x16: "s[36:51]" is smem_sdata_raw=39 { local o:4 = 0x490; export *[register]:64 o; }
+smem_sdata_x16: "s[40:55]" is smem_sdata_raw=40 { local o:4 = 0x4a0; export *[register]:64 o; }
+smem_sdata_x16: "s[40:55]" is smem_sdata_raw=41 { local o:4 = 0x4a0; export *[register]:64 o; }
+smem_sdata_x16: "s[40:55]" is smem_sdata_raw=42 { local o:4 = 0x4a0; export *[register]:64 o; }
+smem_sdata_x16: "s[40:55]" is smem_sdata_raw=43 { local o:4 = 0x4a0; export *[register]:64 o; }
+smem_sdata_x16: "s[44:59]" is smem_sdata_raw=44 { local o:4 = 0x4b0; export *[register]:64 o; }
+smem_sdata_x16: "s[44:59]" is smem_sdata_raw=45 { local o:4 = 0x4b0; export *[register]:64 o; }
+smem_sdata_x16: "s[44:59]" is smem_sdata_raw=46 { local o:4 = 0x4b0; export *[register]:64 o; }
+smem_sdata_x16: "s[44:59]" is smem_sdata_raw=47 { local o:4 = 0x4b0; export *[register]:64 o; }
+smem_sdata_x16: "s[48:63]" is smem_sdata_raw=48 { local o:4 = 0x4c0; export *[register]:64 o; }
+smem_sdata_x16: "s[48:63]" is smem_sdata_raw=49 { local o:4 = 0x4c0; export *[register]:64 o; }
+smem_sdata_x16: "s[48:63]" is smem_sdata_raw=50 { local o:4 = 0x4c0; export *[register]:64 o; }
+smem_sdata_x16: "s[48:63]" is smem_sdata_raw=51 { local o:4 = 0x4c0; export *[register]:64 o; }
+smem_sdata_x16: "s[52:67]" is smem_sdata_raw=52 { local o:4 = 0x4d0; export *[register]:64 o; }
+smem_sdata_x16: "s[52:67]" is smem_sdata_raw=53 { local o:4 = 0x4d0; export *[register]:64 o; }
+smem_sdata_x16: "s[52:67]" is smem_sdata_raw=54 { local o:4 = 0x4d0; export *[register]:64 o; }
+smem_sdata_x16: "s[52:67]" is smem_sdata_raw=55 { local o:4 = 0x4d0; export *[register]:64 o; }
+smem_sdata_x16: "s[56:71]" is smem_sdata_raw=56 { local o:4 = 0x4e0; export *[register]:64 o; }
+smem_sdata_x16: "s[56:71]" is smem_sdata_raw=57 { local o:4 = 0x4e0; export *[register]:64 o; }
+smem_sdata_x16: "s[56:71]" is smem_sdata_raw=58 { local o:4 = 0x4e0; export *[register]:64 o; }
+smem_sdata_x16: "s[56:71]" is smem_sdata_raw=59 { local o:4 = 0x4e0; export *[register]:64 o; }
+smem_sdata_x16: "s[60:75]" is smem_sdata_raw=60 { local o:4 = 0x4f0; export *[register]:64 o; }
+smem_sdata_x16: "s[60:75]" is smem_sdata_raw=61 { local o:4 = 0x4f0; export *[register]:64 o; }
+smem_sdata_x16: "s[60:75]" is smem_sdata_raw=62 { local o:4 = 0x4f0; export *[register]:64 o; }
+smem_sdata_x16: "s[60:75]" is smem_sdata_raw=63 { local o:4 = 0x4f0; export *[register]:64 o; }
+smem_sdata_x16: "s[64:79]" is smem_sdata_raw=64 { local o:4 = 0x500; export *[register]:64 o; }
+smem_sdata_x16: "s[64:79]" is smem_sdata_raw=65 { local o:4 = 0x500; export *[register]:64 o; }
+smem_sdata_x16: "s[64:79]" is smem_sdata_raw=66 { local o:4 = 0x500; export *[register]:64 o; }
+smem_sdata_x16: "s[64:79]" is smem_sdata_raw=67 { local o:4 = 0x500; export *[register]:64 o; }
+smem_sdata_x16: "s[68:83]" is smem_sdata_raw=68 { local o:4 = 0x510; export *[register]:64 o; }
+smem_sdata_x16: "s[68:83]" is smem_sdata_raw=69 { local o:4 = 0x510; export *[register]:64 o; }
+smem_sdata_x16: "s[68:83]" is smem_sdata_raw=70 { local o:4 = 0x510; export *[register]:64 o; }
+smem_sdata_x16: "s[68:83]" is smem_sdata_raw=71 { local o:4 = 0x510; export *[register]:64 o; }
+smem_sdata_x16: "s[72:87]" is smem_sdata_raw=72 { local o:4 = 0x520; export *[register]:64 o; }
+smem_sdata_x16: "s[72:87]" is smem_sdata_raw=73 { local o:4 = 0x520; export *[register]:64 o; }
+smem_sdata_x16: "s[72:87]" is smem_sdata_raw=74 { local o:4 = 0x520; export *[register]:64 o; }
+smem_sdata_x16: "s[72:87]" is smem_sdata_raw=75 { local o:4 = 0x520; export *[register]:64 o; }
+smem_sdata_x16: "s[76:91]" is smem_sdata_raw=76 { local o:4 = 0x530; export *[register]:64 o; }
+smem_sdata_x16: "s[76:91]" is smem_sdata_raw=77 { local o:4 = 0x530; export *[register]:64 o; }
+smem_sdata_x16: "s[76:91]" is smem_sdata_raw=78 { local o:4 = 0x530; export *[register]:64 o; }
+smem_sdata_x16: "s[76:91]" is smem_sdata_raw=79 { local o:4 = 0x530; export *[register]:64 o; }
+smem_sdata_x16: "s[80:95]" is smem_sdata_raw=80 { local o:4 = 0x540; export *[register]:64 o; }
+smem_sdata_x16: "s[80:95]" is smem_sdata_raw=81 { local o:4 = 0x540; export *[register]:64 o; }
+smem_sdata_x16: "s[80:95]" is smem_sdata_raw=82 { local o:4 = 0x540; export *[register]:64 o; }
+smem_sdata_x16: "s[80:95]" is smem_sdata_raw=83 { local o:4 = 0x540; export *[register]:64 o; }
+smem_sdata_x16: "s[84:99]" is smem_sdata_raw=84 { local o:4 = 0x550; export *[register]:64 o; }
+smem_sdata_x16: "s[84:99]" is smem_sdata_raw=85 { local o:4 = 0x550; export *[register]:64 o; }
+smem_sdata_x16: "s[84:99]" is smem_sdata_raw=86 { local o:4 = 0x550; export *[register]:64 o; }
+smem_sdata_x16: "s[84:99]" is smem_sdata_raw=87 { local o:4 = 0x550; export *[register]:64 o; }
+smem_sdata_x16: "s[88:103]" is smem_sdata_raw=88 { local o:4 = 0x560; export *[register]:64 o; }
+smem_sdata_x16: "s[88:103]" is smem_sdata_raw=89 { local o:4 = 0x560; export *[register]:64 o; }
+smem_sdata_x16: "s[88:103]" is smem_sdata_raw=90 { local o:4 = 0x560; export *[register]:64 o; }
+smem_sdata_x16: "s[88:103]" is smem_sdata_raw=91 { local o:4 = 0x560; export *[register]:64 o; }
+smem_sdata_x16: "flat_scratch" is smem_sdata_raw=102 { local o:4 = 0x610; export *[register]:64 o; }
+smem_sdata_x16: "xnack_mask" is smem_sdata_raw=104 { local o:4 = 0x618; export *[register]:64 o; }
+smem_sdata_x16: "vcc" is smem_sdata_raw=106 { local o:4 = 0x600; export *[register]:64 o; }
+smem_sdata_x16: "ttmp[0:15]" is smem_sdata_raw=108 { local o:4 = 0x700; export *[register]:64 o; }
+smem_sdata_x16: "ttmp[0:15]" is smem_sdata_raw=109 { local o:4 = 0x700; export *[register]:64 o; }
+smem_sdata_x16: "ttmp[0:15]" is smem_sdata_raw=110 { local o:4 = 0x700; export *[register]:64 o; }
+smem_sdata_x16: "ttmp[0:15]" is smem_sdata_raw=111 { local o:4 = 0x700; export *[register]:64 o; }
+smem_sdata_x16: "null" is smem_sdata_raw=125 { local o:4 = 0x638; export *[register]:64 o; }
+smem_sdata_x16: "exec" is smem_sdata_raw=126 { local o:4 = 0x608; export *[register]:64 o; }
 
 # ---- smem_sbase_p  (SMEM base; the field counts register PAIRS) ----
 smem_sbase_p: "s[0:1]" is smem_sbase_raw=0 { export S0_64; }
@@ -7912,3 +7487,83 @@ waitcnt_lgkm: is wc_lgkm4=15 { }
 p3s_waitcnt: "vmcnt(63) expcnt(7) lgkmcnt(15)" is wc_vmhi=3 & wc_vmlo=15 & wc_exp=7 & wc_lgkm4=15 { }
 p3s_waitcnt: waitcnt_vm^waitcnt_exp^waitcnt_lgkm is waitcnt_vm & waitcnt_exp & waitcnt_lgkm { }
 # --- end pass3-scalar ---
+
+# ---- vop_src0_i16: the source of a 16-bit INTEGER operand ----
+# Encodings 240..248 are the inline FLOAT constants.  On an operand llvm
+# reads as an integer it prints them as the f16 bit pattern -- v_add_u16
+# with src0=242 is `0x3c00`, where v_add_f16 with the same encoding is
+# `1.0`.  Measured by sweeping the source field on both an integer and a
+# float 16-bit opcode on all six measurable subtargets, which agreed on
+# the same nine encodings and no others.  Everything else is delegated to
+# vop_src0: the unconstrained constructor is strictly less specific than
+# the nine above it, which is how SLEIGH picks between them.
+vop_src0_i16: "0x3800" is src0_is_vgpr=0 & src0_regidx=240 { export 0x3800:4; }
+vop_src0_i16: "0xb800" is src0_is_vgpr=0 & src0_regidx=241 { export 0xb800:4; }
+vop_src0_i16: "0x3c00" is src0_is_vgpr=0 & src0_regidx=242 { export 0x3c00:4; }
+vop_src0_i16: "0xbc00" is src0_is_vgpr=0 & src0_regidx=243 { export 0xbc00:4; }
+vop_src0_i16: "0x4000" is src0_is_vgpr=0 & src0_regidx=244 { export 0x4000:4; }
+vop_src0_i16: "0xc000" is src0_is_vgpr=0 & src0_regidx=245 { export 0xc000:4; }
+vop_src0_i16: "0x4400" is src0_is_vgpr=0 & src0_regidx=246 { export 0x4400:4; }
+vop_src0_i16: "0xc400" is src0_is_vgpr=0 & src0_regidx=247 { export 0xc400:4; }
+vop_src0_i16: "0x3118" is src0_is_vgpr=0 & src0_regidx=248 { export 0x3118:4; }
+vop_src0_i16: vop_src0 is vop_src0 { export vop_src0; }
+
+# ---- vop3_src0_i16: the source of a 16-bit INTEGER operand ----
+# Encodings 240..248 are the inline FLOAT constants.  On an operand llvm
+# reads as an integer it prints them as the f16 bit pattern -- v_add_u16
+# with src0=242 is `0x3c00`, where v_add_f16 with the same encoding is
+# `1.0`.  Measured by sweeping the source field on both an integer and a
+# float 16-bit opcode on all six measurable subtargets, which agreed on
+# the same nine encodings and no others.  Everything else is delegated to
+# vop3_src0: the unconstrained constructor is strictly less specific than
+# the nine above it, which is how SLEIGH picks between them.
+vop3_src0_i16: "0x3800" is vop3_s0_hi=0 & vop3_s0_idx=240 { export 0x3800:4; }
+vop3_src0_i16: "0xb800" is vop3_s0_hi=0 & vop3_s0_idx=241 { export 0xb800:4; }
+vop3_src0_i16: "0x3c00" is vop3_s0_hi=0 & vop3_s0_idx=242 { export 0x3c00:4; }
+vop3_src0_i16: "0xbc00" is vop3_s0_hi=0 & vop3_s0_idx=243 { export 0xbc00:4; }
+vop3_src0_i16: "0x4000" is vop3_s0_hi=0 & vop3_s0_idx=244 { export 0x4000:4; }
+vop3_src0_i16: "0xc000" is vop3_s0_hi=0 & vop3_s0_idx=245 { export 0xc000:4; }
+vop3_src0_i16: "0x4400" is vop3_s0_hi=0 & vop3_s0_idx=246 { export 0x4400:4; }
+vop3_src0_i16: "0xc400" is vop3_s0_hi=0 & vop3_s0_idx=247 { export 0xc400:4; }
+vop3_src0_i16: "0x3118" is vop3_s0_hi=0 & vop3_s0_idx=248 { export 0x3118:4; }
+vop3_src0_i16: vop3_src0 is vop3_src0 { export vop3_src0; }
+
+# ---- vop3_src1_i16: the source of a 16-bit INTEGER operand ----
+# Encodings 240..248 are the inline FLOAT constants.  On an operand llvm
+# reads as an integer it prints them as the f16 bit pattern -- v_add_u16
+# with src0=242 is `0x3c00`, where v_add_f16 with the same encoding is
+# `1.0`.  Measured by sweeping the source field on both an integer and a
+# float 16-bit opcode on all six measurable subtargets, which agreed on
+# the same nine encodings and no others.  Everything else is delegated to
+# vop3_src1: the unconstrained constructor is strictly less specific than
+# the nine above it, which is how SLEIGH picks between them.
+vop3_src1_i16: "0x3800" is vop3_s1_hi=0 & vop3_s1_idx=240 { export 0x3800:4; }
+vop3_src1_i16: "0xb800" is vop3_s1_hi=0 & vop3_s1_idx=241 { export 0xb800:4; }
+vop3_src1_i16: "0x3c00" is vop3_s1_hi=0 & vop3_s1_idx=242 { export 0x3c00:4; }
+vop3_src1_i16: "0xbc00" is vop3_s1_hi=0 & vop3_s1_idx=243 { export 0xbc00:4; }
+vop3_src1_i16: "0x4000" is vop3_s1_hi=0 & vop3_s1_idx=244 { export 0x4000:4; }
+vop3_src1_i16: "0xc000" is vop3_s1_hi=0 & vop3_s1_idx=245 { export 0xc000:4; }
+vop3_src1_i16: "0x4400" is vop3_s1_hi=0 & vop3_s1_idx=246 { export 0x4400:4; }
+vop3_src1_i16: "0xc400" is vop3_s1_hi=0 & vop3_s1_idx=247 { export 0xc400:4; }
+vop3_src1_i16: "0x3118" is vop3_s1_hi=0 & vop3_s1_idx=248 { export 0x3118:4; }
+vop3_src1_i16: vop3_src1 is vop3_src1 { export vop3_src1; }
+
+# ---- vop3_src2_i16: the source of a 16-bit INTEGER operand ----
+# Encodings 240..248 are the inline FLOAT constants.  On an operand llvm
+# reads as an integer it prints them as the f16 bit pattern -- v_add_u16
+# with src0=242 is `0x3c00`, where v_add_f16 with the same encoding is
+# `1.0`.  Measured by sweeping the source field on both an integer and a
+# float 16-bit opcode on all six measurable subtargets, which agreed on
+# the same nine encodings and no others.  Everything else is delegated to
+# vop3_src2: the unconstrained constructor is strictly less specific than
+# the nine above it, which is how SLEIGH picks between them.
+vop3_src2_i16: "0x3800" is vop3_s2_hi=0 & vop3_s2_idx=240 { export 0x3800:4; }
+vop3_src2_i16: "0xb800" is vop3_s2_hi=0 & vop3_s2_idx=241 { export 0xb800:4; }
+vop3_src2_i16: "0x3c00" is vop3_s2_hi=0 & vop3_s2_idx=242 { export 0x3c00:4; }
+vop3_src2_i16: "0xbc00" is vop3_s2_hi=0 & vop3_s2_idx=243 { export 0xbc00:4; }
+vop3_src2_i16: "0x4000" is vop3_s2_hi=0 & vop3_s2_idx=244 { export 0x4000:4; }
+vop3_src2_i16: "0xc000" is vop3_s2_hi=0 & vop3_s2_idx=245 { export 0xc000:4; }
+vop3_src2_i16: "0x4400" is vop3_s2_hi=0 & vop3_s2_idx=246 { export 0x4400:4; }
+vop3_src2_i16: "0xc400" is vop3_s2_hi=0 & vop3_s2_idx=247 { export 0xc400:4; }
+vop3_src2_i16: "0x3118" is vop3_s2_hi=0 & vop3_s2_idx=248 { export 0x3118:4; }
+vop3_src2_i16: vop3_src2 is vop3_src2 { export vop3_src2; }

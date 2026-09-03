@@ -52,6 +52,29 @@ pass and 98.74% after two. Full method, per-pass and per-family breakdown, and
 the remaining known gaps are in [docs/ACCURACY.md](docs/ACCURACY.md); the
 harness is in `tools/measure/`.
 
+### Beyond the corpus
+
+That 100% covers **312 distinct mnemonics**. The grammar defines **1,652**
+across the six measurable variants, so the corpus — being compiler output —
+exercises about an eighth of what this module claims to decode.
+
+A second measurement drives words straight into the encoding space and
+requires agreement in both directions: where `llvm-objdump` decodes, the
+rendering must match character for character; where it refuses, this module
+must decline rather than name something. Over **12,176,546 words** — every
+defined constructor, every opcode of every encoding class swept over its whole
+range, and two million random words per variant — it renders **92.35%** of the
+6.8 million words the oracle decodes exactly as the oracle does, and declines
+**91.69%** of the 5.4 million it refuses. **98.46%** of the (variant,
+mnemonic) pairs the grammar defines are verified against the oracle, against
+13.0% verified by the corpus.
+
+92.35% is the honest figure for the full declared surface, and it sits beside
+the 100% rather than replacing it: they measure different things. The
+disagreements, the nine defects this found and fixed, and the ones still open
+are in [docs/GRAMMAR_SWEEP.md](docs/GRAMMAR_SWEEP.md); the harness is in
+`tools/sweep/`.
+
 ## Installation
 
 ### From ZIP

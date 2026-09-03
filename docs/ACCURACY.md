@@ -23,6 +23,19 @@ wrong:
 
 An operand-level measurement over all measurable variants is below.
 
+## What this does not cover
+
+This measurement is bounded by its corpus. The 898,084 instructions below are
+**312 distinct mnemonics** and 848 (variant, mnemonic) pairs; the grammar
+defines 1,652 mnemonics and 6,539 pairs across the six measurable variants, so
+roughly seven eighths of what it claims to decode is not exercised here at
+all, and nothing here says anything about how it behaves on an encoding the
+vendor disassembler refuses. [docs/GRAMMAR_SWEEP.md](GRAMMAR_SWEEP.md) is the
+measurement that does: it drives 12,176,546 words straight into the encoding
+space and reports 92.35% agreement on the words llvm decodes and 91.69% on the
+words llvm refuses. The two figures are not in conflict — they have different
+denominators — and both belong next to each other.
+
 ## Corpus
 
 126 distinct AMD GPU code objects (deduplicated by content hash) from

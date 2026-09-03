@@ -44,7 +44,9 @@ Usage:  python3 tools/gen_operands.py
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANG = os.path.normpath(os.path.join(HERE, "..", "data", "languages"))
@@ -92,7 +94,7 @@ SREG = {
     "exec_lo": "EXEC_LO",
     "exec_hi": "EXEC_HI",
     "m0": "M0",
-    "null": "SGPR_NULL",
+    "null": "null",
 }
 for _i in range(16):
     SREG[f"ttmp{_i}"] = f"TTMP{_i}"
@@ -107,7 +109,7 @@ PAIR64 = {
     "xnack_mask_lo": ("xnack_mask", "XNACK_MASK"),
     "tba_lo": ("tba", "TBA"),
     "tma_lo": ("tma", "TMA"),
-    "null": ("null", "SGPR_NULL_64"),
+    "null": ("null", "null_64"),
 }
 
 FLOAT32 = {
@@ -200,17 +202,22 @@ def src_table(name, hi, idx, gen, width, vattach, sattach):
                     f'{name}: "{spair_name(int(nm[1:]))}" is {hi}=0 & {idx}={v} '
                     f"{{ export S{int(nm[1:]) & ~1}_64; }}"
                 )
-            else:
-                # High half of a pair, or m0: not a legal 64-bit operand.  Kept
-                # so the table stays total; rendered under its own name.
-                A.append(f'{name}: "{nm}" is {hi}=0 & {idx}={v} {{ export 0:8; }}')
+            # else: the high half of a pair, or m0.  Not a legal 64-bit
+            # operand, and llvm refuses to decode the instruction at all
+            # rather than naming it -- swept on all four measurable
+            # generations, which refuse exactly this set.  No constructor.
     for v, (txt, expr) in sorted(cst.items()):
         A.append(f'{name}: "{txt}" is {hi}=0 & {idx}={v} {{ export {expr}; }}')
     for v, txt in sorted(HWSRC.items()):
         A.append(f'{name}: "{txt}" is {hi}=0 & {idx}={v} {{ export 0:{width}; }}')
-    named = set(range(102, 128)) | set(cst) | set(HWSRC)
-    for v in (v for v in range(102, 256) if v not in named):
-        A.append(f'{name}: "{v}" is {hi}=0 & {idx}={v} {{ export 0:{width}; }}')
+    # 209..234, 249, 250 and 255 are left with NO constructor.  They used to
+    # be filled in with a constructor printing the raw field value, which is
+    # not a thing llvm ever prints: it rejects 209..234 and 249..250 outright,
+    # and 255 is the marker for a trailing literal, which the literal
+    # constructors decode.  A grammar that answers "215" for an encoding the
+    # vendor disassembler refuses is worse than one that declines, so it now
+    # declines.  Swept against llvm-objdump 18 on all six measurable
+    # subtargets, which agreed on the same 28 refusals.
     A.append("")
     return A
 
@@ -248,11 +255,110 @@ def dstN_table(name, field, kind, n, words):
     return A
 
 
+# --------------------------------------------------------------------------
+# Wide scalar operands (128/256/512-bit).
+#
+# These are NOT a plain "index -> s[v:v+n-1]" mapping.  llvm rounds the index
+# DOWN to the operand's alignment (s_load_dwordx4 with SDATA=55 is s[52:55],
+# not s[55:58]), gives the encodings above s101 their own names, and refuses
+# the indices whose operand would run past s105 or off the end of the ttmp
+# block.  All three behaviours were read off llvm-objdump 18 by sweeping the
+# SDATA field over its whole range on each generation; the result is in
+# tools/memtables/wide_sgpr.json and is what this emits.  gfx700 is absent
+# from that file -- LLVM has no disassembler for it, so there is nothing to
+# read the table off, and its tables are left as they were.
+WIDE_SGPR_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "memtables", "wide_sgpr.json"
+)
+WIDE_SPECIAL = {
+    "vcc": 0x600,
+    "exec": 0x608,
+    "flat_scratch": 0x610,
+    "xnack_mask": 0x618,
+    "tba": 0x620,
+    "tma": 0x628,
+    "null": 0x638,
+}
+
+
+def wide_sgpr_table(name, field, gen, words):
+    with open(WIDE_SGPR_PATH) as fh:
+        tab = json.load(fh)
+    if gen not in tab:
+        return dstN_table(name, field, "s", 128, words)
+    A = [
+        f"# ---- {name}  ({words}-dword view of {field}) ----",
+        "# Index rounded DOWN to the operand's alignment, specials named as",
+        "# llvm names them, and no constructor at all for the values llvm",
+        "# rejects -- all measured, see tools/memtables/wide_sgpr.json.",
+    ]
+    for v, spell in enumerate(tab[gen][str(words)]):
+        if not spell:
+            continue
+        m = re.match(r"^s\[(\d+):\d+\]$", spell)
+        if m:
+            off = 0x400 + int(m.group(1)) * 4
+        else:
+            m = re.match(r"^ttmp\[(\d+):\d+\]$", spell)
+            off = 0x700 + int(m.group(1)) * 4 if m else WIDE_SPECIAL[spell]
+        A.append(
+            f'{name}: "{spell}" is {field}={v} '
+            f"{{ local o:4 = 0x{off:x}; export *[register]:{words * 4} o; }}"
+        )
+    A.append("")
+    return A
+
+
+# --------------------------------------------------------------------------
+# Sources of a 16-bit INTEGER operand.
+#
+# Encodings 240..248 are the inline float constants.  On an operand llvm reads
+# as an integer it prints them as the f16 bit pattern instead of the float --
+# v_add_u16 with src0=242 is `0x3c00` where v_add_f16 with the same encoding
+# is `1.0`.  Measured by sweeping the source field on an integer and a float
+# 16-bit opcode on all six measurable subtargets, which agreed on the same
+# nine encodings and no others (tools/sweep/probe.py).
+#
+# Only those nine get a constructor; everything else is delegated to the
+# ordinary source table by one unconstrained constructor, which is strictly
+# less specific and so loses to all nine.
+I16_CONSTS = [
+    (240, "0x3800"),
+    (241, "0xb800"),
+    (242, "0x3c00"),
+    (243, "0xbc00"),
+    (244, "0x4000"),
+    (245, "0xc000"),
+    (246, "0x4400"),
+    (247, "0xc400"),
+    (248, "0x3118"),
+]
+
+
+def src16i_table(name, base, hi, idx):
+    A = [f"# ---- {name}: the source of a 16-bit INTEGER operand ----"]
+    for v, spell in I16_CONSTS:
+        A.append(f'{name}: "{spell}" is {hi}=0 & {idx}={v} {{ export {spell}:4; }}')
+    A.append(f"{name}: {base} is {base} {{ export {base}; }}")
+    A.append("")
+    return A
+
+
 def sdst64_specials(name, field, gen, n):
-    """Scalar-destination fields are 7-bit and reach the specials too."""
+    """Scalar-destination fields are 7-bit and reach the specials too.
+
+    An encoding pair64_entry cannot give a register to -- the high half of a
+    pair, or m0 -- is not a 64-bit operand, and llvm refuses to decode the
+    whole instruction rather than naming it.  Swept per generation against
+    llvm-objdump 18 on s_and_b64, s_mov_b64, v_add_co_u32, s_load_dwordx2 and
+    global_load_ubyte, which agreed on the same set every time.  Those get no
+    constructor, so the grammar declines where llvm declines.
+    """
     A = []
     for v in range(n):
         t, e = pair64_entry(gen, v)
+        if e == "0:8":
+            continue
         A.append(f'{name}: "{t}" is {field}={v} {{ export {e}; }}')
     A.append("")
     return A
@@ -296,15 +402,15 @@ def salu_table(name, field, gen, width):
                     f'{name}: "{spair_name(int(nm[1:]))}" is {field}={v} '
                     f"{{ export S{int(nm[1:]) & ~1}_64; }}"
                 )
-            else:
-                A.append(f'{name}: "{nm}" is {field}={v} {{ export 0:8; }}')
+            # else: the high half of a pair, or m0 -- not a 64-bit operand.
+            # See src_table: no constructor, so the grammar declines exactly
+            # where llvm does.
     for v, (txt, expr) in sorted(cst.items()):
         A.append(f'{name}: "{txt}" is {field}={v} {{ export {expr}; }}')
     for v, txt in sorted(HWSRC.items()):
         A.append(f'{name}: "{txt}" is {field}={v} {{ export 0:{width}; }}')
-    named = set(range(102, 128)) | set(cst) | set(HWSRC)
-    for v in (v for v in range(102, 256) if v not in named):
-        A.append(f'{name}: "{v}" is {field}={v} {{ export 0:{width}; }}')
+    # As in src_table: no constructor for the encodings llvm refuses
+    # (209..234, 249, 250) or for 255, which marks a trailing literal.
     A.append("")
     return A
 
@@ -512,15 +618,22 @@ def build(gen):
     L += sdst64_specials("vop3_sdst_64", "vop3w0_sdst_raw", gen, 128)
     L += sdst64_specials("smem_sdata_64", "smem_sdata_raw", gen, 128)
     L += sdst64_specials("flat_saddr_64", "flat_saddr_raw", gen, 128)
-    L += dstN_table("smem_sdata_x4", "smem_sdata_raw", "s", 128, 4)
-    L += dstN_table("smem_sdata_x8", "smem_sdata_raw", "s", 128, 8)
-    L += dstN_table("smem_sdata_x16", "smem_sdata_raw", "s", 128, 16)
+    L += wide_sgpr_table("smem_sdata_x4", "smem_sdata_raw", gen, 4)
+    L += wide_sgpr_table("smem_sdata_x8", "smem_sdata_raw", gen, 8)
+    L += wide_sgpr_table("smem_sdata_x16", "smem_sdata_raw", gen, 16)
     L += sbase_table("smem_sbase_p", "smem_sbase_raw", gen, 64)
     L += sbase_table("smrd_sbase_p", "smrd_sbase_raw", gen, 64)
     L += dstN_table("flat_vdst_x3", "flat_vdst_raw", "v", 256, 3)
     L += dstN_table("flat_vdst_x4", "flat_vdst_raw", "v", 256, 4)
     L += dstN_table("flat_vdata_x3", "flat_vdata_raw", "v", 256, 3)
     L += dstN_table("flat_vdata_x4", "flat_vdata_raw", "v", 256, 4)
+    for nm, base, hi, idx in (
+        ("vop_src0_i16", "vop_src0", "src0_is_vgpr", "src0_regidx"),
+        ("vop3_src0_i16", "vop3_src0", "vop3_s0_hi", "vop3_s0_idx"),
+        ("vop3_src1_i16", "vop3_src1", "vop3_s1_hi", "vop3_s1_idx"),
+        ("vop3_src2_i16", "vop3_src2", "vop3_s2_hi", "vop3_s2_idx"),
+    ):
+        L += src16i_table(nm, base, hi, idx)
     L += waitcnt_tables(gen)
     if gen == "gfx11":
         L += delay_alu_table()
