@@ -1,8 +1,15 @@
 # Third-Party Code Objects
 
-The files under `test/` that come from rocBLAS (names starting with `rocblas_`,
-including the Tensile library kernels and metadata stored with them) are
-covered by the rocBLAS and Tensile licences, which are reproduced below in full.
+Most code objects under `test/code_objects/` and `test/hip/` were compiled
+in-house from the `.hip` kernels in `test/hip/`. The ones named `rocblas_*`
+were taken from rocBLAS's released binaries. They are kept here so CI can
+check the grammar against real production kernels, and are redistributed
+under the rocBLAS and Tensile licences, which are reproduced below in full.
+They are test data: no part of them is used by the grammar or the loader.
+
+| files | library | licence | source |
+|---|---|---|---|
+| `rocblas_*` (61 in `code_objects/`, 2 in `hip/` with their 2 `.dis` listings) | rocBLAS (with Tensile-generated kernels) | MIT | https://github.com/ROCm/rocBLAS |
 
 ---
 

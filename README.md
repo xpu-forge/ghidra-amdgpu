@@ -353,6 +353,10 @@ this module inside a proprietary product — a separate commercial licence is
 available. Contact the copyright holder at cwright7101@gmail.com or via
 https://github.com/cwright7101.
 
+The ROCm library code objects under `test/` are third-party test data,
+redistributed under their own MIT and BSD licences; see
+[test/THIRD_PARTY_LICENSES.md](test/THIRD_PARTY_LICENSES.md).
+
 Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Note that
 contributors are asked to grant an additional licensing right so that the
 commercial option above can continue to be offered.
