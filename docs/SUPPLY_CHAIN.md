@@ -34,9 +34,9 @@ export GHIDRA_INSTALL_DIR=/path/to/ghidra
 gradle buildExtension
 ```
 
-### Build Reproducibility
+### Build Inputs
 
-Builds are reproducible given the same inputs:
+To reproduce a build, use the same inputs:
 
 - Same source commit
 - Same Ghidra SDK version
@@ -60,9 +60,9 @@ platform itself.
 
 | Dependency     | Version        | Source                          | Purpose                    |
 | -------------- | -------------- | ------------------------------- | -------------------------- |
-| Java (JDK)     | 21 (Temurin)   | Eclipse Adoptium                | Java compiler              |
+| Java (JDK)     | 25 (Temurin)   | Eclipse Adoptium                | Java compiler              |
 | Gradle         | 8.x            | gradle.org                      | Build automation           |
-| Ghidra SDK     | 12.0.4         | ghidra-sre.org (NSA)           | Compile-time API classes   |
+| Ghidra SDK     | 12.2 (CI and release builds) | github.com/NationalSecurityAgency/ghidra | Compile-time API classes   |
 
 ### Development/Test Dependencies (Optional)
 
@@ -80,7 +80,7 @@ platform itself.
 | ----------------- | ---------------------------------------------- |
 | Repository        | https://github.com/xpu-forge/ghidra-amdgpu   |
 | Git submodules    | None                                           |
-| Vendored code     | None                                           |
+| Vendored code     | None in the extension. `test/` holds third-party test data (rocBLAS code objects and Tensile metadata); see `test/THIRD_PARTY_LICENSES.md` |
 | Generated code    | Sleigh compiler output (generated at build time) |
 | External patches  | None                                           |
 
@@ -98,14 +98,17 @@ platform itself.
 
 ## 5. CI/CD Pipeline
 
-### SLSA Compliance Level
-
-The build process targets **SLSA Level 2**:
+### Release Build
 
 - **Source:** Version controlled in Git with full history
-- **Build:** Automated CI build from source
-- **Provenance:** Automatically generated, signed attestation
-- **Dependencies:** Zero external runtime dependencies
+- **Build:** The release workflow builds the extension from the tagged commit
+  against a pinned, checksum-verified Ghidra download
+- **Integrity:** Each release publishes `SHA256SUMS` covering the extension
+  ZIP and the SBOM
+- **SBOM:** A CycloneDX SBOM (`sbom.cdx.json`) is attached to each release
+- **Provenance attestation:** The workflow requests a GitHub build provenance
+  attestation, but that step is allowed to fail. Do not assume a release has
+  one; check with `gh attestation verify` before relying on it
 
 ---
 
@@ -115,8 +118,9 @@ The build process targets **SLSA Level 2**:
 | ---------------------------- | ------------ | ----------------------------------- |
 | External runtime deps        | NONE         | Zero dependencies beyond Ghidra     |
 | External build deps (registry) | NONE       | No Maven/npm/pip downloads          |
+| Third-party test data        | PRESENT      | rocBLAS files under `test/`; not in the extension ZIP |
 | Git submodules               | NONE         | Single self-contained repository    |
-| Pre-built binaries in repo   | NONE         | All binaries built from source      |
+| Pre-built binaries in repo   | PRESENT      | Test code objects under `test/` (compiled from `test/hip/*.hip`, plus rocBLAS release binaries); not in the extension ZIP |
 | Network access at runtime    | NONE         | Fully offline operation             |
 | Auto-update mechanism        | NONE         | Manual installation only            |
 

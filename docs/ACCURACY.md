@@ -38,11 +38,20 @@ denominators — and both belong next to each other.
 
 ## Corpus
 
-126 distinct AMD GPU code objects (deduplicated by content hash) from
-`test/hip/` and `test/code_objects/`, spanning 37 hardware targets. Six of
-them are GFX7 and have no oracle (below), leaving **120 objects and 898,084
-instructions** measurable. The set is dominated by production library code —
-rocBLAS/Tensile GEMM kernels — rather than toy kernels.
+The measured corpus was 126 AMD GPU code-object files from `test/hip/` and
+`test/code_objects/`, spanning 37 hardware targets. The harness
+(`tools/measure/corpus.py`) deduplicates by file name *and* content hash, so
+a binary stored under two names was counted twice: the 126 files held 98
+distinct binaries. The figures in this document were measured on that set
+and have not been re-run on the corpus as it now stands. Six of the 126 are GFX7 and
+have no oracle (below), leaving **120 files and 898,084 instructions**
+measurable. The set is dominated by rocBLAS/Tensile GEMM kernels rather than
+toy kernels.
+
+The eleven files in `test/tensile_metadata/` are Tensile library metadata
+(MessagePack), not code objects. They were previously stored under
+`test/code_objects/` with a `.co` suffix; the harness only counts AMDGPU ELF
+files, so they were never part of any figure here.
 
 | SLEIGH variant | objects | instructions |
 |---|---:|---:|

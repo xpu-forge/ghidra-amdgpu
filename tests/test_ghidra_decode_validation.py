@@ -22,7 +22,8 @@ those are NOT whitelisted; they are documented in
 instead of being papered over.
 
 Requirements (skips cleanly otherwise):
-  * GHIDRA_INSTALL_DIR pointing at a Ghidra 12.0.4 install.
+  * GHIDRA_INSTALL_DIR pointing at a Ghidra 12.0.4 install (the module is
+    skipped when the variable is unset or does not point at an install).
   * llvm-objdump with the amdgcn target (e.g. /opt/homebrew/opt/llvm/bin).
 
 pyghidra SIGBUS-crashes on this host, so we use analyzeHeadless exclusively.
@@ -51,9 +52,9 @@ MATCH_GATE = 0.95
 
 
 def _ghidra_dir() -> Optional[Path]:
-    g = os.environ.get(
-        "GHIDRA_INSTALL_DIR", "/path/to/ghidra_12.0.4_PUBLIC"
-    )
+    g = os.environ.get("GHIDRA_INSTALL_DIR")
+    if not g:
+        return None
     return Path(g) if (Path(g) / "support" / "analyzeHeadless").is_file() else None
 
 

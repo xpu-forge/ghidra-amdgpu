@@ -5,6 +5,10 @@ Generate a CycloneDX 1.5 SBOM for ghidra-amdgpu.
 Enumerates all runtime, compile-time, build, test, and CI dependencies.
 Output: CycloneDX JSON to stdout or file.
 
+The component version is read from the repository: the nearest `v*` git tag
+(`git describe`, a fixed command with no user input), with the leading "v"
+removed. Pass --version to override it.
+
 Usage:
     python3 scripts/generate_sbom.py > sbom.cdx.json
     python3 scripts/generate_sbom.py -o dist/sbom.cdx.json
@@ -12,12 +16,43 @@ Usage:
 
 import argparse
 import json
+import os
+import shutil
+import subprocess  # nosec B404
 import uuid
 from datetime import datetime, timezone
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LICENSE_ID = "AGPL-3.0-or-later"
+PURL_BASE = "pkg:github/xpu-forge/ghidra-amdgpu"
 
-def build_sbom(version="1.0.0"):
+
+def repo_version():
+    """Return the version from the nearest v* tag, or None if there is none."""
+    git = shutil.which("git")
+    if git is None:
+        return None
+    try:
+        out = subprocess.run(  # nosec B603
+            [git, "describe", "--tags", "--match", "v[0-9]*"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out[1:] if out.startswith("v") else out or None
+
+
+def build_sbom(version=None):
     """Build the complete SBOM structure."""
+    if version is None:
+        version = repo_version()
+    if not version:
+        raise SystemExit(
+            "generate_sbom.py: no version: no v* tag found; pass --version"
+        )
     components = []
 
     # Compile-time: Ghidra framework JARs
@@ -146,9 +181,9 @@ def build_sbom(version="1.0.0"):
                 "version": version,
                 "description": "Ghidra processor module for AMD GPU (RDNA/CDNA) "
                 "binary disassembly and decompilation",
-                "licenses": [{"license": {"id": "MIT"}}],
+                "licenses": [{"license": {"id": LICENSE_ID}}],
                 "supplier": {"name": "Christopher Wright"},
-                "purl": f"pkg:github/cwright7101/ghidra-amdgpu@{version}",
+                "purl": f"{PURL_BASE}@{version}",
             },
         },
         "components": components,
@@ -162,7 +197,11 @@ def main():
         description="Generate CycloneDX SBOM for ghidra-amdgpu"
     )
     parser.add_argument("-o", "--output", help="Output file (default: stdout)")
-    parser.add_argument("--version", default="1.0.0", help="Version string")
+    parser.add_argument(
+        "--version",
+        default=None,
+        help="Version string (default: nearest v* git tag, without the 'v')",
+    )
     args = parser.parse_args()
 
     sbom = build_sbom(args.version)

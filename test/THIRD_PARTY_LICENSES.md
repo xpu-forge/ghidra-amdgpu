@@ -1,15 +1,27 @@
 # Third-Party Code Objects
 
 Most code objects under `test/code_objects/` and `test/hip/` were compiled
-in-house from the `.hip` kernels in `test/hip/`. The ones named `rocblas_*`
-were taken from rocBLAS's released binaries. They are kept here so CI can
-check the grammar against real production kernels, and are redistributed
-under the rocBLAS and Tensile licences, which are reproduced below in full.
-They are test data: no part of them is used by the grammar or the loader.
+in-house from the `.hip` kernels in `test/hip/`. The ones whose names start
+with `rocblas_` were taken from rocBLAS's released binaries, and the files in
+`test/tensile_metadata/` come from the same releases. They are kept here so
+the grammar can be checked against real library kernels, and are
+redistributed under the rocBLAS and Tensile licences, which are reproduced
+below in full. They are test data: no part of them is used by the grammar or
+the loader.
 
-| files | library | licence | source |
-|---|---|---|---|
-| `rocblas_*` (61 in `code_objects/`, 2 in `hip/` with their 2 `.dis` listings) | rocBLAS (with Tensile-generated kernels) | MIT | https://github.com/ROCm/rocBLAS |
+| files | what they are | library | licence | source |
+|---|---|---|---|---|
+| `code_objects/rocblas_*` (50) | AMDGPU code objects | rocBLAS (with Tensile-generated kernels) | MIT | https://github.com/ROCm/rocBLAS |
+| `hip/rocblas_*.hsaco` (2) and their `.dis` listings (2) | AMDGPU code objects and `llvm-objdump` output for them | rocBLAS (with Tensile-generated kernels) | MIT | https://github.com/ROCm/rocBLAS |
+| `tensile_metadata/rocblas_*.msgpack` (11) | Tensile library metadata (MessagePack), **not code objects** | rocBLAS (with Tensile-generated kernels) | MIT | https://github.com/ROCm/rocBLAS |
+
+The `.msgpack` files were previously stored under `code_objects/` with a `.co`
+suffix. They contain no machine code, are not loaded by any test, and are not
+counted as code objects anywhere in this repository's documentation.
+
+Some binaries appear under two names (for example `rocblas_gfx1100_HH.co` and
+`rocblas_TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx1100.hsaco`
+are the same file); both names carry the `rocblas_` prefix.
 
 ---
 

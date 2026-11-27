@@ -22,3 +22,59 @@ jar {
         )
     }
 }
+
+// What ships in the extension ZIP.
+//
+// Ghidra's stock buildExtension task zips the module directory with only its
+// own excludes (build, dist, src, .gradle and a few IDE files), so everything
+// else in the working tree would go into the distributable. The ZIP carries
+// only what an installed extension uses:
+//   data/                      languages (.ldefs, .slaspec, .sinc, .sla, ...)
+//   lib/                       the jar, added by the stock task
+//   scripts/*.java             the Ghidra analysis scripts described in README
+//   extension.properties, Module.manifest
+//   LICENSE, README.md, PROVENANCE.md
+// Everything else in the checkout is excluded below.
+buildExtension {
+    // Local files that must never ship.
+    exclude 'CLAUDE.md'
+    exclude '.claude/**'
+
+    // Development documents, tooling, tests, test corpus and CI configuration.
+    // None of it is read at runtime.
+    exclude 'CONTRIBUTING.md'
+    exclude 'DEVELOPMENT.md'
+    exclude 'SECURITY.md'
+    exclude 'docs/**'
+    exclude 'tests/**'
+    exclude 'test/**'
+    exclude 'tools/**'
+    exclude 'scripts/*.py'
+    exclude 'scripts/*.sh'
+    exclude '.github/**'
+    exclude '.pre-commit-config.yaml'
+    exclude '.mailmap'
+    exclude '.gitignore'
+    exclude '.dockerignore'
+    exclude 'Dockerfile'
+    exclude 'sbom*.json'
+    exclude '.measure/**'
+
+    // Caches, which are machine state rather than content.
+    exclude '.pytest_cache/**'
+    exclude '**/__pycache__/**'
+    exclude '**/*.pyc'
+
+    // A Ghidra installation or download sitting in the working directory.
+    // The workflows unpack Ghidra under $RUNNER_TEMP; this guards a local build.
+    // (Not '**/*.zip': that would also drop lib/ghidra-amdgpu-src.zip, which
+    // the stock task adds on purpose.)
+    exclude 'ghidra_*_PUBLIC/**'
+    exclude 'ghidra_*.zip'
+    exclude 'ghidra.zip'
+
+    // Compiled grammars (data/languages/*.sla) are NOT excluded. The release
+    // workflow compiles every .slaspec immediately before this task and fails
+    // if any language in amdgpu.ldefs lacks its .sla. For a local build, run
+    // `$GHIDRA_INSTALL_DIR/support/sleigh -a data/languages` first.
+}

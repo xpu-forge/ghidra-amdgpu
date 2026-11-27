@@ -2,7 +2,8 @@
 # Provenance
 
 This file lists the references relevant to this module's instruction
-encodings and records its validation status.
+encodings and records its validation status. Anyone correcting an encoding
+should say what the correction rests on; see Contributing below.
 
 ## References
 
@@ -19,12 +20,14 @@ encodings and records its validation status.
 
 ## Licence
 
-This module is AGPL-3.0-or-later; see LICENSE.
+This module is AGPL-3.0-or-later; see LICENSE. Third-party test data under
+`test/` carries its own licences; see test/THIRD_PARTY_LICENSES.md.
 
 ## Validation status
 
-This module is validated: its decode output is checked against real,
-toolchain-produced binaries in CI. See the README for current coverage.
+In CI, every gfx1100 code object in `test/code_objects/` must decode with no
+unknown instructions. The measured agreement with `llvm-objdump` is in
+docs/ACCURACY.md and docs/GRAMMAR_SWEEP.md; see the README for a summary.
 
 ## Contributing
 

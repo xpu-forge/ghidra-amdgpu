@@ -1,9 +1,13 @@
 # Gap Audit — AMD GPU SLEIGH Coverage
 
-Review of `ghidra-amdgpu` on branch `main`.
-Captures the factual current state of the AMD GPU SLEIGH module and the
-gaps blocking "production grade" relative to llvm-objdump / AMD ISA
-ground truth.
+> **Historical snapshot.** This review describes the module as it stood
+> before the gfx90a variant and the measurement passes recorded in
+> [ACCURACY.md](ACCURACY.md) and [GRAMMAR_SWEEP.md](GRAMMAR_SWEEP.md). Its
+> counts and gaps are not current; see those documents for the present state.
+
+Review of `ghidra-amdgpu` at the time of writing. Captures the state of the
+AMD GPU SLEIGH module then and the gaps blocking "production grade" relative
+to llvm-objdump / AMD ISA ground truth.
 
 ## 1. Current state (factual)
 
@@ -70,9 +74,11 @@ exists for gfx7/8/9/10/CDNA — the table is gfx1100-only.
 
 ### 1.4 Test corpus
 
-- `test/code_objects/` — 115 `.co`/`.hsaco` ELFs + one `hip_fat_binary`
-  directory. Distribution by GFX variant (filename derived):
-  - gfx1100: **26 objects** (hand-written kernels + rocBLAS library kernels)
+- `test/code_objects/` — 115 `.co`/`.hsaco` files + one `hip_fat_binary`
+  x86-64 host executable. Eleven of the `.co` files were not code objects but
+  Tensile metadata (now in `test/tensile_metadata/`).
+  Distribution by GFX variant (filename derived):
+  - gfx1100: **26 files** (hand-written kernels + rocBLAS library kernels)
   - gfx900/906/908: 8 each
   - gfx940/942: 7 each (CDNA 3)
   - gfx1010/1030: 7–8 each

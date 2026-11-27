@@ -80,7 +80,7 @@ The extension performs zero network operations.
 
 **Likelihood:** LOW — **Impact:** HIGH — **Residual Risk:** LOW
 
-**Mitigations:** 100% source in repo, zero runtime deps, SLSA attestations, SBOM.
+**Mitigations:** extension source in repo, zero runtime deps, SBOM and SHA-256 checksums on releases.
 
 ### Threat 3: Sleigh Specification Denial of Service
 

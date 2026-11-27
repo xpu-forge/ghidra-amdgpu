@@ -7,7 +7,7 @@ Ghidra processor module for AMD GPU (gfx1100 / RDNA 3 and gfx942 / CDNA 3) instr
 ## Build & Test
 
 ```bash
-export GHIDRA_INSTALL_DIR=/path/to/ghidra_12.0.4_PUBLIC
+export GHIDRA_INSTALL_DIR=/path/to/ghidra_PUBLIC   # your Ghidra install
 export JAVA_HOME=/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home
 export PATH="/opt/homebrew/bin:$JAVA_HOME/bin:$PATH"
 

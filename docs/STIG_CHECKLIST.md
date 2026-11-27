@@ -92,7 +92,7 @@ The majority of DISA STIG controls are **Not Applicable** to this component.
 
 | STIG ID   | Title                                              | Status    | Notes                                                                                       |
 | --------- | -------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------- |
-| V-222660  | Application must verify integrity of software updates | COMPLIANT | CI produces SHA-256 checksums and SLSA attestations. |
+| V-222660  | Application must verify integrity of software updates | COMPLIANT | The release workflow publishes SHA-256 checksums (`SHA256SUMS`) for its assets. |
 | V-222661  | Application must employ integrity verification      | COMPLIANT | SBOM generated in CycloneDX format. |
 
 ### Input Validation

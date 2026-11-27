@@ -28,8 +28,9 @@ Supports **37 GPU targets** across all AMD GPU generations from GFX7 to GFX11:
 
 ## Disassembly accuracy
 
-Measured against `llvm-objdump` 18 over 120 AMD GPU code objects — 898,084
-instructions, mostly production rocBLAS/Tensile library kernels — this module
+Measured against `llvm-objdump` 18 over 120 AMD GPU code-object files — 898,084
+instructions, mostly rocBLAS/Tensile library kernels; some binaries were
+counted under two file names, see [docs/ACCURACY.md](docs/ACCURACY.md#corpus) — this module
 renders **100.00% of instructions exactly as the vendor disassembler does**,
 operand for operand, comparing a linear sweep of every executable byte rather
 than only the addresses Ghidra's flow analysis reaches. Every SLEIGH variant
@@ -149,7 +150,7 @@ llvm-objdump -d --mcpu=gfx1100 kernel.co
 | gfx700 | GFX7 (GCN 2) | gfx700–705 | Hawaii (R9 290), Bonaire, Kaveri |
 | gfx803 | GFX8 (GCN 3/4) | gfx801–810 | Polaris (RX 470–580), Fiji (R9 Fury) |
 | gfx900 | GFX9 (GCN 5) | gfx900–90c | Vega (RX Vega 56/64), MI50, MI100 |
-| gfx900 | CDNA 2 | gfx90a | MI200, MI250 |
+| gfx90a | CDNA 2 | gfx90a | MI200, MI250 |
 | gfx942 | CDNA 3 | gfx940–942 | MI300X, MI300A (MFMA matrix ops) |
 | gfx1030 | RDNA 1 | gfx1010–1013 | RX 5700 XT, RX 5600 XT |
 | gfx1030 | RDNA 2 | gfx1030–1036 | RX 6800 XT, RX 6700 XT, Steam Deck |
@@ -250,7 +251,8 @@ scripts/
 
 test/
 ├── code_objects/               # Pre-compiled AMD GPU ELF code objects
-└── hip/                        # HIP source files for test kernels
+├── hip/                        # HIP source files for test kernels
+└── tensile_metadata/           # rocBLAS Tensile metadata (MessagePack, not code objects)
 ```
 
 ## Building from Source
