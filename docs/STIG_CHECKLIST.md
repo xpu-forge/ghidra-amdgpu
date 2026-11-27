@@ -80,11 +80,11 @@ The majority of DISA STIG controls are **Not Applicable** to this component.
 | --------- | -------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------- |
 | V-222596  | Application must not be subject to input handling vulnerabilities | COMPLIANT | ELF/code object parsers validate magic bytes, section sizes, and perform bounds checking. |
 | V-222602  | Application must protect from command injection     | COMPLIANT | No shell commands executed from user input. |
-| V-222609  | Application must not contain embedded authentication data | COMPLIANT | No credentials in source code. Verified by CI scanning. |
+| V-222609  | Application must not contain embedded authentication data | PARTIAL | No credentials are known to be in the source. CI runs TruffleHog over the full history and fails on a verified secret; unverified matches are not reported as failures, and the Trivy scan runs with `exit-code: 0`, so its findings do not fail the build. |
 | V-222612  | Application must generate audit records             | COMPLIANT | Ghidra provides built-in logging. |
 | V-222620  | Application must not write to system directories    | COMPLIANT | Writes only to Ghidra project directories. |
 | V-222625  | Application must execute without elevated privileges | COMPLIANT | Runs within Ghidra's JVM at same privilege level. |
-| V-222656  | Application must be code-reviewed for security      | COMPLIANT | Public GitHub repository with CI security scanning. |
+| V-222656  | Application must be code-reviewed for security      | PARTIAL | There is no formal security code review: changes are made and merged by a single maintainer. CI runs Bandit on `scripts/` (fails on medium or higher), TruffleHog (fails on a verified secret) and Trivy (report only, non-gating). |
 | V-222658  | Application must use compiler security flags        | COMPLIANT | Java compilation uses standard flags via Ghidra SDK. |
 | V-222659  | Application must follow a secure coding standard    | COMPLIANT | Follows Ghidra extension development guidelines. |
 
@@ -112,15 +112,15 @@ The majority of DISA STIG controls are **Not Applicable** to this component.
 
 ## Compliance Summary
 
-| Category              | Total Controls | Compliant | Not Applicable | Non-Compliant |
-| --------------------- | -------------- | --------- | -------------- | ------------- |
-| Network/Comms         | 5              | 0         | 5              | 0             |
-| Authentication/Access | 6              | 0         | 6              | 0             |
-| Database/Storage      | 3              | 0         | 3              | 0             |
-| Web Application       | 4              | 0         | 4              | 0             |
-| Mobile/Cloud          | 3              | 0         | 3              | 0             |
-| App Security/Dev      | 9              | 9         | 0              | 0             |
-| Software Integrity    | 2              | 2         | 0              | 0             |
-| Input Validation      | 2              | 2         | 0              | 0             |
-| Least Privilege       | 1              | 1         | 0              | 0             |
-| **Total**             | **35**         | **14**    | **21**         | **0**         |
+| Category              | Total Controls | Compliant | Partial | Not Applicable | Non-Compliant |
+| --------------------- | -------------- | --------- | ------- | -------------- | ------------- |
+| Network/Comms         | 5              | 0         | 0       | 5              | 0             |
+| Authentication/Access | 6              | 0         | 0       | 6              | 0             |
+| Database/Storage      | 3              | 0         | 0       | 3              | 0             |
+| Web Application       | 4              | 0         | 0       | 4              | 0             |
+| Mobile/Cloud          | 3              | 0         | 0       | 3              | 0             |
+| App Security/Dev      | 9              | 7         | 2       | 0              | 0             |
+| Software Integrity    | 2              | 2         | 0       | 0              | 0             |
+| Input Validation      | 2              | 2         | 0       | 0              | 0             |
+| Least Privilege       | 1              | 1         | 0       | 0              | 0             |
+| **Total**             | **35**         | **12**    | **2**   | **21**         | **0**         |

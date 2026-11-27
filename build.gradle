@@ -31,10 +31,11 @@ jar {
 // only what an installed extension uses:
 //   data/                      languages (.ldefs, .slaspec, .sinc, .sla, ...)
 //   lib/                       the jar, added by the stock task
-//   scripts/*.java             the Ghidra analysis scripts described in README
 //   extension.properties, Module.manifest
 //   LICENSE, README.md, PROVENANCE.md
-// Everything else in the checkout is excluded below.
+// Everything else in the checkout is excluded below. The Ghidra analysis
+// scripts stay in the repository: they live in scripts/, not ghidra_scripts/,
+// so an installed extension would not find them; run them with -scriptPath.
 buildExtension {
     // Local files that must never ship.
     exclude 'CLAUDE.md'
@@ -49,8 +50,9 @@ buildExtension {
     exclude 'tests/**'
     exclude 'test/**'
     exclude 'tools/**'
-    exclude 'scripts/*.py'
-    exclude 'scripts/*.sh'
+    exclude 'scripts/**'
+    // The gfx1100 opcode reference table is read by the tests, not by src/.
+    exclude 'data/*.csv'
     exclude '.github/**'
     exclude '.pre-commit-config.yaml'
     exclude '.mailmap'

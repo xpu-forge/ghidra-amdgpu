@@ -160,7 +160,7 @@ The loader auto-detects the GPU architecture from the ELF `e_flags` field.
 
 ## GPU Analysis Scripts
 
-Five Ghidra analysis scripts are provided under `scripts/`. Run them individually or all at once with `AnalyzeGPU.java`.
+Five Ghidra analysis scripts are provided under `scripts/` in this repository. They are not part of the extension ZIP; point Ghidra at a checkout's `scripts/` directory (`-scriptPath`, or the Script Manager's script directories). Run them individually or all at once with `AnalyzeGPU.java`.
 
 ### AnalyzeGPU.java
 

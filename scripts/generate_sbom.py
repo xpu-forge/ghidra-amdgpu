@@ -2,7 +2,9 @@
 """
 Generate a CycloneDX 1.5 SBOM for ghidra-amdgpu.
 
-Enumerates all runtime, compile-time, build, test, and CI dependencies.
+Lists the runtime, compile-time and build dependencies of the extension.
+Development-only tools (pytest, pre-commit and the linters) are not listed:
+nothing from them is built into or shipped with the extension.
 Output: CycloneDX JSON to stdout or file.
 
 The component version is read from the repository: the nearest `v*` git tag
@@ -74,6 +76,7 @@ def build_sbom(version=None):
                 "name": name,
                 "description": desc,
                 "scope": "required",
+                "licenses": [{"license": {"id": "Apache-2.0"}}],
                 "purl": f"pkg:github/NationalSecurityAgency/ghidra#Ghidra/Framework/{name}",
             }
         )
@@ -91,6 +94,7 @@ def build_sbom(version=None):
                 "name": name,
                 "description": desc,
                 "scope": "required",
+                "licenses": [{"license": {"id": "Apache-2.0"}}],
                 "purl": f"pkg:github/NationalSecurityAgency/ghidra#Ghidra/Features/{name}",
             }
         )
@@ -103,6 +107,7 @@ def build_sbom(version=None):
             "version": "3.9+",
             "description": "Python interpreter (scripts use only standard library)",
             "scope": "optional",
+            "licenses": [{"license": {"id": "PSF-2.0"}}],
             "purl": "pkg:generic/python@3.9",
         }
     )
@@ -115,6 +120,7 @@ def build_sbom(version=None):
             "version": "8.5+",
             "description": "Build tool (uses Ghidra's buildExtension.gradle)",
             "scope": "excluded",
+            "licenses": [{"license": {"id": "Apache-2.0"}}],
             "purl": "pkg:generic/gradle",
         }
     )
@@ -122,43 +128,13 @@ def build_sbom(version=None):
         {
             "type": "platform",
             "name": "OpenJDK",
-            "version": "21",
+            "version": "25",
             "description": "Java Development Kit (required for compilation and runtime)",
             "scope": "required",
-            "purl": "pkg:generic/openjdk@21",
+            "licenses": [{"expression": "GPL-2.0-only WITH Classpath-exception-2.0"}],
+            "purl": "pkg:generic/openjdk@25",
         }
     )
-
-    # Test dependencies
-    components.append(
-        {
-            "type": "library",
-            "name": "pytest",
-            "version": "8.0+",
-            "description": "Python test framework (test-time only)",
-            "scope": "excluded",
-            "purl": "pkg:pypi/pytest",
-        }
-    )
-
-    # CI/CD tools
-    ci_tools = [
-        ("pre-commit", "Pre-commit hook framework"),
-        ("black", "Python code formatter"),
-        ("flake8", "Python linter"),
-        ("isort", "Python import sorter"),
-        ("bandit", "Python security linter"),
-    ]
-    for name, desc in ci_tools:
-        components.append(
-            {
-                "type": "application",
-                "name": name,
-                "description": f"{desc} (CI/CD only, not shipped)",
-                "scope": "excluded",
-                "purl": f"pkg:pypi/{name}",
-            }
-        )
 
     sbom = {
         "bomFormat": "CycloneDX",

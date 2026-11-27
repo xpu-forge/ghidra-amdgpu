@@ -122,7 +122,7 @@ docker run --rm --platform linux/amd64 \
 
 ## GPU Analysis Scripts
 
-These Ghidra scripts (in `scripts/`) provide AMD GPU-specific analysis on top of the base disassembly. Install the extension first, then run them from the Ghidra Script Manager or headless.
+These Ghidra scripts (in `scripts/`) provide AMD GPU-specific analysis on top of the base disassembly. They are not shipped in the extension ZIP. Install the extension first, then add this checkout's `scripts/` directory to the Script Manager's script directories, or pass `-scriptPath scripts` when running headless.
 
 ### Running headless
 

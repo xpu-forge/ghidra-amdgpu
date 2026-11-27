@@ -103,6 +103,13 @@ platform itself.
 - **Source:** Version controlled in Git with full history
 - **Build:** The release workflow builds the extension from the tagged commit
   against a pinned, checksum-verified Ghidra download
+- **Actions:** Every GitHub Action in the workflows is pinned by commit SHA,
+  and the TruffleHog container by image tag
+- **Contents:** The workflow fails if the extension ZIP holds anything other
+  than `data/`, `lib/`, `extension.properties`, `Module.manifest`, `LICENSE`,
+  `README.md` and `PROVENANCE.md`, or lacks any language's `.sla`
+- **Release notes:** The release body is `docs/release-notes/<tag>.md` from
+  the tagged commit
 - **Integrity:** Each release publishes `SHA256SUMS` covering the extension
   ZIP and the SBOM
 - **SBOM:** A CycloneDX SBOM (`sbom.cdx.json`) is attached to each release
