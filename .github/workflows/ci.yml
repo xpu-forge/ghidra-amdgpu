@@ -101,14 +101,14 @@ jobs:
         run: python3 scripts/generate_sbom.py -o dist/sbom.cdx.json
 
       - name: Upload Extension ZIP
-        continue-on-error: true   # storage quota must not fail a good build
+        continue-on-error: true   # a failed upload must not fail a good build
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: ghidra-amdgpu-extension
           path: dist/*.zip
 
       - name: Upload SBOM
-        continue-on-error: true   # storage quota must not fail a good build
+        continue-on-error: true   # a failed upload must not fail a good build
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: sbom
@@ -148,7 +148,7 @@ jobs:
           echo "GHIDRA_INSTALL_DIR=$RUNNER_TEMP/ghidra" >> "$GITHUB_ENV"
 
       # Built inline rather than pulled from the build job's artifact: artifact
-      # upload is best-effort (org storage quota), so a missing artifact must
+      # upload is best-effort, so a missing artifact must
       # not fail a job that can just build what it needs.
       - name: Build extension
         run: |
