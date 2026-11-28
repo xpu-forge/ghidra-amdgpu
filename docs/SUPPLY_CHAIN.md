@@ -62,7 +62,7 @@ platform itself.
 | -------------- | -------------- | ------------------------------- | -------------------------- |
 | Java (JDK)     | 25 (Temurin)   | Eclipse Adoptium                | Java compiler              |
 | Gradle         | 8.x            | gradle.org                      | Build automation           |
-| Ghidra SDK     | 12.2 (CI and release builds) | github.com/NationalSecurityAgency/ghidra | Compile-time API classes   |
+| Ghidra SDK     | 12.2 (CI build job and release); 12.1.3 (CI decode test) | github.com/NationalSecurityAgency/ghidra | Compile-time API classes   |
 
 ### Development/Test Dependencies (Optional)
 
@@ -103,6 +103,8 @@ platform itself.
 - **Source:** Version controlled in Git with full history
 - **Build:** The release workflow builds the extension from the tagged commit
   against a pinned, checksum-verified Ghidra download
+- **Ghidra downloads:** Every Ghidra download in the CI and release workflows
+  is pinned to a version and checked against its published SHA-256
 - **Actions:** Every GitHub Action in the workflows is pinned by commit SHA,
   and the TruffleHog container by image tag
 - **Contents:** The workflow fails if the extension ZIP holds anything other
